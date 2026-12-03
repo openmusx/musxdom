@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"classmusx_1_1dom_1_1details_1_1BeamExtensionUpStem.html#ad41ca63b84f933637908360e620dc93e":[2,0,1,0,0,23,0],
 "classmusx_1_1dom_1_1details_1_1BeamStubDirection.html":[1,0,1,0,0,24],
 "classmusx_1_1dom_1_1details_1_1BeamStubDirection.html":[2,0,1,0,0,24],
 "classmusx_1_1dom_1_1details_1_1BeamStubDirection.html#a1a32be217fb964df5d6fdd9cf577f356":[1,0,1,0,0,24,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "classmusx_1_1dom_1_1details_1_1GFrameHold.html":[2,0,1,0,0,37],
 "classmusx_1_1dom_1_1details_1_1GFrameHold.html#a0a7fb79250790ae14eaae17da0216cd7":[1,0,1,0,0,37,5],
 "classmusx_1_1dom_1_1details_1_1GFrameHold.html#a0a7fb79250790ae14eaae17da0216cd7":[2,0,1,0,0,37,5],
-"classmusx_1_1dom_1_1details_1_1GFrameHold.html#a19a1c72ba46de55a0b948bf3556f7803":[1,0,1,0,0,37,0],
-"classmusx_1_1dom_1_1details_1_1GFrameHold.html#a19a1c72ba46de55a0b948bf3556f7803":[2,0,1,0,0,37,0]
+"classmusx_1_1dom_1_1details_1_1GFrameHold.html#a19a1c72ba46de55a0b948bf3556f7803":[1,0,1,0,0,37,0]
 };

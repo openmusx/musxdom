@@ -19,5 +19,6 @@ var searchData=
   ['fretboarddisplaydata_16',['FretboardDisplayData',['../structmusx_1_1util_1_1FretboardDisplayData.html',1,'musx::util']]],
   ['fretboardgroup_17',['FretboardGroup',['../classmusx_1_1dom_1_1others_1_1FretboardGroup.html',1,'musx::dom::others']]],
   ['fretboardstyle_18',['FretboardStyle',['../classmusx_1_1dom_1_1others_1_1FretboardStyle.html',1,'musx::dom::others']]],
-  ['fretinstrument_19',['FretInstrument',['../classmusx_1_1dom_1_1others_1_1FretInstrument.html',1,'musx::dom::others']]]
+  ['fretforpitch_19',['FretForPitch',['../structmusx_1_1dom_1_1others_1_1FretInstrument_1_1FretForPitch.html',1,'musx::dom::others::FretInstrument']]],
+  ['fretinstrument_20',['FretInstrument',['../classmusx_1_1dom_1_1others_1_1FretInstrument.html',1,'musx::dom::others']]]
 ];

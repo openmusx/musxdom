@@ -1,5 +1,14 @@
 var NAVTREEINDEX27 =
 {
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a13bbf631cd6f1733b1ab5b728128c16d":[2,0,1,0,1,78,18],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a1b22dd5b0cb6dc1d10398b6839524ce3":[1,0,1,0,1,78,14],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a1b22dd5b0cb6dc1d10398b6839524ce3":[2,0,1,0,1,78,14],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a203d2da849aa2ce8f0695ca26ce22a85":[1,0,1,0,1,78,11],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a203d2da849aa2ce8f0695ca26ce22a85":[2,0,1,0,1,78,11],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a239e82274fbcd62be18029f9935ce29d":[1,0,1,0,1,78,1],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a239e82274fbcd62be18029f9935ce29d":[2,0,1,0,1,78,1],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a39dcf072ed000bc74e7528a20d8f16d1":[1,0,1,0,1,78,6],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a39dcf072ed000bc74e7528a20d8f16d1":[2,0,1,0,1,78,6],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a4837499eccadd103d4c08637c43266d2":[1,0,1,0,1,78,16],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a4837499eccadd103d4c08637c43266d2":[2,0,1,0,1,78,16],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a4ef5de9791a40b3918b3e5a2e3686521":[1,0,1,0,1,78,15],
@@ -240,14 +249,5 @@ var NAVTREEINDEX27 =
 "classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a26e020fc16821d78c3d478dc0b784b15":[1,0,1,0,2,1,4],
 "classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a26e020fc16821d78c3d478dc0b784b15":[2,0,1,0,2,1,4],
 "classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a94ada56b9cce11b0102c7f295020bf3d":[1,0,1,0,2,1,5],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a94ada56b9cce11b0102c7f295020bf3d":[2,0,1,0,2,1,5],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#aaa07f7d49633f9ff62d6441cc696f7eb":[1,0,1,0,2,1,1],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#aaa07f7d49633f9ff62d6441cc696f7eb":[2,0,1,0,2,1,1],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#ab3337d65545c092828c6adf9861853b2":[1,0,1,0,2,1,3],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#ab3337d65545c092828c6adf9861853b2":[2,0,1,0,2,1,3],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#aba62017f8e8a23f2657322d1d245c1a1":[1,0,1,0,2,1,2],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#aba62017f8e8a23f2657322d1d245c1a1":[2,0,1,0,2,1,2],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#ad53b94532b92f2f6a9ddaa892c87f3e5":[1,0,1,0,2,1,0],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#ad53b94532b92f2f6a9ddaa892c87f3e5":[2,0,1,0,2,1,0],
-"classmusx_1_1dom_1_1texts_1_1LyricsVerse.html":[1,0,1,0,2,2]
+"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a94ada56b9cce11b0102c7f295020bf3d":[2,0,1,0,2,1,5]
 };

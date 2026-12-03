@@ -341,6 +341,8 @@ var annotated_dup =
         [ "Slur", "classmusx_1_1util_1_1Slur.html", "classmusx_1_1util_1_1Slur" ],
         [ "Stem", "classmusx_1_1util_1_1Stem.html", "classmusx_1_1util_1_1Stem" ],
         [ "SvgConvert", "classmusx_1_1util_1_1SvgConvert.html", "classmusx_1_1util_1_1SvgConvert" ],
+        [ "TablaturePosition", "structmusx_1_1util_1_1TablaturePosition.html", "structmusx_1_1util_1_1TablaturePosition" ],
+        [ "Tablature", "classmusx_1_1util_1_1Tablature.html", null ],
         [ "TestConfiguration", "classmusx_1_1util_1_1TestConfiguration.html", null ],
         [ "Tie", "classmusx_1_1util_1_1Tie.html", "classmusx_1_1util_1_1Tie" ],
         [ "ShapeDefInstruction", "structmusx_1_1util_1_1ShapeDefInstruction.html", "structmusx_1_1util_1_1ShapeDefInstruction" ],

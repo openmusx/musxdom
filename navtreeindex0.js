@@ -56,9 +56,10 @@ var NAVTREEINDEX0 =
 "Staff_8h_source.html":[3,0,0,1,0,23],
 "Stem_8h_source.html":[3,0,0,1,2,15],
 "SvgConvert_8h_source.html":[3,0,0,1,2,16],
-"TestSupport_8h_source.html":[3,0,0,1,2,17],
+"Tablature_8h_source.html":[3,0,0,1,2,17],
+"TestSupport_8h_source.html":[3,0,0,1,2,18],
 "Texts_8h_source.html":[3,0,0,1,0,24],
-"Tie_8h_source.html":[3,0,0,1,2,18],
+"Tie_8h_source.html":[3,0,0,1,2,19],
 "TinyXmlImpl_8h_source.html":[3,0,0,1,3,3],
 "XmlInterface_8h_source.html":[3,0,0,1,3,4],
 "annotated.html":[2,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "classmusx_1_1dom_1_1Document.html#abf79aabe5f131018df3561b9302b3585":[2,0,1,0,29,2],
 "classmusx_1_1dom_1_1Document.html#ac1157cd13a429ed6c2e27a0ca008551d":[1,0,1,0,28,25],
 "classmusx_1_1dom_1_1Document.html#ac1157cd13a429ed6c2e27a0ca008551d":[2,0,1,0,29,25],
-"classmusx_1_1dom_1_1Document.html#ac11e47f85844df2aa302212a8e2329e7":[1,0,1,0,28,14],
-"classmusx_1_1dom_1_1Document.html#ac11e47f85844df2aa302212a8e2329e7":[2,0,1,0,29,14]
+"classmusx_1_1dom_1_1Document.html#ac11e47f85844df2aa302212a8e2329e7":[1,0,1,0,28,14]
 };

@@ -57,6 +57,7 @@ var classmusx_1_1dom_1_1others_1_1Staff =
     [ "getAbbreviatedName", "classmusx_1_1dom_1_1others_1_1Staff.html#aa3c1793372716cecbf5066470c356690", null ],
     [ "getAbbreviatedNamePosition", "classmusx_1_1dom_1_1others_1_1Staff.html#ad3a31fa390d78c4bc812c08a47a31562", null ],
     [ "getContainingParts", "classmusx_1_1dom_1_1others_1_1Staff.html#a0e01d469f9cc737b20efb8bd048b77d3", null ],
+    [ "getFretInstrument", "classmusx_1_1dom_1_1others_1_1Staff.html#a9ac777a363a737c686637c6ae17ced0f", null ],
     [ "getFullInstrumentName", "classmusx_1_1dom_1_1others_1_1Staff.html#a45c54bccfd5cb9e66bb1700ec4e91916", null ],
     [ "getFullInstrumentNameCtx", "classmusx_1_1dom_1_1others_1_1Staff.html#a7ed843a907b9d55b69ccab814f01e434", null ],
     [ "getFullName", "classmusx_1_1dom_1_1others_1_1Staff.html#aa01ce409746b79ed5a95a205830b6e6a", null ],

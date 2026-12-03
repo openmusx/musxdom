@@ -1,5 +1,6 @@
 var NAVTREEINDEX9 =
 {
+"classmusx_1_1dom_1_1details_1_1StemAlterations.html":[2,0,1,0,0,58],
 "classmusx_1_1dom_1_1details_1_1StemAlterations.html#a152137432a523473f47f7984d8aa4232":[1,0,1,0,0,58,4],
 "classmusx_1_1dom_1_1details_1_1StemAlterations.html#a152137432a523473f47f7984d8aa4232":[2,0,1,0,0,58,4],
 "classmusx_1_1dom_1_1details_1_1StemAlterations.html#a187aae865e4afc76cc243ff085903eed":[1,0,1,0,0,58,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX9 =
 "classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a0781c92ae951f72fe5ab20ae1111d4e7":[2,0,1,0,4,1,1],
 "classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a284ce11dfa5b1b850d9c711870b45263":[1,0,1,0,5,1,2],
 "classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a284ce11dfa5b1b850d9c711870b45263":[2,0,1,0,4,1,2],
-"classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a7ff2354daa4d8b8cee0758b18922ae34":[1,0,1,0,5,1,4],
-"classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a7ff2354daa4d8b8cee0758b18922ae34":[2,0,1,0,4,1,4]
+"classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a7ff2354daa4d8b8cee0758b18922ae34":[1,0,1,0,5,1,4]
 };

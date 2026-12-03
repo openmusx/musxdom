@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#ac5d6230767b029380aa6dcc894068b0d":[2,0,1,0,0,45,5],
 "classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#ace833fda4bb0f1ef5a0c09f4d832f185":[1,0,1,0,0,45,2],
 "classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#ace833fda4bb0f1ef5a0c09f4d832f185":[2,0,1,0,0,45,2],
 "classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#acffb4943b111cdcb7b6f94ac9b13d221":[1,0,1,0,0,45,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "classmusx_1_1dom_1_1details_1_1StaffSize.html#a8a8c3eb9c4de54a8dbe2c4e738fc8494":[2,0,1,0,0,57,0],
 "classmusx_1_1dom_1_1details_1_1StaffSize.html#ae7c9be018bda3dd373060a5652680760":[1,0,1,0,0,57,2],
 "classmusx_1_1dom_1_1details_1_1StaffSize.html#ae7c9be018bda3dd373060a5652680760":[2,0,1,0,0,57,2],
-"classmusx_1_1dom_1_1details_1_1StemAlterations.html":[1,0,1,0,0,58],
-"classmusx_1_1dom_1_1details_1_1StemAlterations.html":[2,0,1,0,0,58]
+"classmusx_1_1dom_1_1details_1_1StemAlterations.html":[1,0,1,0,0,58]
 };

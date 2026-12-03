@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"classmusx_1_1dom_1_1EntryFrame.html#ad07a9f61af6d01a02d2319bac9edfa65":[2,0,1,0,38,17],
 "classmusx_1_1dom_1_1EntryFrame.html#ad28c481c240edfb35fb300791604fd11":[1,0,1,0,37,26],
 "classmusx_1_1dom_1_1EntryFrame.html#ad28c481c240edfb35fb300791604fd11":[2,0,1,0,38,26],
 "classmusx_1_1dom_1_1EntryFrame.html#af02ff67e9e60f49bfead228fa4ec2a6c":[1,0,1,0,37,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "classmusx_1_1dom_1_1EntryPool.html#aafa4cd49a100c140d7f0cde0dd42f13a":[2,0,1,0,57,3],
 "classmusx_1_1dom_1_1EntryPool.html#adcc2a88e134862e424ee0f2baae3fe4c":[1,0,1,0,56,5],
 "classmusx_1_1dom_1_1EntryPool.html#adcc2a88e134862e424ee0f2baae3fe4c":[2,0,1,0,57,5],
-"classmusx_1_1dom_1_1FontInfo.html":[1,0,1,0,19],
-"classmusx_1_1dom_1_1FontInfo.html":[2,0,1,0,20]
+"classmusx_1_1dom_1_1FontInfo.html":[1,0,1,0,19]
 };

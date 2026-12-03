@@ -116,12 +116,20 @@ $(function(){initNavTree('classmusx_1_1dom_1_1others_1_1FretInstrument.html','',
 Classes</h2></td></tr>
 <tr class="memitem:StringInfo" id="r_StringInfo"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classmusx_1_1dom_1_1others_1_1FretInstrument_1_1StringInfo.html">StringInfo</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Information for a single string of the fretted instrument.  <a href="classmusx_1_1dom_1_1others_1_1FretInstrument_1_1StringInfo.html#details">More...</a><br /></td></tr>
+<tr class="memitem:FretForPitch" id="r_FretForPitch"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmusx_1_1dom_1_1others_1_1FretInstrument_1_1FretForPitch.html">FretForPitch</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fret Finale assigns to a pitch on one string. See <a class="el" href="#afd2b0eab7e69f3187fff54145aa9d661" title="Calculates the fret Finale assigns to a pitch.">calcFretForPitchOffset</a>.  <a href="structmusx_1_1dom_1_1others_1_1FretInstrument_1_1FretForPitch.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae923130111aab0502e86ac8ed7fa9519" id="r_ae923130111aab0502e86ac8ed7fa9519"><td class="memItemLeft" align="right" valign="top"><a id="ae923130111aab0502e86ac8ed7fa9519" name="ae923130111aab0502e86ac8ed7fa9519"></a>
 &#160;</td><td class="memItemRight" valign="bottom"><b>FretInstrument</b> (const <a class="el" href="namespacemusx_1_1dom.html#ae1f1255569ce031b780170ce99232f05">DocumentWeakPtr</a> &amp;document, <a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId, <a class="el" href="classmusx_1_1dom_1_1EnigmaBase.html#ac655bdce0724d5e32cfcd6203c9a5d1f">ShareMode</a> shareMode, <a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> cmper)</td></tr>
 <tr class="memdesc:ae923130111aab0502e86ac8ed7fa9519"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor. <br /></td></tr>
+<tr class="memitem:a9f853e1c86b3539d603ca1e37e306320" id="r_a9f853e1c86b3539d603ca1e37e306320"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f853e1c86b3539d603ca1e37e306320">hasChromaticFrets</a> () const</td></tr>
+<tr class="memdesc:a9f853e1c86b3539d603ca1e37e306320"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if every fret from 1 through <a class="el" href="#af77965f082af76fb8878a14acb32b33e" title="Number of frets.">numFrets</a> is one half-step above the fret below it, so that a fret number is always the number of half-steps above the open string.  <br /></td></tr>
+<tr class="memitem:aaa3f013531f33ccbb9e863a07fc637d8" id="r_aaa3f013531f33ccbb9e863a07fc637d8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa3f013531f33ccbb9e863a07fc637d8">calcPitchOffsetForFret</a> (int fret) const</td></tr>
+<tr class="memdesc:aaa3f013531f33ccbb9e863a07fc637d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the pitch of a fret, as half-steps above the open string.  <br /></td></tr>
+<tr class="memitem:afd2b0eab7e69f3187fff54145aa9d661" id="r_afd2b0eab7e69f3187fff54145aa9d661"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structmusx_1_1dom_1_1others_1_1FretInstrument_1_1FretForPitch.html">FretForPitch</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd2b0eab7e69f3187fff54145aa9d661">calcFretForPitchOffset</a> (int pitchOffset) const</td></tr>
+<tr class="memdesc:afd2b0eab7e69f3187fff54145aa9d661"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the fret Finale assigns to a pitch.  <br /></td></tr>
 <tr class="memitem:a67c82b45b86e0afa14fd7aae45b1ce70" id="r_a67c82b45b86e0afa14fd7aae45b1ce70"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67c82b45b86e0afa14fd7aae45b1ce70">integrityCheck</a> (const std::shared_ptr&lt; <a class="el" href="classmusx_1_1dom_1_1EnigmaBase.html#aafced670dd8a602bdb861337689f098f">EnigmaBase</a> &gt; &amp;ptrToThis) override</td></tr>
 <tr class="memdesc:a67c82b45b86e0afa14fd7aae45b1ce70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a final consistency check after population.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmusx_1_1dom_1_1OthersBase"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classmusx_1_1dom_1_1OthersBase')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classmusx_1_1dom_1_1OthersBase.html">musx::dom::OthersBase</a></td></tr>
@@ -184,6 +192,12 @@ std::vector&lt; std::shared_ptr&lt; <a class="el" href="classmusx_1_1dom_1_1othe
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Static Public Attributes</h2></td></tr>
+<tr class="memitem:afde68a454ecb278fcad905ca1631e5ba" id="r_afde68a454ecb278fcad905ca1631e5ba"><td class="memItemLeft" align="right" valign="top"><a id="afde68a454ecb278fcad905ca1631e5ba" name="afde68a454ecb278fcad905ca1631e5ba"></a>
+static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>MAX_DIATONIC_FRET_STEP</b> = 32</td></tr>
+<tr class="memdesc:afde68a454ecb278fcad905ca1631e5ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">The largest <a class="el" href="#a8d0301319b24c432f118953e3a312a5d">fretSteps</a> value that is used. <br /></td></tr>
+<tr class="memitem:a92f5e4e2157cd2b63bd532192e9a9e68" id="r_a92f5e4e2157cd2b63bd532192e9a9e68"><td class="memItemLeft" align="right" valign="top"><a id="a92f5e4e2157cd2b63bd532192e9a9e68" name="a92f5e4e2157cd2b63bd532192e9a9e68"></a>
+static constexpr int&#160;</td><td class="memItemRight" valign="bottom"><b>MAX_DIATONIC_FRET</b> = 63</td></tr>
+<tr class="memdesc:a92f5e4e2157cd2b63bd532192e9a9e68"><td class="mdescLeft">&#160;</td><td class="mdescRight">The highest fret of a diatonic instrument that <a class="el" href="#aaa3f013531f33ccbb9e863a07fc637d8" title="Calculates the pitch of a fret, as half-steps above the open string.">calcPitchOffsetForFret</a> and <a class="el" href="#afd2b0eab7e69f3187fff54145aa9d661" title="Calculates the fret Finale assigns to a pitch.">calcFretForPitchOffset</a> support. <br /></td></tr>
 <tr class="memitem:a14993f64f9518079100d445b1af60dc0" id="r_a14993f64f9518079100d445b1af60dc0"><td class="memItemLeft" align="right" valign="top"><a id="a14993f64f9518079100d445b1af60dc0" name="a14993f64f9518079100d445b1af60dc0"></a>
 static constexpr std::string_view&#160;</td><td class="memItemRight" valign="bottom"><b>XmlNodeName</b> = &quot;fretInst&quot;</td></tr>
 <tr class="memdesc:a14993f64f9518079100d445b1af60dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The XML node name for this type. <br /></td></tr>
@@ -241,6 +255,100 @@ Additional Inherited Members</h2></td></tr>
 <p>The cmper is an arbitrary unique number referenced by <a class="el" href="classmusx_1_1dom_1_1others_1_1Staff.html">Staff</a>, <a class="el" href="classmusx_1_1dom_1_1others_1_1FretboardGroup.html">FretboardGroup</a>, and <a class="el" href="classmusx_1_1dom_1_1options_1_1ChordOptions.html">options::ChordOptions</a>.</p>
 <p>This class is identified by the XML node name "fretInst". </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="afd2b0eab7e69f3187fff54145aa9d661" name="afd2b0eab7e69f3187fff54145aa9d661"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afd2b0eab7e69f3187fff54145aa9d661">&#9670;&#160;</a></span>calcFretForPitchOffset()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structmusx_1_1dom_1_1others_1_1FretInstrument_1_1FretForPitch.html">FretInstrument::FretForPitch</a> musx::dom::others::FretInstrument::calcFretForPitchOffset </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>pitchOffset</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculates the fret Finale assigns to a pitch. </p>
+<p>On a chromatic instrument, and for offsets less than 1, the fret is <code class="param">pitchOffset</code> and is exact. On a diatonic instrument, a pitch between two frets gets the lower fret, marked inexact, and a pitch above fret <a class="el" href="#a92f5e4e2157cd2b63bd532192e9a9e68" title="The highest fret of a diatonic instrument that calcPitchOffsetForFret and calcFretForPitchOffset supp...">MAX_DIATONIC_FRET</a> is outside the supported range and gets fret 0. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pitchOffset</td><td>The pitch as half-steps above the open string. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aaa3f013531f33ccbb9e863a07fc637d8" name="aaa3f013531f33ccbb9e863a07fc637d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa3f013531f33ccbb9e863a07fc637d8">&#9670;&#160;</a></span>calcPitchOffsetForFret()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int musx::dom::others::FretInstrument::calcPitchOffsetForFret </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fret</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculates the pitch of a fret, as half-steps above the open string. </p>
+<p>On a chromatic instrument, and for frets less than 1, the result is <code class="param">fret</code>. On a diatonic instrument, a fret above <a class="el" href="#a92f5e4e2157cd2b63bd532192e9a9e68" title="The highest fret of a diatonic instrument that calcPitchOffsetForFret and calcFretForPitchOffset supp...">MAX_DIATONIC_FRET</a> is outside the supported range, and the result is 0. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fret</td><td>The fret number. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a9f853e1c86b3539d603ca1e37e306320" name="a9f853e1c86b3539d603ca1e37e306320"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f853e1c86b3539d603ca1e37e306320">&#9670;&#160;</a></span>hasChromaticFrets()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool musx::dom::others::FretInstrument::hasChromaticFrets </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns true if every fret from 1 through <a class="el" href="#af77965f082af76fb8878a14acb32b33e" title="Number of frets.">numFrets</a> is one half-step above the fret below it, so that a fret number is always the number of half-steps above the open string. </p>
+<p>This is true when <a class="el" href="#a8d0301319b24c432f118953e3a312a5d">fretSteps</a> is empty and also when its values make every fret a half-step apart. When it is false, a pitch's fret cannot be found from the pitch and the open string alone; see <a class="el" href="#afd2b0eab7e69f3187fff54145aa9d661" title="Calculates the fret Finale assigns to a pitch.">calcFretForPitchOffset</a>. </p>
+
+</div>
+</div>
 <a id="a67c82b45b86e0afa14fd7aae45b1ce70" name="a67c82b45b86e0afa14fd7aae45b1ce70"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a67c82b45b86e0afa14fd7aae45b1ce70">&#9670;&#160;</a></span>integrityCheck()</h2>
 
@@ -282,7 +390,7 @@ Additional Inherited Members</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Sequence of fret intervals (in half-steps) measured from the open string. If empty, all frets are treated as consecutive half-steps (chromatic). If shorter than <a class="el" href="#af77965f082af76fb8878a14acb32b33e" title="Number of frets.">numFrets</a>, any unspecified frets default to one half-step above the previous value. (xml node is <span class="tt">&lt;diatonic&gt;</span>) </p>
+<p>The pitch of each fret, as half-steps above the open string. Order and duplicates do not matter, and values outside 1 through <a class="el" href="#afde68a454ecb278fcad905ca1631e5ba" title="The largest fretSteps value that is used.">MAX_DIATONIC_FRET_STEP</a> are ignored. Sorted, the values are frets 1, 2, 3, and so on. Frets past the last value continue one half-step apart. If no value is used, all frets are consecutive half-steps (chromatic). (xml node is <span class="tt">&lt;diatonic&gt;</span>) </p>
 
 </div>
 </div>

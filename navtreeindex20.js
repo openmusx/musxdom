@@ -1,5 +1,12 @@
 var NAVTREEINDEX20 =
 {
+"classmusx_1_1dom_1_1others_1_1NamePositionAbbreviated.html#a2005cfe180427ae1b48e61bc8abfbdf6":[2,0,1,0,1,42,0],
+"classmusx_1_1dom_1_1others_1_1NamePositionFull.html":[1,0,1,0,1,44],
+"classmusx_1_1dom_1_1others_1_1NamePositionFull.html":[2,0,1,0,1,44],
+"classmusx_1_1dom_1_1others_1_1NamePositionFull.html#a2005cfe180427ae1b48e61bc8abfbdf6":[1,0,1,0,1,44,0],
+"classmusx_1_1dom_1_1others_1_1NamePositionFull.html#a2005cfe180427ae1b48e61bc8abfbdf6":[2,0,1,0,1,44,0],
+"classmusx_1_1dom_1_1others_1_1NamePositionStyleAbbreviated.html":[1,0,1,0,1,43],
+"classmusx_1_1dom_1_1others_1_1NamePositionStyleAbbreviated.html":[2,0,1,0,1,43],
 "classmusx_1_1dom_1_1others_1_1NamePositionStyleAbbreviated.html#a2005cfe180427ae1b48e61bc8abfbdf6":[1,0,1,0,1,43,0],
 "classmusx_1_1dom_1_1others_1_1NamePositionStyleAbbreviated.html#a2005cfe180427ae1b48e61bc8abfbdf6":[2,0,1,0,1,43,0],
 "classmusx_1_1dom_1_1others_1_1NamePositionStyleFull.html":[1,0,1,0,1,45],
@@ -242,12 +249,5 @@ var NAVTREEINDEX20 =
 "classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a3e085fe137e2fb28c829ae77c5c03c83":[2,0,1,0,1,48,15],
 "classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a3f5c57e949712624d760b36639ab057e":[1,0,1,0,1,48,10],
 "classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a3f5c57e949712624d760b36639ab057e":[2,0,1,0,1,48,10],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a5b93962f67604f59fde8c714f65ddd7d":[1,0,1,0,1,48,13],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a5b93962f67604f59fde8c714f65ddd7d":[2,0,1,0,1,48,13],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a6fbd2ed37d0c77b92abb1587f9b16940":[1,0,1,0,1,48,12],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a6fbd2ed37d0c77b92abb1587f9b16940":[2,0,1,0,1,48,12],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a73322179c091469057ce21f3ce0691cc":[1,0,1,0,1,48,19],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a73322179c091469057ce21f3ce0691cc":[2,0,1,0,1,48,19],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a76d8da31ce8926dd0de1653738eabcf8":[1,0,1,0,1,48,18],
-"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a76d8da31ce8926dd0de1653738eabcf8":[2,0,1,0,1,48,18]
+"classmusx_1_1dom_1_1others_1_1PageTextAssign.html#a5b93962f67604f59fde8c714f65ddd7d":[1,0,1,0,1,48,13]
 };

@@ -1,5 +1,15 @@
 var NAVTREEINDEX36 =
 {
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#ac9374e43ae430d732c3aaf12dd0c5b8d":[1,0,1,0,52,0,2],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#ac9374e43ae430d732c3aaf12dd0c5b8d":[2,0,1,0,53,0,2],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#acf2e6818f0cea369ce48784084d0c86b":[1,0,1,0,52,0,6],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#acf2e6818f0cea369ce48784084d0c86b":[2,0,1,0,53,0,6],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#ad2e5a90b7b815427fc5f1ea91fe30a97":[1,0,1,0,52,0,5],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#ad2e5a90b7b815427fc5f1ea91fe30a97":[2,0,1,0,53,0,5],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#adef96b2158be0c4efa453cb0d9a0d118":[1,0,1,0,52,0,1],
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#adef96b2158be0c4efa453cb0d9a0d118":[2,0,1,0,53,0,1],
+"structmusx_1_1dom_1_1PercussionPlaybackKey.html":[1,0,1,0,64],
+"structmusx_1_1dom_1_1PercussionPlaybackKey.html":[2,0,1,0,65],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html#a359ecee4285ba0dc62dd60b6b1471e23":[1,0,1,0,64,1],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html#a359ecee4285ba0dc62dd60b6b1471e23":[2,0,1,0,65,1],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html#a4b62dfc6a40b78c661925d145a7fe506":[1,0,1,0,64,5],
@@ -239,15 +249,5 @@ var NAVTREEINDEX36 =
 "structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html":[1,0,1,0,67,18],
 "structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html":[2,0,1,0,68,18],
 "structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html#a3d1ffcdf55d5e6e34e36ff8e9c0bd3a8":[1,0,1,0,67,18,0],
-"structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html#a3d1ffcdf55d5e6e34e36ff8e9c0bd3a8":[2,0,1,0,68,18,0],
-"structmusx_1_1dom_1_1SoundmapDescription.html":[1,0,1,0,59],
-"structmusx_1_1dom_1_1SoundmapDescription.html":[2,0,1,0,60],
-"structmusx_1_1dom_1_1SoundmapDescription.html#a714d8c745f769fd17193d91fc3b19e64":[1,0,1,0,59,2],
-"structmusx_1_1dom_1_1SoundmapDescription.html#a714d8c745f769fd17193d91fc3b19e64":[2,0,1,0,60,2],
-"structmusx_1_1dom_1_1SoundmapDescription.html#a978a787a16dd3e1c4a3b849604880b6f":[1,0,1,0,59,1],
-"structmusx_1_1dom_1_1SoundmapDescription.html#a978a787a16dd3e1c4a3b849604880b6f":[2,0,1,0,60,1],
-"structmusx_1_1dom_1_1SoundmapDescription.html#ad52da80d989d65c18b156177e95e0099":[1,0,1,0,59,0],
-"structmusx_1_1dom_1_1SoundmapDescription.html#ad52da80d989d65c18b156177e95e0099":[2,0,1,0,60,0],
-"structmusx_1_1dom_1_1SoundmapSound.html":[1,0,1,0,60],
-"structmusx_1_1dom_1_1SoundmapSound.html":[2,0,1,0,61]
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html#a3d1ffcdf55d5e6e34e36ff8e9c0bd3a8":[2,0,1,0,68,18,0]
 };

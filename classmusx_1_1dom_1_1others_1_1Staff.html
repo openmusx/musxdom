@@ -182,6 +182,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcShowName</b> () c
 <tr class="memitem:a3f539dcfa7b2a81589c84f398563f435" id="r_a3f539dcfa7b2a81589c84f398563f435"><td class="memItemLeft" align="right" valign="top"><a id="a3f539dcfa7b2a81589c84f398563f435" name="a3f539dcfa7b2a81589c84f398563f435"></a>
 <a class="el" href="namespacemusx_1_1dom.html#aefac507e930a2b09628fb708f47ccf2d">MusxInstance</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1MultiStaffInstrumentGroup.html">MultiStaffInstrumentGroup</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getMultiStaffInstGroup</b> () const</td></tr>
 <tr class="memdesc:a3f539dcfa7b2a81589c84f398563f435"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="classmusx_1_1dom_1_1others_1_1MultiStaffInstrumentGroup.html">MultiStaffInstrumentGroup</a> for this staff if it is part of one in the data. Otherwise nullptr. <br /></td></tr>
+<tr class="memitem:a9ac777a363a737c686637c6ae17ced0f" id="r_a9ac777a363a737c686637c6ae17ced0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemusx_1_1dom.html#aefac507e930a2b09628fb708f47ccf2d">MusxInstance</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1FretInstrument.html">FretInstrument</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ac777a363a737c686637c6ae17ced0f">getFretInstrument</a> () const</td></tr>
+<tr class="memdesc:a9ac777a363a737c686637c6ae17ced0f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="classmusx_1_1dom_1_1others_1_1FretInstrument.html">FretInstrument</a> that defines this staff's tablature strings.  <br /></td></tr>
 <tr class="memitem:ae023ecd87b3b43f79764a96c739cc79d" id="r_ae023ecd87b3b43f79764a96c739cc79d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemusx_1_1dom.html#aefac507e930a2b09628fb708f47ccf2d">MusxInstance</a>&lt; <a class="el" href="classmusx_1_1dom_1_1details_1_1StaffGroup.html">details::StaffGroup</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae023ecd87b3b43f79764a96c739cc79d">getMultiStaffInstVisualGroup</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> forPartId) const</td></tr>
 <tr class="memdesc:ae023ecd87b3b43f79764a96c739cc79d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="classmusx_1_1dom_1_1details_1_1StaffGroup.html">details::StaffGroup</a> for this staff if it is part of a multistaff instrument (as defined in #Document::getInstruments).  <br /></td></tr>
 <tr class="memitem:a7ed843a907b9d55b69ccab814f01e434" id="r_a7ed843a907b9d55b69ccab814f01e434"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1util_1_1EnigmaParsingContext.html">util::EnigmaParsingContext</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7ed843a907b9d55b69ccab814f01e434">getFullInstrumentNameCtx</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> forPartId, bool preferStaffName=false) const</td></tr>
@@ -1356,6 +1358,34 @@ template&lt;typename BaselineType, std::enable_if_t&lt; std::is_base_of&lt; <a c
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a9ac777a363a737c686637c6ae17ced0f" name="a9ac777a363a737c686637c6ae17ced0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9ac777a363a737c686637c6ae17ced0f">&#9670;&#160;</a></span>getFretInstrument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemusx_1_1dom.html#aefac507e930a2b09628fb708f47ccf2d">MusxInstance</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1FretInstrument.html">FretInstrument</a> &gt; musx::dom::others::Staff::getFretInstrument </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the <a class="el" href="classmusx_1_1dom_1_1others_1_1FretInstrument.html">FretInstrument</a> that defines this staff's tablature strings. </p>
+<p>Call this on a <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffComposite.html">StaffComposite</a> to include staff-style changes at a musical location. </p><dl class="section return"><dt>Returns</dt><dd>The fret instrument, or nullptr if <a class="el" href="#abbf8d659d12daa732bc8894b14fbeee4" title="Cmper of FretInstrument for TAB strings. (Tablature Staff Attributes).">fretInstId</a> is 0 or the document has no such instrument. </dd></dl>
 
 </div>
 </div>
