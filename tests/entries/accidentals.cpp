@@ -454,4 +454,79 @@ TEST(Accidentals, SimultaneousRedisplayStillResolvesUnisonsTogether)
     expectSequence(document, { false, false }, otherLayer);
 }
 
+void expectCourtesySequence(const DocumentPtr& document, std::initializer_list<bool> expected, LayerIndex layer = 0)
+{
+    size_t index = 0;
+    for (const bool courtesy : expected) {
+        const auto note = noteAt(document, index++, 0, layer);
+        ASSERT_TRUE(note);
+        EXPECT_EQ(note.calcAccidentalIsCourtesy(), courtesy) << "entry " << index << " layer " << layer;
+        const auto status = musx::util::Accidental::calcStatus(note);
+        EXPECT_EQ(status.isCourtesy, courtesy) << "entry " << index << " layer " << layer;
+        EXPECT_EQ(status.isDisplayed, note.calcAccidentalIsDisplayed()) << "entry " << index << " layer " << layer;
+    }
+}
+
+TEST(Accidentals, CourtesyFromKeyAndEarlierNotes)
+{
+    // In G, F sharp is in force from the key until an F natural replaces it.
+    const auto key = makeDocument({ {
+        { { { fInG, 0 } } }, { { { fInG, flat } } }, { { { fInG, 0 } } }, { { { fInG, 0 } } }
+    } }, {}, "<key>1</key>");
+    expectSequence(key, { false, true, true, false });
+    expectCourtesySequence(key, { true, false, false, true });
+    // In C, a sharp is in force after its first appearance. A forced accidental on a later note is a displayed
+    // courtesy accidental, whether or not it has parentheses.
+    const auto earlier = makeDocument({ {
+        { { { 0, sharp } } },
+        { { { 0, sharp } } },
+        { { { 0, sharp, "<freezeAcci/><showAcci/>" } } },
+        { { { 0, sharp, "<parenAcci/>" } } },
+        { { { 0, 0, "<freezeAcci/><showAcci/>" } } }
+    } });
+    expectSequence(earlier, { true, false, true, true, true });
+    expectCourtesySequence(earlier, { false, true, true, true, false });
+}
+
+TEST(Accidentals, CourtesyAfterHiddenNeededAccidentalAndTies)
+{
+    // A needed accidental frozen off is not a courtesy, nor is the restatement it defers to the next note.
+    const auto deferred = makeDocument({ {
+        { { { 0, sharp, "<freezeAcci/>" } } }, { { { 0, sharp } } }, { { { 0, sharp } } }
+    } });
+    expectSequence(deferred, { false, true, false });
+    expectCourtesySequence(deferred, { false, false, true });
+    // A tie carries the alteration.
+    const auto tied = makeDocument({ { { { { 0, sharp, "<tieEnd/>" } } }, { { { 0, sharp } } } } });
+    expectSequence(tied, { false, true });
+    expectCourtesySequence(tied, { true, false });
+}
+
+TEST(Accidentals, CourtesyInConflictsLayersAndHiddenEntries)
+{
+    const auto conflicts = makeDocument({ { { { { 0, 0 }, { 0, sharp } } } } });
+    EXPECT_FALSE(noteAt(conflicts).calcAccidentalIsCourtesy());
+    EXPECT_FALSE(noteAt(conflicts, 0, second).calcAccidentalIsCourtesy());
+    const std::vector<std::vector<EntrySpec>> layers{
+        { { { { 0, sharp } } }, { { { eInC, 0 } } }, { { { 0, sharp } } } },
+        { { { { dInC, 0 } } }, { { { 0, sharp } } }, { { { 0, sharp } } } }
+    };
+    const auto shared = makeDocument(layers);
+    expectCourtesySequence(shared, { false, true, true });
+    expectCourtesySequence(shared, { true, true, true }, otherLayer);
+    const auto redisplay = makeDocument(layers, "<redisplayLayerAccis/>");
+    expectCourtesySequence(redisplay, { false, true, true });
+    expectCourtesySequence(redisplay, { true, false, true }, otherLayer);
+    // A hidden entry and a rest have no accidental state of their own.
+    const auto hidden = makeDocument({ {
+        { { { 0, sharp } }, "<ignore/>" },
+        { { { 0, 0 } }, {}, 0, Edu(NoteType::Quarter), true }
+    } });
+    for (const size_t entry : { size_t{0}, size_t{1} }) {
+        const auto status = musx::util::Accidental::calcStatus(noteAt(hidden, entry));
+        EXPECT_FALSE(status.isDisplayed) << "entry " << entry;
+        EXPECT_FALSE(status.isCourtesy) << "entry " << entry;
+    }
+}
+
 } // namespace accidental_tests
