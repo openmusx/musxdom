@@ -1,5 +1,8 @@
 var NAVTREEINDEX37 =
 {
+"structmusx_1_1dom_1_1SoundmapSound.html#a455ecdcac1b92f38852640b2a262e920":[1,0,1,0,60,4],
+"structmusx_1_1dom_1_1SoundmapSound.html#a455ecdcac1b92f38852640b2a262e920":[2,0,1,0,61,4],
+"structmusx_1_1dom_1_1SoundmapSound.html#a5ab103610b013b575efaa49a3e689f94":[1,0,1,0,60,2],
 "structmusx_1_1dom_1_1SoundmapSound.html#a5ab103610b013b575efaa49a3e689f94":[2,0,1,0,61,2],
 "structmusx_1_1dom_1_1SoundmapSound.html#a6ef0c71d90f3b7877dfb17586f52cd25":[1,0,1,0,60,0],
 "structmusx_1_1dom_1_1SoundmapSound.html#a6ef0c71d90f3b7877dfb17586f52cd25":[2,0,1,0,61,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX37 =
 "structmusx_1_1factory_1_1DocumentFactory_1_1ConstructionOptions.html":[1,0,1,1,1,0],
 "structmusx_1_1factory_1_1DocumentFactory_1_1ConstructionOptions.html":[2,0,1,1,1,0],
 "structmusx_1_1factory_1_1DocumentFactory_1_1ConstructionOptions.html#a1bfca06137a48053fe4841f2fb7eb8c3":[1,0,1,1,1,0,0],
-"structmusx_1_1factory_1_1DocumentFactory_1_1ConstructionOptions.html#a1bfca06137a48053fe4841f2fb7eb8c3":[2,0,1,1,1,0,0],
-"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions.html":[1,0,1,1,1,1],
-"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions.html":[2,0,1,1,1,1],
-"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions.html#a4c98e12b244218cfe03160a668c4257f":[1,0,1,1,1,1,1]
+"structmusx_1_1factory_1_1DocumentFactory_1_1ConstructionOptions.html#a1bfca06137a48053fe4841f2fb7eb8c3":[2,0,1,1,1,0,0]
 };

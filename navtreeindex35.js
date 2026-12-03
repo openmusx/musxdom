@@ -1,5 +1,8 @@
 var NAVTREEINDEX35 =
 {
+"namespacemusx_1_1dom_1_1uuid.html#afb055366f8ba0debbabca38ffd9eb216":[1,0,1,0,4,76],
+"namespacemusx_1_1dom_1_1uuid.html#afbe80fd7f09a70f22f963397ce83f325":[1,0,1,0,4,185],
+"namespacemusx_1_1dom_1_1uuid.html#afbf706029c477a13a9cf5b7a7b9e68cd":[1,0,1,0,4,678],
 "namespacemusx_1_1dom_1_1uuid.html#afbfbf1155d5b7caf5f6b58bdcc958f77":[1,0,1,0,4,539],
 "namespacemusx_1_1dom_1_1uuid.html#afc018f9ebaacf9526887a8c19d47e003":[1,0,1,0,4,775],
 "namespacemusx_1_1dom_1_1uuid.html#afc118670fce476514d9891e73753fe5f":[1,0,1,0,4,533],
@@ -246,8 +249,5 @@ var NAVTREEINDEX35 =
 "structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#adef96b2158be0c4efa453cb0d9a0d118":[1,0,1,0,52,0,1],
 "structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#adef96b2158be0c4efa453cb0d9a0d118":[2,0,1,0,53,0,1],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html":[1,0,1,0,64],
-"structmusx_1_1dom_1_1PercussionPlaybackKey.html":[2,0,1,0,65],
-"structmusx_1_1dom_1_1PercussionPlaybackKey.html#a359ecee4285ba0dc62dd60b6b1471e23":[1,0,1,0,64,1],
-"structmusx_1_1dom_1_1PercussionPlaybackKey.html#a359ecee4285ba0dc62dd60b6b1471e23":[2,0,1,0,65,1],
-"structmusx_1_1dom_1_1PercussionPlaybackKey.html#a4b62dfc6a40b78c661925d145a7fe506":[1,0,1,0,64,5]
+"structmusx_1_1dom_1_1PercussionPlaybackKey.html":[2,0,1,0,65]
 };

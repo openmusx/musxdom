@@ -317,6 +317,7 @@ var annotated_dup =
         [ "PseudoTieShapeInfo", "structmusx_1_1utils_1_1PseudoTieShapeInfo.html", "structmusx_1_1utils_1_1PseudoTieShapeInfo" ]
       ] ],
       [ "util", null, [
+        [ "AccidentalStatus", "structmusx_1_1util_1_1AccidentalStatus.html", "structmusx_1_1util_1_1AccidentalStatus" ],
         [ "AccidentalCache", "structmusx_1_1util_1_1AccidentalCache.html", "structmusx_1_1util_1_1AccidentalCache" ],
         [ "Accidental", "classmusx_1_1util_1_1Accidental.html", null ],
         [ "ArpeggioSpanCandidate", "structmusx_1_1util_1_1ArpeggioSpanCandidate.html", "structmusx_1_1util_1_1ArpeggioSpanCandidate" ],

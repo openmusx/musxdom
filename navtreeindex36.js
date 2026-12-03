@@ -1,5 +1,8 @@
 var NAVTREEINDEX36 =
 {
+"structmusx_1_1dom_1_1PercussionPlaybackKey.html#a359ecee4285ba0dc62dd60b6b1471e23":[1,0,1,0,64,1],
+"structmusx_1_1dom_1_1PercussionPlaybackKey.html#a359ecee4285ba0dc62dd60b6b1471e23":[2,0,1,0,65,1],
+"structmusx_1_1dom_1_1PercussionPlaybackKey.html#a4b62dfc6a40b78c661925d145a7fe506":[1,0,1,0,64,5],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html#a4b62dfc6a40b78c661925d145a7fe506":[2,0,1,0,65,5],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html#a558613f693087409ab07f7bf402e0e83":[1,0,1,0,64,0],
 "structmusx_1_1dom_1_1PercussionPlaybackKey.html#a558613f693087409ab07f7bf402e0e83":[2,0,1,0,65,0],
@@ -246,8 +249,5 @@ var NAVTREEINDEX36 =
 "structmusx_1_1dom_1_1SoundmapDescription.html#ad52da80d989d65c18b156177e95e0099":[1,0,1,0,59,0],
 "structmusx_1_1dom_1_1SoundmapDescription.html#ad52da80d989d65c18b156177e95e0099":[2,0,1,0,60,0],
 "structmusx_1_1dom_1_1SoundmapSound.html":[1,0,1,0,60],
-"structmusx_1_1dom_1_1SoundmapSound.html":[2,0,1,0,61],
-"structmusx_1_1dom_1_1SoundmapSound.html#a455ecdcac1b92f38852640b2a262e920":[1,0,1,0,60,4],
-"structmusx_1_1dom_1_1SoundmapSound.html#a455ecdcac1b92f38852640b2a262e920":[2,0,1,0,61,4],
-"structmusx_1_1dom_1_1SoundmapSound.html#a5ab103610b013b575efaa49a3e689f94":[1,0,1,0,60,2]
+"structmusx_1_1dom_1_1SoundmapSound.html":[2,0,1,0,61]
 };

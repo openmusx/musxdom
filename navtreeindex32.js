@@ -1,5 +1,8 @@
 var NAVTREEINDEX32 =
 {
+"namespacemusx_1_1dom_1_1uuid.html#a0972e2491a90651abde8c46f9c77bc72":[1,0,1,0,4,269],
+"namespacemusx_1_1dom_1_1uuid.html#a0977d48edcaab4311d22ffcf9ff3e72a":[1,0,1,0,4,102],
+"namespacemusx_1_1dom_1_1uuid.html#a09da40b464882550af267462e29b44b5":[1,0,1,0,4,658],
 "namespacemusx_1_1dom_1_1uuid.html#a0a38e3aa7630079e8e60879329800e18":[1,0,1,0,4,64],
 "namespacemusx_1_1dom_1_1uuid.html#a0a70a3843786aa895c60647035e8fe50":[1,0,1,0,4,101],
 "namespacemusx_1_1dom_1_1uuid.html#a0afaaea305797e7d2bd5cc5f09613b16":[1,0,1,0,4,652],
@@ -246,8 +249,5 @@ var NAVTREEINDEX32 =
 "namespacemusx_1_1dom_1_1uuid.html#a58313fb2734f3ef25cea62b43b97b3db":[1,0,1,0,4,371],
 "namespacemusx_1_1dom_1_1uuid.html#a58a846b1c45dd0290b6dce07849303bc":[1,0,1,0,4,613],
 "namespacemusx_1_1dom_1_1uuid.html#a58affca4dac060a99ae0c0cb9004ca12":[1,0,1,0,4,220],
-"namespacemusx_1_1dom_1_1uuid.html#a58cc0e01faee21c9009c5112ddc02da9":[1,0,1,0,4,153],
-"namespacemusx_1_1dom_1_1uuid.html#a591dcb2fb3570e2cbf8664ca203a2fed":[1,0,1,0,4,204],
-"namespacemusx_1_1dom_1_1uuid.html#a5939f60bca0b9e3c58c7ac5144a555a5":[1,0,1,0,4,597],
-"namespacemusx_1_1dom_1_1uuid.html#a5945cd328ecbbfc0ea82cb241090c893":[1,0,1,0,4,118]
+"namespacemusx_1_1dom_1_1uuid.html#a58cc0e01faee21c9009c5112ddc02da9":[1,0,1,0,4,153]
 };

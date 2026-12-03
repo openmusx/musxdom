@@ -110,14 +110,14 @@ Public Types</h2></td></tr>
 <tr class="memitem:ab9c386084f4416f9508bc41822f929f1" id="r_ab9c386084f4416f9508bc41822f929f1"><td class="memItemLeft" align="right" valign="top"><a id="ab9c386084f4416f9508bc41822f929f1" name="ab9c386084f4416f9508bc41822f929f1"></a>
 using&#160;</td><td class="memItemRight" valign="bottom"><b>NoteKey</b> = std::tuple&lt;<a class="el" href="namespacemusx_1_1dom.html#a29668c2f74bdf40872b2f2da116feb77">dom::LayerIndex</a>, <a class="el" href="namespacemusx_1_1dom.html#a1ba37047a5438c73f66deefb1111375c">dom::EntryNumber</a>, <a class="el" href="namespacemusx_1_1dom.html#aeed9c267ed763d60a452b6de8b0749b7">dom::NoteNumber</a>&gt;</td></tr>
 <tr class="memdesc:ab9c386084f4416f9508bc41822f929f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Layer, entry, and note identity. <br /></td></tr>
-<tr class="memitem:a301685b538a872897e74690d1838ecfd" id="r_a301685b538a872897e74690d1838ecfd"><td class="memItemLeft" align="right" valign="top"><a id="a301685b538a872897e74690d1838ecfd" name="a301685b538a872897e74690d1838ecfd"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>MeasureResult</b> = std::map&lt;<a class="el" href="#ab9c386084f4416f9508bc41822f929f1">NoteKey</a>, bool&gt;</td></tr>
-<tr class="memdesc:a301685b538a872897e74690d1838ecfd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accidental-display decisions for all participating notes. <br /></td></tr>
+<tr class="memitem:ae38508f8f2ff99b21c674d592acc40de" id="r_ae38508f8f2ff99b21c674d592acc40de"><td class="memItemLeft" align="right" valign="top"><a id="ae38508f8f2ff99b21c674d592acc40de" name="ae38508f8f2ff99b21c674d592acc40de"></a>
+using&#160;</td><td class="memItemRight" valign="bottom"><b>MeasureResult</b> = std::map&lt;<a class="el" href="#ab9c386084f4416f9508bc41822f929f1">NoteKey</a>, <a class="el" href="structmusx_1_1util_1_1AccidentalStatus.html">AccidentalStatus</a>&gt;</td></tr>
+<tr class="memdesc:ae38508f8f2ff99b21c674d592acc40de"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classmusx_1_1util_1_1Accidental.html" title="Calculates accidental display in a note&#39;s part, staff, measure, and pitch context.">Accidental</a> states of all participating notes. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:af2071d5b9aa35997220de3d483715941" id="r_af2071d5b9aa35997220de3d483715941"><td class="memItemLeft" align="right" valign="top"><a id="af2071d5b9aa35997220de3d483715941" name="af2071d5b9aa35997220de3d483715941"></a>
-std::map&lt; <a class="el" href="structmusx_1_1util_1_1AccidentalCache_1_1Key.html">Key</a>, <a class="el" href="#a301685b538a872897e74690d1838ecfd">MeasureResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>measures</b></td></tr>
+std::map&lt; <a class="el" href="structmusx_1_1util_1_1AccidentalCache_1_1Key.html">Key</a>, <a class="el" href="#ae38508f8f2ff99b21c674d592acc40de">MeasureResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>measures</b></td></tr>
 <tr class="memdesc:af2071d5b9aa35997220de3d483715941"><td class="mdescLeft">&#160;</td><td class="mdescRight">Completed results indexed by measure context. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>

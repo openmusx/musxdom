@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"classmusx_1_1dom_1_1TextsBase.html#a26e020fc16821d78c3d478dc0b784b15":[1,0,1,0,18,2],
+"classmusx_1_1dom_1_1TextsBase.html#a26e020fc16821d78c3d478dc0b784b15":[2,0,1,0,19,2],
 "classmusx_1_1dom_1_1TextsBase.html#aa1a2fa3e95103a2766003c68bb581d97":[1,0,1,0,18,5],
 "classmusx_1_1dom_1_1TextsBase.html#aa1a2fa3e95103a2766003c68bb581d97":[2,0,1,0,19,5],
 "classmusx_1_1dom_1_1TextsBase.html#ab3337d65545c092828c6adf9861853b2":[1,0,1,0,18,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "classmusx_1_1dom_1_1details_1_1BeamExtensionUpStem.html":[1,0,1,0,0,23],
 "classmusx_1_1dom_1_1details_1_1BeamExtensionUpStem.html":[2,0,1,0,0,23],
 "classmusx_1_1dom_1_1details_1_1BeamExtensionUpStem.html#ad41ca63b84f933637908360e620dc93e":[1,0,1,0,0,23,0],
-"classmusx_1_1dom_1_1details_1_1BeamExtensionUpStem.html#ad41ca63b84f933637908360e620dc93e":[2,0,1,0,0,23,0],
-"classmusx_1_1dom_1_1details_1_1BeamStubDirection.html":[1,0,1,0,0,24],
-"classmusx_1_1dom_1_1details_1_1BeamStubDirection.html":[2,0,1,0,0,24]
+"classmusx_1_1dom_1_1details_1_1BeamExtensionUpStem.html#ad41ca63b84f933637908360e620dc93e":[2,0,1,0,0,23,0]
 };

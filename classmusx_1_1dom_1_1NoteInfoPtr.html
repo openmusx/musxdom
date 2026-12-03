@@ -138,6 +138,8 @@ size_t&#160;</td><td class="memItemRight" valign="bottom"><b>getNoteIndex</b> ()
 <tr class="memdesc:a4766cf96435ed81abdf8309f4e267b95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the note name, octave number, actual alteration, and staff position. The staff position takes into account percussion notes and their staff position override.  <br /></td></tr>
 <tr class="memitem:ab85bfba4441f7a7a45cb2dfb1f61a729" id="r_ab85bfba4441f7a7a45cb2dfb1f61a729"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab85bfba4441f7a7a45cb2dfb1f61a729">calcAccidentalIsDisplayed</a> (<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">PitchMode</a> pitchMode=<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">PitchMode::CurrentView</a>) const</td></tr>
 <tr class="memdesc:ab85bfba4441f7a7a45cb2dfb1f61a729"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether this note displays an accidental in the requested pitch context.  <br /></td></tr>
+<tr class="memitem:a2e530b54ab61307e0a75e155134aa430" id="r_a2e530b54ab61307e0a75e155134aa430"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e530b54ab61307e0a75e155134aa430">calcAccidentalIsCourtesy</a> (<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">PitchMode</a> pitchMode=<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">PitchMode::CurrentView</a>) const</td></tr>
+<tr class="memdesc:a2e530b54ab61307e0a75e155134aa430"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether an accidental on this note would restate the alteration already in force.  <br /></td></tr>
 <tr class="memitem:a2c725e14e257f68e2c7600a8540b7457" id="r_a2c725e14e257f68e2c7600a8540b7457"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemusx_1_1dom.html#aefac507e930a2b09628fb708f47ccf2d">MusxInstance</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1PercussionNoteInfo.html">others::PercussionNoteInfo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2c725e14e257f68e2c7600a8540b7457">calcPercussionNoteInfo</a> () const</td></tr>
 <tr class="memdesc:a2c725e14e257f68e2c7600a8540b7457"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the percussion note info for this note, if any.  <br /></td></tr>
 <tr class="memitem:a63d5df50ef8820b5e585123ffa1fe5fd" id="r_a63d5df50ef8820b5e585123ffa1fe5fd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structmusx_1_1dom_1_1PercussionPlaybackKey.html">PercussionPlaybackKey</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63d5df50ef8820b5e585123ffa1fe5fd">calcPercussionPlaybackKey</a> () const</td></tr>
@@ -240,6 +242,47 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcIsIncludedInVoici
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a2e530b54ab61307e0a75e155134aa430" name="a2e530b54ab61307e0a75e155134aa430"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e530b54ab61307e0a75e155134aa430">&#9670;&#160;</a></span>calcAccidentalIsCourtesy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool musx::dom::NoteInfoPtr::calcAccidentalIsCourtesy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">PitchMode</a></td>          <td class="paramname"><span class="paramname"><em>pitchMode</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">PitchMode::CurrentView</a></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether an accidental on this note would restate the alteration already in force. </p>
+<p>Shares the calculation and cache of <a class="el" href="#ab85bfba4441f7a7a45cb2dfb1f61a729" title="Returns whether this note displays an accidental in the requested pitch context.">calcAccidentalIsDisplayed</a>. The result does not depend on whether an accidental is displayed. To get both in one call, use <a class="el" href="classmusx_1_1util_1_1Accidental.html#aac8fa7611e03b5310df10511a748405c" title="Returns whether a note displays an accidental and whether one there would be a courtesy accidental.">util::Accidental::calcStatus</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pitchMode</td><td>The pitch representation used for all notes in the calculation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False for rests, hidden entries, excluded part voices, and replacement notation. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>If this note or pitch mode is invalid. </td></tr>
+    <tr><td class="paramname">std::logic_error</td><td>If the note cannot be found in its measure context. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="ab85bfba4441f7a7a45cb2dfb1f61a729" name="ab85bfba4441f7a7a45cb2dfb1f61a729"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab85bfba4441f7a7a45cb2dfb1f61a729">&#9670;&#160;</a></span>calcAccidentalIsDisplayed()</h2>
 

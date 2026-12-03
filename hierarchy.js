@@ -2,6 +2,7 @@ var hierarchy =
 [
     [ "musx::util::Accidental", "classmusx_1_1util_1_1Accidental.html", null ],
     [ "musx::util::AccidentalCache", "structmusx_1_1util_1_1AccidentalCache.html", null ],
+    [ "musx::util::AccidentalStatus", "structmusx_1_1util_1_1AccidentalStatus.html", null ],
     [ "musx::dom::NoteInfoPtr::ArpeggiatedTieInfo", "structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html", null ],
     [ "musx::util::NoteInfoPtr::ArpeggiatedTieInfo", "structmusx_1_1util_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html", null ],
     [ "musx::util::ArpeggioSpanCandidate", "structmusx_1_1util_1_1ArpeggioSpanCandidate.html", null ],

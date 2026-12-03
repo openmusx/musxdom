@@ -1,5 +1,7 @@
 var NAVTREEINDEX17 =
 {
+"classmusx_1_1dom_1_1others_1_1FontDefinition.html#a38921f40d000ea7597e1485f6726e0b7":[1,0,1,0,1,25,4],
+"classmusx_1_1dom_1_1others_1_1FontDefinition.html#a38921f40d000ea7597e1485f6726e0b7":[2,0,1,0,1,25,4],
 "classmusx_1_1dom_1_1others_1_1FontDefinition.html#a4370bbd2dead1871485c45ebc811f16b":[1,0,1,0,1,25,2],
 "classmusx_1_1dom_1_1others_1_1FontDefinition.html#a4370bbd2dead1871485c45ebc811f16b":[2,0,1,0,1,25,2],
 "classmusx_1_1dom_1_1others_1_1FontDefinition.html#a5ab1f7c8015fbf95b296fdf824cacdb5":[1,0,1,0,1,25,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX17 =
 "classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ab5e72426d1e44dc8d12632441c8726a9":[1,0,1,0,1,34,5],
 "classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ab5e72426d1e44dc8d12632441c8726a9":[2,0,1,0,1,34,5],
 "classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ac11a69fdbc848f69a7e19c624e256af2":[1,0,1,0,1,34,20],
-"classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ac11a69fdbc848f69a7e19c624e256af2":[2,0,1,0,1,34,20],
-"classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ac1d0021a79211919ff768db947af5a8f":[1,0,1,0,1,34,21],
-"classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ac1d0021a79211919ff768db947af5a8f":[2,0,1,0,1,34,21]
+"classmusx_1_1dom_1_1others_1_1MarkingCategory.html#ac11a69fdbc848f69a7e19c624e256af2":[2,0,1,0,1,34,20]
 };

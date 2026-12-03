@@ -102,15 +102,65 @@ $(function(){initNavTree('classmusx_1_1util_1_1Accidental.html','','classmusx_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a121f5d2f977793638f132ae8b43cd44d" id="r_a121f5d2f977793638f132ae8b43cd44d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a121f5d2f977793638f132ae8b43cd44d">calcIsDisplayed</a> (const <a class="el" href="classmusx_1_1dom_1_1NoteInfoPtr.html">dom::NoteInfoPtr</a> &amp;note, <a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">dom::PitchMode</a> pitchMode=<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">dom::PitchMode::CurrentView</a>)</td></tr>
-<tr class="memdesc:a121f5d2f977793638f132ae8b43cd44d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a note displays an accidental, including explicit and courtesy choices.  <br /></td></tr>
+<tr class="memitem:aac8fa7611e03b5310df10511a748405c" id="r_aac8fa7611e03b5310df10511a748405c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structmusx_1_1util_1_1AccidentalStatus.html">AccidentalStatus</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac8fa7611e03b5310df10511a748405c">calcStatus</a> (const <a class="el" href="classmusx_1_1dom_1_1NoteInfoPtr.html">dom::NoteInfoPtr</a> &amp;note, <a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">dom::PitchMode</a> pitchMode=<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">dom::PitchMode::CurrentView</a>)</td></tr>
+<tr class="memdesc:aac8fa7611e03b5310df10511a748405c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a note displays an accidental and whether one there would be a courtesy accidental.  <br /></td></tr>
+<tr class="memitem:a4fc2a966efc809034c9ad6b2d63c102c" id="r_a4fc2a966efc809034c9ad6b2d63c102c"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fc2a966efc809034c9ad6b2d63c102c">calcIsDisplayed</a> (const <a class="el" href="classmusx_1_1dom_1_1NoteInfoPtr.html">dom::NoteInfoPtr</a> &amp;note, <a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">dom::PitchMode</a> pitchMode=<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">dom::PitchMode::CurrentView</a>)</td></tr>
+<tr class="memdesc:a4fc2a966efc809034c9ad6b2d63c102c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether a note displays an accidental, including explicit and courtesy choices.  <br /></td></tr>
+<tr class="memitem:ac5f6a7c8681c7810e70d031223072dc0" id="r_ac5f6a7c8681c7810e70d031223072dc0"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5f6a7c8681c7810e70d031223072dc0">calcIsCourtesy</a> (const <a class="el" href="classmusx_1_1dom_1_1NoteInfoPtr.html">dom::NoteInfoPtr</a> &amp;note, <a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">dom::PitchMode</a> pitchMode=<a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">dom::PitchMode::CurrentView</a>)</td></tr>
+<tr class="memdesc:ac5f6a7c8681c7810e70d031223072dc0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns whether an accidental at a note would restate the alteration already in force.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Calculates accidental display in a note's part, staff, measure, and pitch context. </p>
 <p>Results are shared by all note wrappers belonging to the document. The first query evaluates the participating layers of the measure. Call <a class="el" href="classmusx_1_1dom_1_1Document.html#aaa4cd29b0e4a7d56cc1871835eba8dd4" title="Discards all cached accidental-display results for this document.">Document::clearAccidentalCache</a> after editing notes, frames, staff settings, key signatures, part voicing, or pitch display settings. Glyph selection, accidental positioning, staff-system visibility, and page clipping are excluded. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="a121f5d2f977793638f132ae8b43cd44d" name="a121f5d2f977793638f132ae8b43cd44d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a121f5d2f977793638f132ae8b43cd44d">&#9670;&#160;</a></span>calcIsDisplayed()</h2>
+<a id="ac5f6a7c8681c7810e70d031223072dc0" name="ac5f6a7c8681c7810e70d031223072dc0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5f6a7c8681c7810e70d031223072dc0">&#9670;&#160;</a></span>calcIsCourtesy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool musx::util::Accidental::calcIsCourtesy </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmusx_1_1dom_1_1NoteInfoPtr.html">dom::NoteInfoPtr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>note</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">dom::PitchMode</a></td>          <td class="paramname"><span class="paramname"><em>pitchMode</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">dom::PitchMode::CurrentView</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether an accidental at a note would restate the alteration already in force. </p>
+<p>See <a class="el" href="structmusx_1_1util_1_1AccidentalStatus.html#a3e4fdd46155b6cb5ad2ef41b31b8df62">AccidentalStatus::isCourtesy</a>. The result does not depend on whether an accidental is displayed. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">note</td><td>The note to inspect. Must be valid. </td></tr>
+    <tr><td class="paramname">pitchMode</td><td>The pitch representation to use for the entire measure calculation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>False for rests, hidden entries, excluded part voices, and notation that replaces accidentals. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>If the note or pitch mode is invalid. </td></tr>
+    <tr><td class="paramname">std::logic_error</td><td>If the note cannot be found in its measure context. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4fc2a966efc809034c9ad6b2d63c102c" name="a4fc2a966efc809034c9ad6b2d63c102c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fc2a966efc809034c9ad6b2d63c102c">&#9670;&#160;</a></span>calcIsDisplayed()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -131,7 +181,7 @@ Static Public Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -145,6 +195,52 @@ Static Public Member Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>False for rests, hidden entries, excluded part voices, and notation that replaces accidentals. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>If the note or pitch mode is invalid. </td></tr>
+    <tr><td class="paramname">std::logic_error</td><td>If the note cannot be found in its measure context. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aac8fa7611e03b5310df10511a748405c" name="aac8fa7611e03b5310df10511a748405c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac8fa7611e03b5310df10511a748405c">&#9670;&#160;</a></span>calcStatus()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structmusx_1_1util_1_1AccidentalStatus.html">AccidentalStatus</a> musx::util::Accidental::calcStatus </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classmusx_1_1dom_1_1NoteInfoPtr.html">dom::NoteInfoPtr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>note</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398">dom::PitchMode</a></td>          <td class="paramname"><span class="paramname"><em>pitchMode</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="namespacemusx_1_1dom.html#a652018b9275f7a37b1a022e5d3f3b398a0927f41ac54c89b52ea38691ce7e9696">dom::PitchMode::CurrentView</a></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns whether a note displays an accidental and whether one there would be a courtesy accidental. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">note</td><td>The note to inspect. Must be valid. </td></tr>
+    <tr><td class="paramname">pitchMode</td><td>The pitch representation to use for the entire measure calculation. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Both fields false for rests, hidden entries, excluded part voices, and notation that replaces accidentals. </dd></dl>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname">std::invalid_argument</td><td>If the note or pitch mode is invalid. </td></tr>
