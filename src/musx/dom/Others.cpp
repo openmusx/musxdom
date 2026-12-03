@@ -146,6 +146,81 @@ MusxInstanceList<Entry> Frame::getEntries() const
 }
 
 // **************************
+// ***** FretInstrument *****
+// **************************
+
+namespace {
+
+// The pitch offsets of frets 1 through MAX_DIATONIC_FRET for a diatonic instrument, or an empty vector
+// for a chromatic one.
+std::vector<int> calcDiatonicFretTable(const std::vector<int>& fretSteps)
+{
+    std::vector<int> result;
+    for (const int step : fretSteps) {
+        if (step >= 1 && step <= FretInstrument::MAX_DIATONIC_FRET_STEP) {
+            result.push_back(step);
+        }
+    }
+    std::sort(result.begin(), result.end());
+    result.erase(std::unique(result.begin(), result.end()), result.end());
+    if (!result.empty()) {
+        while (int(result.size()) < FretInstrument::MAX_DIATONIC_FRET) {
+            result.push_back(result.back() + 1);
+        }
+    }
+    return result;
+}
+
+} // namespace
+
+bool FretInstrument::hasChromaticFrets() const
+{
+    const auto table = calcDiatonicFretTable(fretSteps);
+    const int lastFret = (std::min)(numFrets, int(table.size()));
+    for (int fret = 1; fret <= lastFret; fret++) {
+        if (table[size_t(fret - 1)] != fret) {
+            return false;
+        }
+    }
+    return true;
+}
+
+int FretInstrument::calcPitchOffsetForFret(int fret) const
+{
+    if (fret < 1) {
+        return fret;
+    }
+    const auto table = calcDiatonicFretTable(fretSteps);
+    if (table.empty()) {
+        return fret;
+    }
+    if (fret > MAX_DIATONIC_FRET) {
+        return 0;
+    }
+    return table[size_t(fret - 1)];
+}
+
+FretInstrument::FretForPitch FretInstrument::calcFretForPitchOffset(int pitchOffset) const
+{
+    if (pitchOffset < 1) {
+        return { pitchOffset, true };
+    }
+    const auto table = calcDiatonicFretTable(fretSteps);
+    if (table.empty()) {
+        return { pitchOffset, true };
+    }
+    for (size_t index = 0; index < table.size(); index++) {
+        if (table[index] == pitchOffset) {
+            return { int(index) + 1, true };
+        }
+        if (table[index] > pitchOffset) {
+            return { int(index), false };
+        }
+    }
+    return { 0, true };
+}
+
+// **************************
 // ***** FretboardGroup *****
 // **************************
 

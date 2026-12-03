@@ -792,6 +792,7 @@ public:
         int  pitch{};       ///< Open-string MIDI pitch (60 is middle-C.)
         int  nutOffset{};   ///< Optional nut offset in frets (half-steps). The Finale U.I. does not appear to have
                             ///< a way to modify it, so normally it will be zero. A Plugin could have modified it, however.
+                            ///< It is not applied when placing notes on strings or calculating their fret numbers.
 
         static const xml::XmlElementArray<StringInfo>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
     };
@@ -800,11 +801,48 @@ public:
     int numStrings{};               ///< Number of strings (max is 24)
     std::string name;               ///< Display name
     std::vector<std::shared_ptr<StringInfo>> strings;  ///< One entry per string: strings.size() should equal #numStrings.
-    std::vector<int> fretSteps;     ///< Sequence of fret intervals (in half-steps) measured from the open string.
-                                    ///< If empty, all frets are treated as consecutive half-steps (chromatic).
-                                    ///< If shorter than #numFrets, any unspecified frets default to one half-step
-                                    ///< above the previous value. (xml node is `<diatonic>`)
+    std::vector<int> fretSteps;     ///< The pitch of each fret, as half-steps above the open string. Order and duplicates
+                                    ///< do not matter, and values outside 1 through #MAX_DIATONIC_FRET_STEP are ignored.
+                                    ///< Sorted, the values are frets 1, 2, 3, and so on. Frets past the last value continue
+                                    ///< one half-step apart. If no value is used, all frets are consecutive half-steps
+                                    ///< (chromatic). (xml node is `<diatonic>`)
     ClefIndex speedyClef{};         ///< The clef to use when entering notes for this instrument in Speedy Entry.
+
+    /// @brief The largest #fretSteps value that is used.
+    static constexpr int MAX_DIATONIC_FRET_STEP = 32;
+
+    /// @brief The highest fret of a diatonic instrument that #calcPitchOffsetForFret and #calcFretForPitchOffset support.
+    static constexpr int MAX_DIATONIC_FRET = 63;
+
+    /// @struct FretForPitch
+    /// @brief The fret Finale assigns to a pitch on one string. See #calcFretForPitchOffset.
+    struct FretForPitch
+    {
+        int fret{};         ///< The fret number. Zero is the open string. Negative values are below the open string.
+        bool exact{ true }; ///< False if no fret produces the pitch. #fret is then the fret below it.
+    };
+
+    /// @brief Returns true if every fret from 1 through #numFrets is one half-step above the fret below it,
+    /// so that a fret number is always the number of half-steps above the open string.
+    ///
+    /// This is true when #fretSteps is empty and also when its values make every fret a half-step apart. When it is
+    /// false, a pitch's fret cannot be found from the pitch and the open string alone; see #calcFretForPitchOffset.
+    [[nodiscard]] bool hasChromaticFrets() const;
+
+    /// @brief Calculates the pitch of a fret, as half-steps above the open string.
+    ///
+    /// On a chromatic instrument, and for frets less than 1, the result is @p fret. On a diatonic instrument,
+    /// a fret above #MAX_DIATONIC_FRET is outside the supported range, and the result is 0.
+    /// @param fret The fret number.
+    [[nodiscard]] int calcPitchOffsetForFret(int fret) const;
+
+    /// @brief Calculates the fret Finale assigns to a pitch.
+    ///
+    /// On a chromatic instrument, and for offsets less than 1, the fret is @p pitchOffset and is exact. On a
+    /// diatonic instrument, a pitch between two frets gets the lower fret, marked inexact, and a pitch above
+    /// fret #MAX_DIATONIC_FRET is outside the supported range and gets fret 0.
+    /// @param pitchOffset The pitch as half-steps above the open string.
+    [[nodiscard]] FretForPitch calcFretForPitchOffset(int pitchOffset) const;
 
     void integrityCheck(const std::shared_ptr<EnigmaBase>& ptrToThis) override
     {

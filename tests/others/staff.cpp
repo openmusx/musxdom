@@ -1433,3 +1433,57 @@ TEST(StaffTest, LyricsLineInfo)
         EXPECT_EQ(lyricsLineInfo[1].lyricNumber, 6);
     }
 }
+
+TEST(StaffTest, GetFretInstrument)
+{
+    constexpr static musxtest::string_view xml = R"xml(
+<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <fretInst cmper="1">
+      <numFrets>20</numFrets>
+      <numStrings>1</numStrings>
+      <name>Guitar</name>
+      <string>
+        <pitch>40</pitch>
+      </string>
+    </fretInst>
+    <staffSpec cmper="1">
+      <staffLines>6</staffLines>
+      <lineSpace>24</lineSpace>
+      <notationStyle>tab</notationStyle>
+      <fretInstID>1</fretInstID>
+    </staffSpec>
+    <staffSpec cmper="2">
+      <staffLines>6</staffLines>
+      <lineSpace>24</lineSpace>
+      <notationStyle>tab</notationStyle>
+      <fretInstID>7</fretInstID>
+    </staffSpec>
+    <staffSpec cmper="3">
+      <staffLines>5</staffLines>
+      <lineSpace>24</lineSpace>
+    </staffSpec>
+  </others>
+</finale>
+    )xml";
+
+    auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(xml);
+    auto others = doc->getOthers();
+    ASSERT_TRUE(others);
+
+    auto tabStaff = others->get<others::Staff>(SCORE_PARTID, 1);
+    ASSERT_TRUE(tabStaff);
+    auto fretInst = tabStaff->getFretInstrument();
+    ASSERT_TRUE(fretInst);
+    EXPECT_EQ(fretInst->getCmper(), 1);
+    EXPECT_EQ(fretInst->name, "Guitar");
+
+    auto missingInstStaff = others->get<others::Staff>(SCORE_PARTID, 2);
+    ASSERT_TRUE(missingInstStaff);
+    EXPECT_FALSE(missingInstStaff->getFretInstrument());
+
+    auto standardStaff = others->get<others::Staff>(SCORE_PARTID, 3);
+    ASSERT_TRUE(standardStaff);
+    EXPECT_FALSE(standardStaff->getFretInstrument());
+}

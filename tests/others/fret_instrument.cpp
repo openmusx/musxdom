@@ -295,3 +295,207 @@ TEST(FretboardStyle, PreservesWhitespaceInName)
     ASSERT_FALSE(styles.empty());
     EXPECT_EQ(styles.front()->name, "Jazz 2");
 }
+
+TEST(FretInstrument, FretPitchOffsets)
+{
+    constexpr static musxtest::string_view xml = R"xml(
+<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <fretInst cmper="1">
+      <numFrets>20</numFrets>
+      <numStrings>1</numStrings>
+      <name>Chromatic</name>
+      <string>
+        <pitch>40</pitch>
+      </string>
+    </fretInst>
+    <fretInst cmper="2">
+      <numFrets>20</numFrets>
+      <numStrings>1</numStrings>
+      <name>Diatonic</name>
+      <string>
+        <pitch>50</pitch>
+      </string>
+      <diatonic>
+        <fret>2</fret>
+        <fret>4</fret>
+        <fret>5</fret>
+        <fret>7</fret>
+        <fret>9</fret>
+        <fret>11</fret>
+        <fret>12</fret>
+        <fret>14</fret>
+        <fret>16</fret>
+        <fret>17</fret>
+        <fret>19</fret>
+        <fret>21</fret>
+        <fret>22</fret>
+      </diatonic>
+    </fretInst>
+    <fretInst cmper="3">
+      <numFrets>20</numFrets>
+      <numStrings>1</numStrings>
+      <name>Unordered</name>
+      <string>
+        <pitch>50</pitch>
+      </string>
+      <diatonic>
+        <fret>7</fret>
+        <fret>0</fret>
+        <fret>2</fret>
+        <fret>2</fret>
+        <fret>40</fret>
+        <fret>4</fret>
+      </diatonic>
+    </fretInst>
+    <fretInst cmper="4">
+      <numFrets>20</numFrets>
+      <numStrings>1</numStrings>
+      <name>No usable steps</name>
+      <string>
+        <pitch>50</pitch>
+      </string>
+      <diatonic>
+        <fret>0</fret>
+        <fret>33</fret>
+      </diatonic>
+    </fretInst>
+  </others>
+</finale>
+    )xml";
+
+    auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(xml);
+    auto others = doc->getOthers();
+    ASSERT_TRUE(others);
+
+    using FretForPitch = others::FretInstrument::FretForPitch;
+    auto checkFret = [](const FretForPitch& actual, int fret, bool exact, int offset) {
+        EXPECT_EQ(actual.fret, fret) << "pitch offset " << offset;
+        EXPECT_EQ(actual.exact, exact) << "pitch offset " << offset;
+    };
+
+    auto chromatic = others->get<others::FretInstrument>(SCORE_PARTID, 1);
+    ASSERT_TRUE(chromatic);
+    EXPECT_TRUE(chromatic->hasChromaticFrets());
+    EXPECT_EQ(chromatic->calcPitchOffsetForFret(0), 0);
+    EXPECT_EQ(chromatic->calcPitchOffsetForFret(5), 5);
+    EXPECT_EQ(chromatic->calcPitchOffsetForFret(70), 70);
+    checkFret(chromatic->calcFretForPitchOffset(5), 5, true, 5);
+    checkFret(chromatic->calcFretForPitchOffset(-3), -3, true, -3);
+    checkFret(chromatic->calcFretForPitchOffset(30), 30, true, 30);
+
+    // Frets 1-13 are the listed steps; later frets continue a half-step apart from 22.
+    auto diatonic = others->get<others::FretInstrument>(SCORE_PARTID, 2);
+    ASSERT_TRUE(diatonic);
+    EXPECT_FALSE(diatonic->hasChromaticFrets());
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(0), 0);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(-2), -2);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(1), 2);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(3), 5);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(13), 22);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(14), 23);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(others::FretInstrument::MAX_DIATONIC_FRET), 72);
+    EXPECT_EQ(diatonic->calcPitchOffsetForFret(others::FretInstrument::MAX_DIATONIC_FRET + 1), 0);
+    checkFret(diatonic->calcFretForPitchOffset(0), 0, true, 0);
+    checkFret(diatonic->calcFretForPitchOffset(-3), -3, true, -3);
+    checkFret(diatonic->calcFretForPitchOffset(1), 0, false, 1);
+    checkFret(diatonic->calcFretForPitchOffset(2), 1, true, 2);
+    checkFret(diatonic->calcFretForPitchOffset(3), 1, false, 3);
+    checkFret(diatonic->calcFretForPitchOffset(6), 3, false, 6);
+    checkFret(diatonic->calcFretForPitchOffset(22), 13, true, 22);
+    checkFret(diatonic->calcFretForPitchOffset(23), 14, true, 23);
+    checkFret(diatonic->calcFretForPitchOffset(72), others::FretInstrument::MAX_DIATONIC_FRET, true, 72);
+    checkFret(diatonic->calcFretForPitchOffset(73), 0, true, 73);
+
+    // Order, duplicates, and values outside 1-32 do not matter: the frets are 2, 4, 7, then chromatic.
+    auto unordered = others->get<others::FretInstrument>(SCORE_PARTID, 3);
+    ASSERT_TRUE(unordered);
+    EXPECT_FALSE(unordered->hasChromaticFrets());
+    EXPECT_EQ(unordered->calcPitchOffsetForFret(1), 2);
+    EXPECT_EQ(unordered->calcPitchOffsetForFret(2), 4);
+    EXPECT_EQ(unordered->calcPitchOffsetForFret(3), 7);
+    EXPECT_EQ(unordered->calcPitchOffsetForFret(4), 8);
+    checkFret(unordered->calcFretForPitchOffset(5), 2, false, 5);
+    checkFret(unordered->calcFretForPitchOffset(8), 4, true, 8);
+
+    auto noUsableSteps = others->get<others::FretInstrument>(SCORE_PARTID, 4);
+    ASSERT_TRUE(noUsableSteps);
+    EXPECT_TRUE(noUsableSteps->hasChromaticFrets());
+    EXPECT_EQ(noUsableSteps->calcPitchOffsetForFret(3), 3);
+    checkFret(noUsableSteps->calcFretForPitchOffset(3), 3, true, 3);
+}
+
+TEST(FretInstrument, ChromaticFretSteps)
+{
+    constexpr static musxtest::string_view xml = R"xml(
+<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <fretInst cmper="1">
+      <numFrets>20</numFrets>
+      <numStrings>1</numStrings>
+      <name>Listed half-steps</name>
+      <string>
+        <pitch>40</pitch>
+      </string>
+      <diatonic>
+        <fret>3</fret>
+        <fret>1</fret>
+        <fret>2</fret>
+      </diatonic>
+    </fretInst>
+    <fretInst cmper="2">
+      <numFrets>4</numFrets>
+      <numStrings>1</numStrings>
+      <name>Gap past the last fret</name>
+      <string>
+        <pitch>40</pitch>
+      </string>
+      <diatonic>
+        <fret>1</fret>
+        <fret>2</fret>
+        <fret>3</fret>
+        <fret>4</fret>
+        <fret>6</fret>
+      </diatonic>
+    </fretInst>
+    <fretInst cmper="3">
+      <numFrets>5</numFrets>
+      <numStrings>1</numStrings>
+      <name>Gap at the last fret</name>
+      <string>
+        <pitch>40</pitch>
+      </string>
+      <diatonic>
+        <fret>1</fret>
+        <fret>2</fret>
+        <fret>3</fret>
+        <fret>4</fret>
+        <fret>6</fret>
+      </diatonic>
+    </fretInst>
+  </others>
+</finale>
+    )xml";
+
+    auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(xml);
+    auto others = doc->getOthers();
+    ASSERT_TRUE(others);
+
+    // Frets 1, 2, 3 and the half-steps that follow them make every fret chromatic.
+    auto listedHalfSteps = others->get<others::FretInstrument>(SCORE_PARTID, 1);
+    ASSERT_TRUE(listedHalfSteps);
+    EXPECT_TRUE(listedHalfSteps->hasChromaticFrets());
+    EXPECT_EQ(listedHalfSteps->calcPitchOffsetForFret(10), 10);
+
+    // Only frets up to numFrets count.
+    auto gapPastLastFret = others->get<others::FretInstrument>(SCORE_PARTID, 2);
+    ASSERT_TRUE(gapPastLastFret);
+    EXPECT_TRUE(gapPastLastFret->hasChromaticFrets());
+
+    auto gapAtLastFret = others->get<others::FretInstrument>(SCORE_PARTID, 3);
+    ASSERT_TRUE(gapAtLastFret);
+    EXPECT_FALSE(gapAtLastFret->hasChromaticFrets());
+    EXPECT_EQ(gapAtLastFret->calcPitchOffsetForFret(5), 6);
+}

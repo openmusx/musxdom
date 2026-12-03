@@ -44,6 +44,7 @@ class ShapeNoteBase;
 namespace others {
 
 class StaffStyle;
+class FretInstrument;
 /**
  * @class Staff
  * @brief Represents the definition of a Finale staff.
@@ -305,6 +306,12 @@ public:
 
     /// @brief Returns the @ref MultiStaffInstrumentGroup for this staff if it is part of one in the data. Otherwise nullptr.
     MusxInstance<MultiStaffInstrumentGroup> getMultiStaffInstGroup() const;
+
+    /// @brief Returns the @ref FretInstrument that defines this staff's tablature strings.
+    ///
+    /// Call this on a @ref StaffComposite to include staff-style changes at a musical location.
+    /// @return The fret instrument, or nullptr if #fretInstId is 0 or the document has no such instrument.
+    [[nodiscard]] MusxInstance<FretInstrument> getFretInstrument() const;
 
     /// @brief Returns the @ref details::StaffGroup for this staff if it is part of a multistaff instrument (as defined in #Document::getInstruments).
     /// @param forPartId The part id to use.
