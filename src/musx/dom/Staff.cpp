@@ -310,6 +310,14 @@ MusxInstance<MultiStaffInstrumentGroup> Staff::getMultiStaffInstGroup() const
     return nullptr;
 }
 
+MusxInstance<FretInstrument> Staff::getFretInstrument() const
+{
+    if (!fretInstId) {
+        return nullptr;
+    }
+    return getDocument()->getOthers()->get<FretInstrument>(getRequestedPartId(), fretInstId);
+}
+
 MusxInstance<details::StaffGroup> Staff::getMultiStaffInstVisualGroup(Cmper forPartId) const
 {
     const auto groupId = [&]() -> std::optional<Cmper> {

@@ -55,6 +55,7 @@ add_executable(musxdomtests
     entries/entries.cpp
     entries/layer_settings.cpp
     entries/slurs.cpp
+    entries/tablature.cpp
     entries/keysigs.cpp
     entries/ties.cpp
     entries/tie_contours.cpp
