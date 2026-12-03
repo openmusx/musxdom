@@ -123,15 +123,15 @@ std::vector<TablaturePosition> Tablature::calcPositions(const dom::EntryInfoPtr&
             continue;
         }
         int chosenString = 0;
-        int chosenFret = std::numeric_limits<int>::max();
+        int chosenFret = (std::numeric_limits<int>::max)();
         bool chosenExact = true;
         int bestSpanString = 0;
         int bestSpanFret = 0;
-        int bestSpan = std::numeric_limits<int>::max();
+        int bestSpan = (std::numeric_limits<int>::max)();
         int lowestPitchString = 0;
         int lowestPitchFret = 0;
         bool lowestPitchExact = true;
-        int lowestPitch = std::numeric_limits<int>::max();
+        int lowestPitch = (std::numeric_limits<int>::max)();
         int inexactString = 0;
         int inexactFret = -1;
         bool hasInexact = false;
