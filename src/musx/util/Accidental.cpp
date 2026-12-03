@@ -65,6 +65,7 @@ struct AccidentalNoteOccurrence
     bool redisplay{};
     bool visible{};
     bool displayed{};
+    bool automatic{}; // Finale's automatic rules would display an accidental here, were it not forced either way.
 
     auto order() const
     {
@@ -114,7 +115,7 @@ std::vector<AccidentalNoteOccurrence> collectAccidentalNotes(const details::GFra
             const bool visible = entryDisplaysPitchedNotesForAccidentals(entry, *staff);
             for (auto note = NoteInfoPtr(entry, 0); note; note = note.getNext()) {
                 const auto identity = makeAccidentalNoteKey(note);
-                results.emplace(identity, false);
+                results.emplace(identity, AccidentalStatus{});
                 if (!rawEntry->isNote || (context.getPolicyPartVoicing() && !note.calcIsIncludedInVoicing())) {
                     continue;
                 }
@@ -155,6 +156,12 @@ bool resolveSimultaneousAccidentals(std::vector<AccidentalNoteOccurrence>& notes
         conflict |= note.alteration != firstAlteration;
         allSuppressedTies &= note.tied && !note.forcedShow;
         anyTie |= note.tied;
+    }
+    // Simultaneous notes of one step with different alterations each need their accidental.
+    if (conflict) {
+        for (size_t index = begin; index < end; ++index) {
+            notes[index].automatic = !notes[index].tied;
+        }
     }
     if (allSuppressedTies) {
         return false;
@@ -224,6 +231,35 @@ void evaluatePitchAccidentals(std::vector<AccidentalNoteOccurrence>& notes, size
                 history[previous.layer] = AccidentalLayerHistory{ previous.alteration, historyEnd };
                 ++historyEnd;
             }
+            // A staff that redisplays layer accidentals restates one that differs from the layer's own last
+            // alteration or, with none, from the key or from the most recent alteration in another layer.
+            const auto calcLayerRedisplay = [&]() {
+                const auto& sameLayer = history[note.layer];
+                std::optional<AccidentalLayerHistory> otherLayer;
+                for (LayerIndex layer = 0; layer < MAX_LAYERS; ++layer) {
+                    if (layer != note.layer && history[layer]
+                        && (!otherLayer || history[layer]->order > otherLayer->order)) {
+                        otherLayer = history[layer];
+                    }
+                }
+                if (sameLayer) {
+                    return note.alteration != sameLayer->alteration;
+                } else if (otherLayer) {
+                    return note.alteration != note.baseline || note.alteration != otherLayer->alteration;
+                }
+                return false;
+            };
+            // The same rules, ignoring the note's own freeze and parentheses. A tie carries the alteration.
+            if (index == begin) {
+                note.automatic = note.alteration != note.baseline;
+            } else if (note.alteration != precedingAlteration) {
+                note.automatic = true;
+            } else if (pending && note.position != initialPosition) {
+                note.automatic = true;
+            } else if (note.redisplay) {
+                note.automatic = calcLayerRedisplay();
+            }
+            note.automatic &= !note.tied;
             if (index == begin) {
                 const bool needed = note.alteration != note.baseline;
                 if (!note.frozen && !note.tied) {
@@ -239,19 +275,7 @@ void evaluatePitchAccidentals(std::vector<AccidentalNoteOccurrence>& notes, size
                 note.displayed = true;
                 pending = false;
             } else if (note.redisplay) {
-                const auto& sameLayer = history[note.layer];
-                std::optional<AccidentalLayerHistory> otherLayer;
-                for (LayerIndex layer = 0; layer < MAX_LAYERS; ++layer) {
-                    if (layer != note.layer && history[layer]
-                        && (!otherLayer || history[layer]->order > otherLayer->order)) {
-                        otherLayer = history[layer];
-                    }
-                }
-                if (sameLayer) {
-                    note.displayed |= note.alteration != sameLayer->alteration;
-                } else if (otherLayer) {
-                    note.displayed |= note.alteration != note.baseline || note.alteration != otherLayer->alteration;
-                }
+                note.displayed |= calcLayerRedisplay();
             }
             if (note.parenthesized && !note.frozen && !note.tied) {
                 note.displayed = true;
@@ -277,14 +301,14 @@ AccidentalMeasureResult calculateMeasureAccidentals(const details::GFrameHoldCon
         begin = end;
     }
     for (const auto& note : notes) {
-        results.at(note.identity) = note.visible && note.displayed;
+        results.at(note.identity) = AccidentalStatus{ note.visible && note.displayed, note.visible && !note.automatic };
     }
     return results;
 }
 
 } // namespace
 
-bool Accidental::calcIsDisplayed(const dom::NoteInfoPtr& note, dom::PitchMode pitchMode)
+AccidentalStatus Accidental::calcStatus(const dom::NoteInfoPtr& note, dom::PitchMode pitchMode)
 {
     MUSX_ASSERT_IF(!note) {
         throw std::invalid_argument("Accidental calculation requires a valid note.");
@@ -316,7 +340,7 @@ bool Accidental::calcIsDisplayed(const dom::NoteInfoPtr& note, dom::PitchMode pi
     const auto result = found->second.find(makeAccidentalNoteKey(note));
     if (result == found->second.end()) {
         if (!context.calcPolicyVoicingIncludesLayer(frame->getLayerIndex())) {
-            return false;
+            return {};
         }
         assert(false);
         throw std::logic_error("Accidental note was not found in its measure context.");

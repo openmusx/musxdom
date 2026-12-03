@@ -3168,6 +3168,11 @@ bool NoteInfoPtr::calcAccidentalIsDisplayed(PitchMode pitchMode) const
     return util::Accidental::calcIsDisplayed(*this, pitchMode);
 }
 
+bool NoteInfoPtr::calcAccidentalIsCourtesy(PitchMode pitchMode) const
+{
+    return util::Accidental::calcIsCourtesy(*this, pitchMode);
+}
+
 MusxInstance<others::PercussionNoteInfo> NoteInfoPtr::calcPercussionNoteInfo() const
 {
     auto entry = getEntryInfo()->getEntry();

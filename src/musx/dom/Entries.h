@@ -1778,6 +1778,16 @@ public:
     [[nodiscard]]
     bool calcAccidentalIsDisplayed(PitchMode pitchMode = PitchMode::CurrentView) const;
 
+    /// @brief Returns whether an accidental on this note would restate the alteration already in force.
+    /// @details Shares the calculation and cache of #calcAccidentalIsDisplayed. The result does not depend on whether
+    /// an accidental is displayed. To get both in one call, use util::Accidental::calcStatus.
+    /// @param pitchMode The pitch representation used for all notes in the calculation.
+    /// @return False for rests, hidden entries, excluded part voices, and replacement notation.
+    /// @throws std::invalid_argument If this note or pitch mode is invalid.
+    /// @throws std::logic_error If the note cannot be found in its measure context.
+    [[nodiscard]]
+    bool calcAccidentalIsCourtesy(PitchMode pitchMode = PitchMode::CurrentView) const;
+
     /// @brief Calculates the percussion note info for this note, if any.
     /// @return If the note is on a percussion staff and has percussion note info assigned, returns it. Otherwise `nullptr`.
     [[nodiscard]]
