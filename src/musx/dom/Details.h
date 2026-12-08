@@ -820,7 +820,7 @@ public:
     Evpu vertOff{};                 ///< Vertical offset of chord (in EVPU)
     Evpu fbHorzOff{};               ///< Horizontal offset of fretboard (in EVPU)
     Evpu fbVertOff{};               ///< Vertical offset of fretboard (in EVPU)
-    Edu horzEdu{};                  ///< Edu position in measure
+    Edu horzEdu{};                  ///< Edu position in the measure, in staff edu
     int chPercent{};                ///< Chord scaling (100 means 100%)
     int fbPercent{};                ///< FretboardDiagram scaling (100 means 100%)
 
@@ -1583,7 +1583,7 @@ public:
     }
 
     Cmper block{};      ///< Text block ID
-    Edu xDispEdu{};     ///< Positive horizontal displacement in Edu (xml node is `<xdispEdu>`)
+    Edu xDispEdu{};     ///< Positive horizontal displacement in staff edu (xml node is `<xdispEdu>`)
                         ///< Note that the UI apparently interpolates between Evpu and Edu for this field.
     Evpu xDispEvpu{};   ///< Negative horizontal displacement in Evpu, when #xDispEdu is zero. (xml node is `<xdispEvpu>`)
     Evpu yDisp{};       ///< Vertical displacement in Evpu (xml node is `<ydisp>`)
