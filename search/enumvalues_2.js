@@ -30,5 +30,5 @@ var searchData=
   ['custom_27',['Custom',['../classmusx_1_1dom_1_1details_1_1FretboardDiagram.html#a6d4d2c889167564a58c02dcdc073f231a90589c47f06eb971d548591f23c285af',1,'musx::dom::details::FretboardDiagram::Custom'],['../classmusx_1_1dom_1_1others_1_1Measure.html#a6d4c0949f42ef1f337f8e2ae0ee0c117a90589c47f06eb971d548591f23c285af',1,'musx::dom::others::Measure::Custom']]],
   ['customline_28',['CustomLine',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a7b869b52ed9d931b235b79d2c4ed1e6fa132aa8be81626232ff23df91eb3ab3d0',1,'musx::dom::others::SmartShape']]],
   ['customstem_29',['CustomStem',['../classmusx_1_1dom_1_1others_1_1ShapeDef.html#a4e05317e58b0ffb056cf6db866448621a70ea031182a9d2a8c0f9bb16a767aeb6',1,'musx::dom::others::ShapeDef']]],
-  ['cutaway_30',['Cutaway',['../classmusx_1_1dom_1_1others_1_1Staff.html#ab23c7e94e4782a34d7f06e54e6fed7d0a29ffad5b174ca9491d30a68152296c21',1,'musx::dom::others::Staff']]]
+  ['cutaway_30',['Cutaway',['../classmusx_1_1dom_1_1others_1_1Staff.html#ab23c7e94e4782a34d7f06e54e6fed7d0a29ffad5b174ca9491d30a68152296c21',1,'musx::dom::others::Staff::Cutaway'],['../namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15a29ffad5b174ca9491d30a68152296c21',1,'musx::dom::Cutaway']]]
 ];

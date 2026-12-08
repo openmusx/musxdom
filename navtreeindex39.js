@@ -1,5 +1,11 @@
 var NAVTREEINDEX39 =
 {
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#ac9aaf46693d454828f71547f82ad1459":[2,0,1,3,28,11,4],
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetDash.html":[2,0,1,3,28,12],
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetDash.html#a517cb9c5cc98746cb4a7388c0cff7702":[2,0,1,3,28,12,1],
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetDash.html#ad2d4857944bae7052f68b1360c112bc3":[2,0,1,3,28,12,0],
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetFont.html":[2,0,1,3,28,13],
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetFont.html#ad7b32f5bd6b476a8724c6c0bb7bcc3e4":[2,0,1,3,28,13,0],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1SetFont.html#ad84d2b006fe1a462d0987d5849c98fba":[2,0,1,3,28,13,1],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1SetGray.html":[2,0,1,3,28,14],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1SetGray.html#a98e14f3713c5426ca682078fee0a228f":[2,0,1,3,28,14,0],

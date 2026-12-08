@@ -1,5 +1,11 @@
 var NAVTREEINDEX38 =
 {
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a5c8358317e9901b56513051b430e8a2b":[1,0,1,0,1,96,3,0],
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a5c8358317e9901b56513051b430e8a2b":[2,0,1,0,1,96,3,0],
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ab3704c23934ebb1853504c6c859fad9e":[1,0,1,0,1,96,3,2],
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ab3704c23934ebb1853504c6c859fad9e":[2,0,1,0,1,96,3,2],
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ae0922de9f9d4df9a72c5d6e48fe41d76":[1,0,1,0,1,96,3,4],
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ae0922de9f9d4df9a72c5d6e48fe41d76":[2,0,1,0,1,96,3,4],
 "structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#af255ac37b3170ac87f2450de918d0106":[1,0,1,0,1,96,3,5],
 "structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#af255ac37b3170ac87f2450de918d0106":[2,0,1,0,1,96,3,5],
 "structmusx_1_1dom_1_1percussion_1_1PercussionNoteType.html":[2,0,1,0,5,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX38 =
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#a791c09a84b3a6d766e8ab114129233e5":[2,0,1,3,28,11,3],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#a8f9d992960182de056051758b10906ee":[2,0,1,3,28,11,0],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#ab1e3f240aa2b71ee35b7ebc10ce2bc6e":[2,0,1,3,28,11,2],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#ac189a2041dd231ae20a5865431ea6b4d":[2,0,1,3,28,11,1],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#ac9aaf46693d454828f71547f82ad1459":[2,0,1,3,28,11,4],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetDash.html":[2,0,1,3,28,12],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetDash.html#a517cb9c5cc98746cb4a7388c0cff7702":[2,0,1,3,28,12,1],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetDash.html#ad2d4857944bae7052f68b1360c112bc3":[2,0,1,3,28,12,0],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetFont.html":[2,0,1,3,28,13],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetFont.html#ad7b32f5bd6b476a8724c6c0bb7bcc3e4":[2,0,1,3,28,13,0]
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1SetArrowhead.html#ac189a2041dd231ae20a5865431ea6b4d":[2,0,1,3,28,11,1]
 };

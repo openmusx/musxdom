@@ -211,6 +211,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcShowInstrumentNam
 <tr class="memitem:ac9c53dc5f21562bebfaf99be4d6d4cd5" id="r_ac9c53dc5f21562bebfaf99be4d6d4cd5"><td class="memItemLeft" align="right" valign="top"><a id="ac9c53dc5f21562bebfaf99be4d6d4cd5" name="ac9c53dc5f21562bebfaf99be4d6d4cd5"></a>
 bool&#160;</td><td class="memItemRight" valign="bottom"><b>showNamesForPart</b> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId) const</td></tr>
 <tr class="memdesc:ac9c53dc5f21562bebfaf99be4d6d4cd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns if names should be shown for the specified part. <br /></td></tr>
+<tr class="memitem:ac19f2ebdb7125bedb8887d8587eeb177" id="r_ac19f2ebdb7125bedb8887d8587eeb177"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15">StaffVisibility</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac19f2ebdb7125bedb8887d8587eeb177">calcVisibility</a> () const</td></tr>
+<tr class="memdesc:ac19f2ebdb7125bedb8887d8587eeb177"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns how <a class="el" href="#a6826754239c7be37da8658967af6cf9c" title="&quot;Force Hide Staff&quot; option">hideMode</a> shows or hides the staff in its requested part.  <br /></td></tr>
 <tr class="memitem:a1429901c5fe356fd8f4ce7d63b680c04" id="r_a1429901c5fe356fd8f4ce7d63b680c04"><td class="memItemLeft" align="right" valign="top">std::pair&lt; std::string, bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1429901c5fe356fd8f4ce7d63b680c04">calcAutoNumberingAffix</a> () const</td></tr>
 <tr class="memdesc:a1429901c5fe356fd8f4ce7d63b680c04"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculate the auto numbering prefix or suffix, if needed.  <br /></td></tr>
 <tr class="memitem:a428918fb57d8ff9b01b34f953b080904" id="r_a428918fb57d8ff9b01b34f953b080904"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a428918fb57d8ff9b01b34f953b080904">addAutoNumbering</a> (const std::string &amp;plainName) const</td></tr>
@@ -1201,6 +1203,34 @@ template&lt;typename BaselineType, std::enable_if_t&lt; std::is_base_of&lt; <a c
   </dd>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Use the current <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffComposite.html" title="Represents a composite of an underlying Staff instance with any applicable StaffStyle instances appli...">StaffComposite</a> to include staff-style transposition changes at a musical location. </dd></dl>
+
+</div>
+</div>
+<a id="ac19f2ebdb7125bedb8887d8587eeb177" name="ac19f2ebdb7125bedb8887d8587eeb177"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac19f2ebdb7125bedb8887d8587eeb177">&#9670;&#160;</a></span>calcVisibility()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15">StaffVisibility</a> musx::dom::others::Staff::calcVisibility </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns how <a class="el" href="#a6826754239c7be37da8658967af6cf9c" title="&quot;Force Hide Staff&quot; option">hideMode</a> shows or hides the staff in its requested part. </p>
+<p>#HideMode::Cutaway hides the staff and keeps its space in every part. #HideMode::ScoreParts hides it and gives up its space in every part. #HideMode::Score does so in the score only and shows the staff in a linked part. </p>
 
 </div>
 </div>

@@ -19,9 +19,10 @@ var searchData=
   ['soloorensemble_16',['SoloOrEnsemble',['../namespacemusx_1_1dom.html#aa712b5f91607eaf5bf241de52dd5fa5d',1,'musx::dom']]],
   ['source_17',['Source',['../structmusx_1_1dom_1_1NoteInfoPtr_1_1NoteheadInfo.html#ae569164db9ef19b6355ddf986080de93',1,'musx::dom::NoteInfoPtr::NoteheadInfo::Source'],['../classmusx_1_1util_1_1EntryGeometry.html#a027495929daa42faff507b311bd183a0',1,'musx::util::EntryGeometry::Source'],['../structmusx_1_1util_1_1NoteInfoPtr_1_1NoteheadInfo.html#ae569164db9ef19b6355ddf986080de93',1,'musx::util::NoteInfoPtr::NoteheadInfo::Source']]],
   ['specialposmode_18',['SpecialPosMode',['../classmusx_1_1dom_1_1options_1_1TieOptions.html#ad53e3cd44d59908f22715495cab187bc',1,'musx::dom::options::TieOptions']]],
-  ['stemdirection_19',['StemDirection',['../namespacemusx_1_1dom.html#a85d511d77e60bbc95b83884133bd383f',1,'musx::dom']]],
-  ['stemselection_20',['StemSelection',['../classmusx_1_1dom_1_1EntryDetailsBase.html#a91249025ef9184270efb1e8a749727ca',1,'musx::dom::EntryDetailsBase']]],
-  ['svgunit_21',['SvgUnit',['../classmusx_1_1util_1_1SvgConvert.html#aec8aa781edbb07156c2299287a118e7b',1,'musx::util::SvgConvert']]],
-  ['syllableposstyletype_22',['SyllablePosStyleType',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#af8f5c0bceb30383a2c1fa569c63192be',1,'musx::dom::options::LyricOptions']]],
-  ['systembreaktype_23',['SystemBreakType',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::dom::others::SmartShape::SystemBreakType'],['../classmusx_1_1util_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::util::SmartShape::SystemBreakType']]]
+  ['staffvisibility_19',['StaffVisibility',['../namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15',1,'musx::dom']]],
+  ['stemdirection_20',['StemDirection',['../namespacemusx_1_1dom.html#a85d511d77e60bbc95b83884133bd383f',1,'musx::dom']]],
+  ['stemselection_21',['StemSelection',['../classmusx_1_1dom_1_1EntryDetailsBase.html#a91249025ef9184270efb1e8a749727ca',1,'musx::dom::EntryDetailsBase']]],
+  ['svgunit_22',['SvgUnit',['../classmusx_1_1util_1_1SvgConvert.html#aec8aa781edbb07156c2299287a118e7b',1,'musx::util::SvgConvert']]],
+  ['syllableposstyletype_23',['SyllablePosStyleType',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#af8f5c0bceb30383a2c1fa569c63192be',1,'musx::dom::options::LyricOptions']]],
+  ['systembreaktype_24',['SystemBreakType',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::dom::others::SmartShape::SystemBreakType'],['../classmusx_1_1util_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::util::SmartShape::SystemBreakType']]]
 ];

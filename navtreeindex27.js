@@ -1,5 +1,7 @@
 var NAVTREEINDEX27 =
 {
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a09982c086ee1b1e02ac582eb9d1d9f63":[2,0,1,0,1,78,25],
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a13bbf631cd6f1733b1ab5b728128c16d":[1,0,1,0,1,78,18],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a13bbf631cd6f1733b1ab5b728128c16d":[2,0,1,0,1,78,18],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a1b22dd5b0cb6dc1d10398b6839524ce3":[1,0,1,0,1,78,14],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a1b22dd5b0cb6dc1d10398b6839524ce3":[2,0,1,0,1,78,14],
@@ -247,7 +249,5 @@ var NAVTREEINDEX27 =
 "classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html":[1,0,1,0,2,1],
 "classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html":[2,0,1,0,2,1],
 "classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a26e020fc16821d78c3d478dc0b784b15":[1,0,1,0,2,1,4],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a26e020fc16821d78c3d478dc0b784b15":[2,0,1,0,2,1,4],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a94ada56b9cce11b0102c7f295020bf3d":[1,0,1,0,2,1,5],
-"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a94ada56b9cce11b0102c7f295020bf3d":[2,0,1,0,2,1,5]
+"classmusx_1_1dom_1_1texts_1_1LyricsTextBase.html#a26e020fc16821d78c3d478dc0b784b15":[2,0,1,0,2,1,4]
 };

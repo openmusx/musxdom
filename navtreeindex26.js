@@ -1,5 +1,7 @@
 var NAVTREEINDEX26 =
 {
+"classmusx_1_1dom_1_1others_1_1StaffStyle_1_1Masks.html#a325fc0523fa6f422e4603e7cb09bf2b7":[2,0,1,0,1,97,0,27],
+"classmusx_1_1dom_1_1others_1_1StaffStyle_1_1Masks.html#a32f9ab2e9d1553ef92ff254084f15423":[1,0,1,0,1,97,0,20],
 "classmusx_1_1dom_1_1others_1_1StaffStyle_1_1Masks.html#a32f9ab2e9d1553ef92ff254084f15423":[2,0,1,0,1,97,0,20],
 "classmusx_1_1dom_1_1others_1_1StaffStyle_1_1Masks.html#a36ed9a3508fb65a3d10ea424a53fa352":[1,0,1,0,1,97,0,11],
 "classmusx_1_1dom_1_1others_1_1StaffStyle_1_1Masks.html#a36ed9a3508fb65a3d10ea424a53fa352":[2,0,1,0,1,97,0,11],
@@ -247,7 +249,5 @@ var NAVTREEINDEX26 =
 "classmusx_1_1dom_1_1others_1_1TextBlock.html#afe72246ff14c5ca09fb78f47a1c9900d":[2,0,1,0,1,77,22],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html":[1,0,1,0,1,78],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html":[2,0,1,0,1,78],
-"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a09982c086ee1b1e02ac582eb9d1d9f63":[1,0,1,0,1,78,25],
-"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a09982c086ee1b1e02ac582eb9d1d9f63":[2,0,1,0,1,78,25],
-"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a13bbf631cd6f1733b1ab5b728128c16d":[1,0,1,0,1,78,18]
+"classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a09982c086ee1b1e02ac582eb9d1d9f63":[1,0,1,0,1,78,25]
 };

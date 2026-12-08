@@ -1,5 +1,11 @@
 var NAVTREEINDEX37 =
 {
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1Undocumented.html#a91275c8060f02b2004977d74387b8480":[1,0,1,0,67,0,0],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1Undocumented.html#a91275c8060f02b2004977d74387b8480":[2,0,1,0,68,0,0],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html":[1,0,1,0,67,18],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html":[2,0,1,0,68,18],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html#a3d1ffcdf55d5e6e34e36ff8e9c0bd3a8":[1,0,1,0,67,18,0],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1VerticalMode.html#a3d1ffcdf55d5e6e34e36ff8e9c0bd3a8":[2,0,1,0,68,18,0],
 "structmusx_1_1dom_1_1SoundmapDescription.html":[1,0,1,0,59],
 "structmusx_1_1dom_1_1SoundmapDescription.html":[2,0,1,0,60],
 "structmusx_1_1dom_1_1SoundmapDescription.html#a714d8c745f769fd17193d91fc3b19e64":[1,0,1,0,59,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX37 =
 "structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a3febf5d7b98a15ca7ce6d1c4e34a2628":[1,0,1,0,1,96,3,6],
 "structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a3febf5d7b98a15ca7ce6d1c4e34a2628":[2,0,1,0,1,96,3,6],
 "structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a4b364d942d8cecda70ef9f4ba969b188":[1,0,1,0,1,96,3,1],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a4b364d942d8cecda70ef9f4ba969b188":[2,0,1,0,1,96,3,1],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a5c8358317e9901b56513051b430e8a2b":[1,0,1,0,1,96,3,0],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a5c8358317e9901b56513051b430e8a2b":[2,0,1,0,1,96,3,0],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ab3704c23934ebb1853504c6c859fad9e":[1,0,1,0,1,96,3,2],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ab3704c23934ebb1853504c6c859fad9e":[2,0,1,0,1,96,3,2],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ae0922de9f9d4df9a72c5d6e48fe41d76":[1,0,1,0,1,96,3,4],
-"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#ae0922de9f9d4df9a72c5d6e48fe41d76":[2,0,1,0,1,96,3,4]
+"structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html#a4b364d942d8cecda70ef9f4ba969b188":[2,0,1,0,1,96,3,1]
 };

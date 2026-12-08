@@ -1054,6 +1054,11 @@ var namespacemusx_1_1dom =
       [ "Solo", "namespacemusx_1_1dom.html#aa712b5f91607eaf5bf241de52dd5fa5da26c04769d2607a2234d4329b7630ed35", null ],
       [ "Ensemble", "namespacemusx_1_1dom.html#aa712b5f91607eaf5bf241de52dd5fa5dabe5dd267794f8f209543995a5461710f", null ]
     ] ],
+    [ "StaffVisibility", "namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15", [
+      [ "Show", "namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15a498f79c4c5bbde77f1bceb6c86fd0f6d", null ],
+      [ "Hide", "namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15a62a5e490880a92eef74f167d9dc6dca0", null ],
+      [ "Cutaway", "namespacemusx_1_1dom.html#abd9e7b871873527a7720d83bf3473f15a29ffad5b174ca9491d30a68152296c21", null ]
+    ] ],
     [ "StemDirection", "namespacemusx_1_1dom.html#a85d511d77e60bbc95b83884133bd383f", [
       [ "Default", "namespacemusx_1_1dom.html#a85d511d77e60bbc95b83884133bd383fa7a1920d61156abc05a60135aefe8bc67", null ],
       [ "AlwaysUp", "namespacemusx_1_1dom.html#a85d511d77e60bbc95b83884133bd383fae15a1a05181326142cc6422ad1199831", null ],

@@ -50,6 +50,7 @@ var classmusx_1_1dom_1_1others_1_1Staff =
     [ "calcTopLinePosition", "classmusx_1_1dom_1_1others_1_1Staff.html#a3c75047945694c8b8dac3cc2585664db", null ],
     [ "calcTranspositionInterval", "classmusx_1_1dom_1_1others_1_1Staff.html#a2b4355bbeb173d98e422c9adc27e717b", null ],
     [ "calcUsesWrittenPitch", "classmusx_1_1dom_1_1others_1_1Staff.html#a6572c0a216fe1ab98b4e471dc20c55ef", null ],
+    [ "calcVisibility", "classmusx_1_1dom_1_1others_1_1Staff.html#ac19f2ebdb7125bedb8887d8587eeb177", null ],
     [ "createLyricsLineInfo", "classmusx_1_1dom_1_1others_1_1Staff.html#a14a61ff91e4056cc746a0afca35afa87", null ],
     [ "firstContainingPart", "classmusx_1_1dom_1_1others_1_1Staff.html#adcfe012e7e7d271bb328cb7f53141eae", null ],
     [ "getAbbreviatedInstrumentName", "classmusx_1_1dom_1_1others_1_1Staff.html#af1c317f8ad198ae1788ca7a565fbc4b7", null ],
