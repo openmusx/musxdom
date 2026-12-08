@@ -186,6 +186,15 @@ enum class ShowClefMode
     Always      ///< Clef is always displayed. (xml value is "forced")
 };
 
+/// @enum StaffVisibility
+/// @brief How a staff appears in a part, as @ref others::Staff::calcVisibility reports.
+enum class StaffVisibility
+{
+    Show,       ///< The staff is shown.
+    Hide,       ///< The staff is hidden and gives up its space.
+    Cutaway     ///< The staff is hidden and keeps its space.
+};
+
 /// @enum StemDirection
 /// @brief Three-state stem direction setting or override.
 enum class StemDirection

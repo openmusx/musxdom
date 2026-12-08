@@ -64,10 +64,7 @@ Cue::EntryVisibility Cue::calcVisibility(const dom::EntryInfoPtr& entry, dom::Cm
     if (!staff) {
         return EntryVisibility::HiddenStaff;
     }
-    const bool staffIsHidden = staff->hideMode == dom::others::Staff::HideMode::ScoreParts
-        || staff->hideMode == dom::others::Staff::HideMode::Cutaway
-        || (staff->hideMode == dom::others::Staff::HideMode::Score && targetPartId == dom::SCORE_PARTID);
-    if (staffIsHidden) {
+    if (staff->calcVisibility() != dom::StaffVisibility::Show) {
         return EntryVisibility::HiddenStaff;
     }
     if (staff->calcAlternateNotationHidesEntries(entry.getLayerIndex())) {

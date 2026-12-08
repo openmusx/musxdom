@@ -362,6 +362,22 @@ public:
     bool showNamesForPart(Cmper partId) const
     { return partId == SCORE_PARTID ? !hideNameInScore : showNameInParts; }
 
+    /// @brief Returns how #hideMode shows or hides the staff in its requested part.
+    ///
+    /// #HideMode::Cutaway hides the staff and keeps its space in every part. #HideMode::ScoreParts hides it and
+    /// gives up its space in every part. #HideMode::Score does so in the score only and shows the staff in a
+    /// linked part.
+    StaffVisibility calcVisibility() const
+    {
+        switch (hideMode) {
+        case HideMode::None: return StaffVisibility::Show;
+        case HideMode::Cutaway: return StaffVisibility::Cutaway;
+        case HideMode::ScoreParts: return StaffVisibility::Hide;
+        case HideMode::Score: return getRequestedPartId() == SCORE_PARTID ? StaffVisibility::Hide : StaffVisibility::Show;
+        }
+        return StaffVisibility::Show;
+    }
+
     /**
      * @brief Get the auto-numbering value for this staff, if applicable.
      *

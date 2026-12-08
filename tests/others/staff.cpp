@@ -1487,3 +1487,37 @@ TEST(StaffTest, GetFretInstrument)
     ASSERT_TRUE(standardStaff);
     EXPECT_FALSE(standardStaff->getFretInstrument());
 }
+
+TEST(StaffTest, VisibilityInRequestedPart)
+{
+    constexpr static musxtest::string_view xml = R"xml(<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <staffSpec cmper="1"><staffLines>5</staffLines><lineSpace>24</lineSpace></staffSpec>
+    <staffSpec cmper="2"><staffLines>5</staffLines><lineSpace>24</lineSpace><hideMode>cutaway</hideMode></staffSpec>
+    <staffSpec cmper="3"><staffLines>5</staffLines><lineSpace>24</lineSpace><hideMode>scoreParts</hideMode></staffSpec>
+    <staffSpec cmper="4"><staffLines>5</staffLines><lineSpace>24</lineSpace><hideMode>score</hideMode></staffSpec>
+    <partDef cmper="1"><partOrder>1</partOrder><extractPart/></partDef>
+  </others>
+</finale>
+)xml";
+    auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(xml);
+    ASSERT_TRUE(doc);
+    using Visibility = StaffVisibility;
+    constexpr Cmper linkedPartId = 1;
+    const auto visibilityForPart = [&](StaffCmper staffId, Cmper partId) {
+        const auto staff = doc->getOthers()->get<others::Staff>(partId, staffId);
+        EXPECT_TRUE(staff) << "staff " << staffId << " in part " << partId;
+        return staff ? staff->calcVisibility() : Visibility::Show;
+    };
+
+    EXPECT_EQ(visibilityForPart(1, SCORE_PARTID), Visibility::Show);
+    EXPECT_EQ(visibilityForPart(1, linkedPartId), Visibility::Show);
+    EXPECT_EQ(visibilityForPart(2, SCORE_PARTID), Visibility::Cutaway);
+    EXPECT_EQ(visibilityForPart(2, linkedPartId), Visibility::Cutaway);
+    EXPECT_EQ(visibilityForPart(3, SCORE_PARTID), Visibility::Hide);
+    EXPECT_EQ(visibilityForPart(3, linkedPartId), Visibility::Hide);
+    // Collapsing in the score only hides the staff in the score and shows it in a linked part.
+    EXPECT_EQ(visibilityForPart(4, SCORE_PARTID), Visibility::Hide);
+    EXPECT_EQ(visibilityForPart(4, linkedPartId), Visibility::Show);
+}
