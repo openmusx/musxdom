@@ -50,3 +50,58 @@ TEST(Fraction, MaxMin)
     auto maxEduFrac = Fraction::fromEdu(maxEdu);
     EXPECT_EQ(maxEduFrac.calcEduDuration(), maxEdu);
 }
+
+TEST(Fraction, WideIntermediates)
+{
+    constexpr int big = (std::numeric_limits<int>::max)();
+    // Cross-products exceed int but the reduced results are representable.
+    EXPECT_EQ(Fraction(big, 2) * Fraction(2, big), 1);
+    EXPECT_EQ(Fraction(1, big) + Fraction(1, big), Fraction(2, big));
+    EXPECT_EQ(Fraction(big) / Fraction(big), 1);
+    EXPECT_EQ(Fraction(big - 1, big) - Fraction(big - 1, big), 0);
+    // A lowest-int denominator is normalized when the reduced terms fit.
+    constexpr int lowest = std::numeric_limits<int>::lowest();
+    EXPECT_EQ(Fraction(lowest, lowest), 1);
+    EXPECT_EQ(Fraction(2, lowest), Fraction(-1, 1 << 30));
+    EXPECT_THROW((void)Fraction(1, lowest), std::overflow_error);
+}
+
+TEST(Fraction, Overflow)
+{
+    constexpr int big = (std::numeric_limits<int>::max)();
+    EXPECT_THROW((void)(Fraction(big) + Fraction(1)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(big) * Fraction(2)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(1, big) * Fraction(1, big - 1)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(1, big) / Fraction(big - 1)), std::overflow_error);
+    EXPECT_THROW((void)Fraction(std::numeric_limits<int>::lowest(), -1), std::overflow_error);
+    EXPECT_THROW((void)Fraction(std::numeric_limits<int>::lowest()).abs(), std::overflow_error);
+    EXPECT_THROW((void)Fraction(1, 0), std::invalid_argument);
+    EXPECT_THROW((void)(Fraction(1) / Fraction(0)), std::invalid_argument);
+}
+
+TEST(Fraction, ExactComparison)
+{
+    constexpr int big = (std::numeric_limits<int>::max)();
+    // These differ by less than double precision can resolve.
+    const Fraction a(big - 1, big);
+    const Fraction b(big - 2, big - 1);
+    EXPECT_TRUE(b < a);
+    EXPECT_FALSE(a < b);
+    EXPECT_TRUE(a > b);
+    EXPECT_TRUE(Fraction(-1, 3) < Fraction(-1, 4));
+}
+
+TEST(Fraction, CalcRounded)
+{
+    EXPECT_EQ(Fraction(5, 2).calcRounded(), 3);
+    EXPECT_EQ(Fraction(-5, 2).calcRounded(), -3);
+    EXPECT_EQ(Fraction(7, 3).calcRounded(), 2);
+    EXPECT_EQ(Fraction(-7, 3).calcRounded(), -2);
+    EXPECT_EQ(Fraction(1, 3).calcRounded(3), 1);
+    EXPECT_EQ(Fraction(1, 4).calcRounded(-6), -2);
+    EXPECT_EQ(Fraction(1, 4).calcRounded(-5), -1);
+    EXPECT_EQ(Fraction(0).calcRounded((std::numeric_limits<Fraction::Wide>::max)()), 0);
+    EXPECT_THROW((void)Fraction(2).calcRounded((std::numeric_limits<Fraction::Wide>::max)()), std::overflow_error);
+    EXPECT_EQ(Fraction(1, 2048).calcEduDuration(), 2);
+    EXPECT_EQ(Fraction(-1, 2048).calcEduDuration(), -2);
+}

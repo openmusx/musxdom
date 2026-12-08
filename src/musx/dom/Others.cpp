@@ -508,6 +508,33 @@ util::Fraction Measure::calcDuration(const std::optional<StaffCmper>& forStaff) 
     return timeSig->calcTotalDuration();
 }
 
+namespace {
+
+/// How a measure's beat chart applies to its spacing.
+enum class BeatChartUse
+{
+    None,        ///< Proportional spacing.
+    ControlOnly, ///< A control record with a nonzero duration and no beat elements.
+    Elements     ///< A control record with a nonzero duration and at least one beat element.
+};
+
+BeatChartUse calcBeatChartUse(const Measure& measure, const MusxInstanceList<BeatChartElement>& chart)
+{
+    const bool usesChart = measure.positioningMode == Measure::PositioningType::BeatChart
+        || measure.positioningMode == Measure::PositioningType::BeatChartPlusPositioning;
+    if (!usesChart || chart.empty() || !chart.front()->control || chart.front()->control->totalDur == 0) {
+        return BeatChartUse::None;
+    }
+    return chart.size() < 2 ? BeatChartUse::ControlOnly : BeatChartUse::Elements;
+}
+
+MusxInstanceList<BeatChartElement> getBeatChart(const Measure& measure)
+{
+    return measure.getDocument()->getOthers()->getArray<BeatChartElement>(measure.getRequestedPartId(), measure.getCmper());
+}
+
+} // namespace
+
 Measure::Spacing Measure::calcSpacing(BeatChartJustification justification) const
 {
     const auto doc = getDocument();
@@ -515,87 +542,91 @@ Measure::Spacing Measure::calcSpacing(BeatChartJustification justification) cons
     Spacing spacing;
     spacing.musicStart = frontSpaceExtra + (spacingOptions ? spacingOptions->musFront : 0);
     spacing.musicWidth = width - spacing.musicStart - backSpaceExtra - (spacingOptions ? spacingOptions->musBack : 0);
-    spacing.endEdu = calcDuration().calcEduDuration();
-    const Edu duration = spacing.endEdu;
-    const Evpu musicWidth = spacing.musicWidth;
-    const auto chart = doc->getOthers()->getArray<BeatChartElement>(getRequestedPartId(), getCmper());
-    const bool usesChart = positioningMode == PositioningType::BeatChart
-        || positioningMode == PositioningType::BeatChartPlusPositioning;
-    if (duration == 0 || !usesChart || chart.size() < 2 || !chart.front()->control || chart.front()->control->totalDur == 0) {
+    spacing.duration = calcDuration();
+    const util::Fraction duration = spacing.duration;
+    const EvpuFloat musicWidth = spacing.musicWidth;
+    const auto chart = getBeatChart(*this);
+    const auto chartUse = calcBeatChartUse(*this, chart);
+    if (duration == 0 || chartUse != BeatChartUse::Elements) {
         spacing.spacingSlots.push_back({0, musicWidth, 0});
+        if (duration != 0 && chartUse == BeatChartUse::ControlOnly) {
+            spacing.chartDuration = chart.front()->control->totalDur;
+        }
         return spacing;
     }
     using Span = SpacingSlot;
     const auto& control = *chart.front()->control;
-    const Evpu totalWidth = (std::max)(Evpu(1), control.totalWidth);
-    const Evpu minWidth = (std::max)(Evpu(1), control.minWidth);
-    const Evpu allotWidth = control.allotWidth ? control.allotWidth : totalWidth;
-    const Evpu firstMin = chart[1]->minPos;
+    const EvpuFloat totalWidth = (std::max)(Evpu(1), control.totalWidth);
+    const EvpuFloat minWidth = (std::max)(Evpu(1), control.minWidth);
+    const EvpuFloat allotWidth = control.allotWidth ? control.allotWidth : totalWidth;
+    const EvpuFloat firstMin = chart[1]->minPos;
     const bool legacy = justification == BeatChartJustification::Legacy;
-    const double durationRatio = double(control.totalDur) / duration;
+    const bool unitDurationRatio = util::Fraction::fromEdu(control.totalDur) == duration;
+    const double durationEdu = double(duration.numerator()) * EDU_PER_WHOLE_NOTE / duration.denominator();
+    const double durationRatio = double(control.totalDur) / durationEdu;
+    const double legacyRatio = legacy ? durationRatio : 1.0;
     const size_t count = chart.size() - 1;
     auto& spans = spacing.spacingSlots;
     spans.resize(count);
-    auto rounded = [](double value) { return static_cast<Evpu>(std::lround(value)); };
-    auto blend = [&](Span a, Span b, double fraction) {
-        return Span{a.offset + rounded((b.offset - a.offset) * fraction),
-                    a.endOffset + rounded((b.endOffset - a.endOffset) * fraction)};
+    auto blend = [](const Span& a, const Span& b, EvpuFloat fraction) {
+        return Span{a.offset + (b.offset - a.offset) * fraction,
+                    a.endOffset + (b.endOffset - a.endOffset) * fraction};
     };
-    auto ideal = [&](size_t index, double scale) {
-        return Span{firstMin + rounded(chart[index + 1]->pos * scale),
-                    firstMin + rounded(chart[index + 1]->endPos * scale)};
+    auto ideal = [&](size_t index, EvpuFloat scale) {
+        return Span{firstMin + EvpuFloat(chart[index + 1]->pos) * scale,
+                    firstMin + EvpuFloat(chart[index + 1]->endPos) * scale};
     };
 
     if (musicWidth <= minWidth) {
-        const double scale = double(musicWidth) / minWidth * (legacy ? durationRatio : 1.0);
+        const EvpuFloat scale = musicWidth / minWidth * legacyRatio;
         for (size_t i = 0; i < count; ++i) {
-            spans[i].offset = rounded(chart[i + 1]->minPos * scale);
+            spans[i].offset = EvpuFloat(chart[i + 1]->minPos) * scale;
             if (i > 0) {
                 spans[i - 1].endOffset = spans[i].offset;
             }
         }
         spans.back().endOffset = musicWidth;
     } else if (minWidth < 2 || musicWidth >= allotWidth) {
-        const double scale = double(musicWidth - firstMin) / totalWidth * (legacy ? durationRatio : 1.0);
+        const EvpuFloat scale = (musicWidth - firstMin) / totalWidth * legacyRatio;
         for (size_t i = 0; i < count; ++i) {
             spans[i] = ideal(i, scale);
         }
     } else if (legacy) {
-        const double scale = double(allotWidth - firstMin) / totalWidth * durationRatio;
-        const double fraction = double(musicWidth - minWidth) / (allotWidth - minWidth);
+        const EvpuFloat scale = (allotWidth - firstMin) / totalWidth * durationRatio;
+        const EvpuFloat fraction = (musicWidth - minWidth) / (allotWidth - minWidth);
         for (size_t i = 0; i < count; ++i) {
-            const Span minimum{rounded(chart[i + 1]->minPos * durationRatio),
-                i + 1 < count ? rounded(chart[i + 2]->minPos * durationRatio) : minWidth};
+            const Span minimum{EvpuFloat(chart[i + 1]->minPos) * durationRatio,
+                i + 1 < count ? EvpuFloat(chart[i + 2]->minPos) * durationRatio : minWidth};
             spans[i] = blend(minimum, ideal(i, scale), fraction);
         }
     } else {
         // Natural spacing preserves both the ideal distances between starts and the minimum distances.
         // Its span ends retain any gap between an ideal span end and the following start.
         std::vector<Span> natural(count);
-        Evpu naturalWidth = firstMin;
+        EvpuFloat naturalWidth = firstMin;
         for (size_t i = 0; i < count; ++i) {
             const auto& element = *chart[i + 1];
-            const Evpu nextPos = i + 1 < count ? chart[i + 2]->pos : totalWidth;
-            const Evpu nextMin = i + 1 < count ? chart[i + 2]->minPos : minWidth;
+            const EvpuFloat nextPos = i + 1 < count ? EvpuFloat(chart[i + 2]->pos) : totalWidth;
+            const EvpuFloat nextMin = i + 1 < count ? EvpuFloat(chart[i + 2]->minPos) : minWidth;
             natural[i].offset = naturalWidth;
             naturalWidth += (std::max)(nextPos - element.pos, nextMin - element.minPos);
             natural[i].endOffset = naturalWidth - nextPos + element.endPos;
         }
-        const double scale = double(allotWidth - firstMin) / totalWidth;
+        const EvpuFloat scale = (allotWidth - firstMin) / totalWidth;
         for (size_t i = 0; i < count; ++i) {
             if (musicWidth < naturalWidth) {
-                const Span minimum{chart[i + 1]->minPos, i + 1 < count ? chart[i + 2]->minPos : minWidth};
-                const double fraction = naturalWidth == minWidth ? 0
-                    : double(musicWidth - minWidth) / (naturalWidth - minWidth);
+                const Span minimum{EvpuFloat(chart[i + 1]->minPos), i + 1 < count ? EvpuFloat(chart[i + 2]->minPos) : minWidth};
+                const EvpuFloat fraction = naturalWidth == minWidth ? 0.0
+                    : (musicWidth - minWidth) / (naturalWidth - minWidth);
                 spans[i] = blend(minimum, natural[i], fraction);
             } else {
-                const double fraction = allotWidth == naturalWidth ? 0
-                    : double(musicWidth - naturalWidth) / (allotWidth - naturalWidth);
+                const EvpuFloat fraction = allotWidth == naturalWidth ? 0.0
+                    : (musicWidth - naturalWidth) / (allotWidth - naturalWidth);
                 spans[i] = blend(natural[i], ideal(i, scale), fraction);
             }
-            if (duration != control.totalDur) {
-                spans[i].offset = firstMin + rounded(double(spans[i].offset - firstMin) / durationRatio);
-                spans[i].endOffset = firstMin + rounded(double(spans[i].endOffset - firstMin) / durationRatio);
+            if (!unitDurationRatio) {
+                spans[i].offset = firstMin + (spans[i].offset - firstMin) / durationRatio;
+                spans[i].endOffset = firstMin + (spans[i].endOffset - firstMin) / durationRatio;
             }
         }
     }
@@ -616,44 +647,77 @@ EvpuFloat Measure::calcFirstBeatEvpu(BeatChartJustification justification) const
     return spacing.musicStart + spacing.spacingSlots.front().offset;
 }
 
-Edu Measure::calcEduFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justification, bool allowNegative) const
+namespace {
+
+/// Converts an offset to a position whose last-span endpoint, pickup test, and scaling use @p duration.
+/// Spacing always uses the measure's global duration.
+Measure::EvpuPosition calcPositionFromEvpuForDuration(const Measure& measure, Evpu evpuFromLeftEdge,
+    Measure::BeatChartJustification justification, bool allowNegative, util::Fraction duration)
 {
-    const auto spacing = calcSpacing(justification);
-    const Edu duration = spacing.endEdu;
+    Measure::EvpuPosition result;
+    const auto spacing = measure.calcSpacing(justification);
     if (duration == 0) {
-        return 0;
+        return result;
     }
-    const Evpu offset = evpuFromLeftEdge - spacing.musicStart;
+    // The result is rounded once, at the end, to the nearest whole Edu with halves away from zero.
+    auto setPosition = [&result](double edu) {
+        result.position = util::Fraction::fromEdu(static_cast<Edu>(std::lround(edu)));
+    };
+    const double durationEdu = double(duration.numerator()) * EDU_PER_WHOLE_NOTE / duration.denominator();
+    const EvpuFloat offset = evpuFromLeftEdge - spacing.musicStart;
     if (!allowNegative && offset < 0) {
-        return 0;
+        return result;
     }
     if (spacing.chartDuration == 0) {
-        return offset <= 0 || spacing.musicWidth == 0 ? offset
-            : static_cast<Edu>(std::lround(double(offset) * duration / spacing.musicWidth));
+        if (offset < 0) {
+            result.evpuBeforeBeat = offset;
+        } else if (spacing.musicWidth > 0) {
+            setPosition(durationEdu * offset / spacing.musicWidth);
+        }
+        return result;
+    }
+    // A control-only chart has no horizontal-to-metric mapping without a positive music width.
+    if (offset >= 0 && spacing.musicWidth <= 0 && calcBeatChartUse(measure, getBeatChart(measure)) == BeatChartUse::ControlOnly) {
+        return result;
     }
     const auto& spacingSlots = spacing.spacingSlots;
     size_t index = 0;
     while (index + 1 < spacingSlots.size() && offset >= spacingSlots[index].endOffset) {
         ++index;
     }
-    Edu result = spacingSlots[index].edu;
-    const Evpu start = spacingSlots[index].offset;
+    // Chart positions are interpolated in chart time, with the conversion duration as the final endpoint.
+    const Edu startEdu = spacingSlots[index].edu;
+    double chartPosition = startEdu;
+    const EvpuFloat start = spacingSlots[index].offset;
     // Use the stored span end until it is reached, then extrapolate to the available width.
-    const Evpu end = offset < spacingSlots[index].endOffset ? spacingSlots[index].endOffset : spacing.musicWidth;
-    const Edu nextEdu = index + 1 < spacingSlots.size() ? spacingSlots[index + 1].edu : duration;
+    const EvpuFloat end = offset < spacingSlots[index].endOffset ? spacingSlots[index].endOffset : EvpuFloat(spacing.musicWidth);
+    const double nextPosition = index + 1 < spacingSlots.size() ? double(spacingSlots[index + 1].edu) : durationEdu;
     if (offset < start) {
-        const auto miscOptions = getDocument()->getOptions()->get<options::MiscOptions>();
-        const Edu pickup = getCmper() == 1 && miscOptions ? miscOptions->pickupValue : 0;
-        if (result == 0 || result == duration - pickup) {
-            result = offset - start;
+        const auto miscOptions = measure.getDocument()->getOptions()->get<options::MiscOptions>();
+        const Edu pickup = measure.getCmper() == 1 && miscOptions ? miscOptions->pickupValue : 0;
+        if (startEdu == 0 || util::Fraction::fromEdu(startEdu) == duration - util::Fraction::fromEdu(pickup)) {
+            result.evpuBeforeBeat = offset - start;
+            return result;
         }
     } else if (end != start) {
-        result += static_cast<Edu>(std::lround(double(nextEdu - result) * (offset - start) / (end - start)));
+        chartPosition += (nextPosition - chartPosition) * (offset - start) / (end - start);
     }
-    if (result > 0 && spacing.chartDuration != duration) {
-        result = static_cast<Edu>(std::lround(double(result) * duration / spacing.chartDuration));
-    }
+    setPosition(chartPosition * durationEdu / spacing.chartDuration);
     return result;
+}
+
+} // namespace
+
+Measure::EvpuPosition Measure::calcPositionFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justification,
+    bool allowNegative) const
+{
+    return calcPositionFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration());
+}
+
+Measure::EvpuPosition Measure::calcPositionFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
+    BeatChartJustification justification, bool allowNegative) const
+{
+    return calcPositionFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration(forStaffId));
 }
 
 // *****************************

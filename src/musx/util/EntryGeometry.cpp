@@ -29,7 +29,7 @@ namespace {
 
 int64_t calcEntryGeometryStaffPositionSize(dom::Evpu lineSpace)
 {
-    return std::max<int64_t>(1, (int64_t(lineSpace) + 1) / 2);
+    return (std::max<int64_t>)(1, (int64_t(lineSpace) + 1) / 2);
 }
 
 } // namespace
@@ -118,15 +118,8 @@ EntryGeometry::Positions EntryGeometry::calc(const dom::EntryInfoPtr& entry, con
                 continue;
             }
         }
-        const int64_t scaledNumerator = *position.staffPosition
-            * calcEntryGeometryStaffPositionSize(target->lineSpace) * ratio.numerator();
-        const int64_t denominator = ratio.denominator();
-        // Round to nearest EVPU, with exact halves away from zero.
-        const int64_t scaledPosition = scaledNumerator / denominator;
-        const int64_t remainder = scaledNumerator % denominator;
-        const int64_t roundingAdjustment = std::abs(remainder) * 2 >= denominator
-            ? (scaledNumerator < 0 ? -1 : 1) : 0;
-        position.verticalPosition = std::llround(offset) + scaledPosition + roundingAdjustment;
+        const int64_t unscaledPosition = int64_t(*position.staffPosition) * calcEntryGeometryStaffPositionSize(target->lineSpace);
+        position.verticalPosition = std::llround(offset) + ratio.calcRounded(unscaledPosition);
     }
     return result;
 }
