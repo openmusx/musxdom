@@ -365,7 +365,7 @@ public:
  * control->minWidth) to 1.
  *
  * The control->allotWidth member is the width at which justification transitions to scaled ideal
- * positions. Measure::calcPositionFromEvpu uses it when justifying intermediate-width charts.
+ * positions. Measure::calcEduFromEvpu uses it when justifying intermediate-width charts.
  *
  * This class is identified by the XML node name "beatChart".
  */
@@ -1381,7 +1381,7 @@ public:
     {
         Evpu musicStart{};          ///< Music-area origin, from the measure's left edge.
         Evpu musicWidth{};          ///< Available music width; may be nonpositive in a degenerate measure.
-        util::Fraction duration;    ///< Global measure duration in whole notes and final interpolation endpoint.
+        util::Fraction duration;    ///< Global measure duration in whole notes.
         Edu chartDuration{};        ///< Chart duration. Nonzero whenever a beat chart applies, including a chart
                                     ///< with a control record but no beat elements; zero for proportional spacing.
                                     ///< Interpolated chart positions are multiplied by the conversion duration /
@@ -1390,11 +1390,9 @@ public:
     };
 
     /// @brief The result of converting a horizontal Evpu offset to a metric position.
-    struct EvpuPosition
+    struct EduPosition
     {
-        util::Fraction position;        ///< Metric position in whole notes, computed in double precision and rounded
-                                        ///< once to the nearest whole Edu, halves away from zero. Zero when
-                                        ///< #evpuBeforeBeat is nonzero.
+        EduFloat edu{};                 ///< Unrounded metric position in Edu. Zero when #evpuBeforeBeat is nonzero.
         EvpuFloat evpuBeforeBeat{};     ///< Negative Evpu distance of an offset before the initial beat or pickup;
                                         ///< otherwise zero.
     };
@@ -1407,12 +1405,12 @@ public:
     /// @param justification The beat-chart justification algorithm, also used by #calcSpacing.
     [[nodiscard]] EvpuFloat calcFirstBeatEvpu(BeatChartJustification justification = BeatChartJustification::Modern) const;
 
-    /// @brief Converts a horizontal offset from the measure's left edge to a global metric position.
+    /// @brief Converts a horizontal offset from the measure's left edge to an unrounded global Edu position.
     ///
     /// Uses the measure's positioning mode, front/back spacing and extras, and justified beat-chart spans.
     /// Positions beyond the music area extrapolate along the last span. A position before a span's start
     /// returns that span's position, except before the initial beat or pickup, where the result has a zero
-    /// position and reports the negative Evpu distance from that start in EvpuPosition::evpuBeforeBeat.
+    /// position and reports the negative Evpu distance from that start in EduPosition::evpuBeforeBeat.
     /// With no usable chart, conversion is proportional to measure duration. A chart with a control record but
     /// no beat elements converts along a single span from the origin to the music width, then scales by the
     /// measure duration divided by the chart duration. With zero or negative music width, such a chart also
@@ -1424,15 +1422,15 @@ public:
     /// @param evpuFromLeftEdge The horizontal offset from the measure's left edge, in Scroll View.
     /// @param justification The beat-chart justification algorithm.
     /// @param allowNegative Whether offsets before the music area's origin may report a negative
-    /// EvpuPosition::evpuBeforeBeat. Otherwise such offsets return an all-zero result, before the chart is consulted.
-    /// @return The global position in whole notes, rounded to a whole Edu. Zero-duration measures and zero-width linear conversion
+    /// EduPosition::evpuBeforeBeat. Otherwise such offsets return an all-zero result, before the chart is consulted.
+    /// @return The unrounded global Edu position. Zero-duration measures and zero-width linear conversion
     /// return a zero position.
-    [[nodiscard]] EvpuPosition calcPositionFromEvpu(Evpu evpuFromLeftEdge,
+    [[nodiscard]] EduPosition calcEduFromEvpu(Evpu evpuFromLeftEdge,
         BeatChartJustification justification = BeatChartJustification::Modern, bool allowNegative = false) const;
 
-    /// @brief Converts a horizontal offset from the measure's left edge to a staff-level metric position.
+    /// @brief Converts a horizontal offset from the measure's left edge to an unrounded staff-level Edu position.
     ///
-    /// Works like #calcPositionFromEvpu, but in the staff's time, which differs from the measure's global
+    /// Works like #calcEduFromEvpu, but in the staff's time, which differs from the measure's global
     /// time when the staff has an independent time signature. The justified spacing (#calcSpacing) always uses
     /// the global measure duration. The staff duration (#calcDuration for @p forStaffId) is used instead for
     /// the linear conversion without a chart, as the interpolation endpoint of the last span (including
@@ -1446,9 +1444,9 @@ public:
     /// @param evpuFromLeftEdge The horizontal offset from the measure's left edge, in Scroll View.
     /// @param justification The beat-chart justification algorithm.
     /// @param allowNegative Whether offsets before the music area's origin may report a negative
-    /// EvpuPosition::evpuBeforeBeat.
-    /// @return The staff-level position in whole notes, rounded to a whole Edu. A zero staff duration returns a zero result.
-    [[nodiscard]] EvpuPosition calcPositionFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
+    /// EduPosition::evpuBeforeBeat.
+    /// @return The unrounded staff-level Edu position. A zero staff duration returns a zero result.
+    [[nodiscard]] EduPosition calcEduFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
         BeatChartJustification justification = BeatChartJustification::Modern, bool allowNegative = false) const;
 
     /// @brief Calculates the time stretch. This is the value by which independent time edus are multiplied to get global edus.
@@ -2836,7 +2834,7 @@ public:
  * break positions depending on spacing. See the warning below for the actual behavior.
  *
  * The array entries are Evpu offsets from the measure's left edge in Scroll View. Determining the exact split location
- * would require Finale's layout process. #Measure::calcPositionFromEvpu converts the stored offset to a
+ * would require Finale's layout process. #Measure::calcEduFromEvpu converts the stored offset to a
  * beat position using the measure's beat chart and spacing.
  *
  * @note This is a legacy Finale feature. It was never consistently implemented across the program,

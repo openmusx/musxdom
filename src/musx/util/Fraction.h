@@ -21,7 +21,6 @@
  */
 #pragma once
 
-#include <cstdint>
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
@@ -37,60 +36,26 @@ namespace util {
  * @brief A class to represent fractions with integer m_numerator and m_denominator, automatically reduced to simplest form.
  */
 class [[nodiscard]] Fraction {
-public:
-    using Wide = std::int64_t; ///< The integer type used for intermediate arithmetic.
-
 private:
     int m_numerator = 0;    ///< The m_numerator of the fraction.
     int m_denominator = 1;  ///< The m_denominator of the fraction.
 
-    struct ReducedTag {};
-
-    /// @brief Constructs from terms already in reduced form with a positive denominator.
-    constexpr Fraction(int num, int den, ReducedTag) : m_numerator(num), m_denominator(den) {}
-
     /**
-     * @brief Constructs a reduced Fraction from wide terms. Every computed Fraction is built here.
-     * @throws std::invalid_argument if @p den is zero.
-     * @throws std::overflow_error if the reduced terms do not fit in int.
+     * @brief Reduces the input to its simplest form.
+     * Ensures the denominator is always positive.
      */
-    static constexpr Fraction fromWide(Wide num, Wide den)
-    {
-        if (den == 0) {
-            throw std::invalid_argument("Denominator cannot be zero.");
-        }
-        // Terms are products of at most two ints, so negation and gcd cannot overflow Wide.
-        const Wide gcd = std::gcd(num, den);
+    static constexpr std::pair<int, int> reduce(int num, int den) {
+        int gcd = std::gcd(num, den);
         num /= gcd;
         den /= gcd;
+
+        // Ensure denominator is always positive
         if (den < 0) {
             num = -num;
             den = -den;
         }
-        constexpr Wide minInt = (std::numeric_limits<int>::min)();
-        constexpr Wide maxInt = (std::numeric_limits<int>::max)();
-        if (num < minInt || num > maxInt || den > maxInt) {
-            throw std::overflow_error("Fraction terms exceed the range of int.");
-        }
-        return Fraction(static_cast<int>(num), static_cast<int>(den), ReducedTag{});
-    }
 
-    /// @brief Multiplies two ints without overflow.
-    static constexpr Wide wideProduct(int a, int b)
-    {
-        return Wide(a) * Wide(b);
-    }
-
-    /// @brief Divides @p num by positive @p den, rounding to nearest with halves away from zero.
-    static constexpr Wide roundedQuotient(Wide num, Wide den)
-    {
-        const Wide quotient = num / den;
-        const Wide remainder = num % den;
-        const Wide magnitude = remainder < 0 ? -remainder : remainder;
-        if (magnitude >= den - magnitude) {
-            return quotient + (num < 0 ? -1 : 1);
-        }
-        return quotient;
+        return {num, den};
     }
 
     friend class std::numeric_limits<Fraction>;
@@ -103,13 +68,22 @@ public:
      * @param num The m_numerator of the fraction.
      * @param den The m_denominator of the fraction. Defaults to 1.
      * @throws std::invalid_argument if the m_denominator is zero.
-     * @throws std::overflow_error if the reduced fraction is not representable.
      */
-    constexpr Fraction(int num, int den) : Fraction(fromWide(num, den)) {}
+    constexpr Fraction(int num, int den)
+    {
+        if (den == 0) {
+            throw std::invalid_argument("Denominator cannot be zero.");
+        }
+
+        auto [n, d] = reduce(num, den);
+        m_numerator = n;
+        m_denominator = d;
+    }
 
     /**
      * @brief Constructs a Fraction object from an integer.
      * @param value The integer value of the fraction.
+     * @throws std::invalid_argument if the m_denominator is zero.
      */
     constexpr Fraction(int value) : m_numerator(value), m_denominator(1) {}
 
@@ -150,36 +124,12 @@ public:
      * @return The remainder as a fraction, satisfying -1 < remainder < 1.
      */
     Fraction constexpr remainder() const {
-        return fromWide(m_numerator % m_denominator, m_denominator);
+        return Fraction(m_numerator % m_denominator, m_denominator);
     }
 
     /// @brief Returns the reciprocal fraction
-    /// @throws std::invalid_argument if the fraction is zero.
-    /// @throws std::overflow_error if the result is not representable.
     constexpr Fraction reciprocal() const {
-        return fromWide(m_denominator, m_numerator);
-    }
-
-    /**
-     * @brief Multiplies the fraction by an integer and rounds the product to the nearest integer,
-     *        with 0.5 rounded away from zero.
-     * @param multiplier The value by which to multiply the fraction.
-     * @throws std::overflow_error if the product of the numerator and @p multiplier exceeds the range of #Wide.
-     */
-    [[nodiscard]]
-    constexpr Wide calcRounded(Wide multiplier = 1) const
-    {
-        Wide product{};
-        if (multiplier != 0 && m_numerator != 0) {
-            constexpr Wide maxWide = (std::numeric_limits<Wide>::max)();
-            const Wide absMultiplier = multiplier < 0 ? -multiplier : multiplier;
-            const Wide absNumerator = m_numerator < 0 ? -Wide(m_numerator) : Wide(m_numerator);
-            if (multiplier == (std::numeric_limits<Wide>::min)() || absNumerator > maxWide / absMultiplier) {
-                throw std::overflow_error("Fraction product exceeds the range of the wide integer type.");
-            }
-            product = Wide(m_numerator) * multiplier;
-        }
-        return roundedQuotient(product, m_denominator);
+        return Fraction(m_denominator, m_numerator);
     }
 
     /**
@@ -192,14 +142,30 @@ public:
     constexpr dom::Edu calcEduDuration() const
     {
         using Edu = dom::Edu;
-        auto rounded = calcRounded(dom::EDU_PER_WHOLE_NOTE);
+        using Wide = std::int64_t;
+
+        // Do the scaling in wide integer to avoid overflow.
+        const auto num = Wide(m_numerator) * Wide(dom::EDU_PER_WHOLE_NOTE);
+        const auto den = Wide(m_denominator); // always > 0 by class invariant
+
+        // Round to nearest, 0.5 away from zero, without using double.
+        auto rounded = Wide{};
+        if (num >= 0) {
+            rounded = (num + den / 2) / den;
+        } else {
+            rounded = (num - den / 2) / den;
+        }
+
+        // Saturate to dom::Edu range.
         constexpr auto maxEdu = static_cast<Wide>((std::numeric_limits<Edu>::max)());
         constexpr auto minEdu = static_cast<Wide>((std::numeric_limits<Edu>::min)());
+
         if (rounded > maxEdu) {
             rounded = maxEdu;
         } else if (rounded < minEdu) {
             rounded = minEdu;
         }
+
         return Edu(static_cast<int>(rounded));
     }
 
@@ -209,7 +175,7 @@ public:
     constexpr Fraction abs() const
     {
         if (numerator() < 0)
-            return fromWide(-Wide(numerator()), denominator());
+            return Fraction(-numerator(), denominator());
         return *this;
     }
 
@@ -224,12 +190,11 @@ public:
      * @brief Adds two fractions.
      * @param other The other fraction to add.
      * @return The resulting fraction after addition.
-     * @throws std::overflow_error if the reduced result is not representable.
      */
     Fraction constexpr operator+(const Fraction& other) const {
-        return fromWide(
-            wideProduct(m_numerator, other.m_denominator) + wideProduct(other.m_numerator, m_denominator),
-            wideProduct(m_denominator, other.m_denominator)
+        return Fraction(
+            m_numerator * other.m_denominator + other.m_numerator * m_denominator,
+            m_denominator * other.m_denominator
         );
     }
 
@@ -237,12 +202,11 @@ public:
      * @brief Subtracts one fraction from another.
      * @param other The other fraction to subtract.
      * @return The resulting fraction after subtraction.
-     * @throws std::overflow_error if the reduced result is not representable.
      */
     Fraction constexpr operator-(const Fraction& other) const {
-        return fromWide(
-            wideProduct(m_numerator, other.m_denominator) - wideProduct(other.m_numerator, m_denominator),
-            wideProduct(m_denominator, other.m_denominator)
+        return Fraction(
+            m_numerator * other.m_denominator - other.m_numerator * m_denominator,
+            m_denominator * other.m_denominator
         );
     }
 
@@ -250,12 +214,11 @@ public:
      * @brief Multiplies two fractions.
      * @param other The other fraction to multiply.
      * @return The resulting fraction after multiplication.
-     * @throws std::overflow_error if the reduced result is not representable.
      */
     Fraction constexpr operator*(const Fraction& other) const {
-        return fromWide(
-            wideProduct(m_numerator, other.m_numerator),
-            wideProduct(m_denominator, other.m_denominator)
+        return Fraction(
+            m_numerator * other.m_numerator,
+            m_denominator * other.m_denominator
         );
     }
 
@@ -264,12 +227,11 @@ public:
      * @param other The other fraction to divide by.
      * @return The resulting fraction after division.
      * @throws std::invalid_argument if attempting to divide by a fraction with a zero m_numerator.
-     * @throws std::overflow_error if the reduced result is not representable.
      */
     constexpr Fraction operator/(const Fraction& other) const {
-        return fromWide(
-            wideProduct(m_numerator, other.m_denominator),
-            wideProduct(m_denominator, other.m_numerator)
+        return Fraction(
+            m_numerator * other.m_denominator,
+            m_denominator * other.m_numerator
         );
     }
 
@@ -340,7 +302,9 @@ public:
      */
     [[nodiscard]]
     constexpr bool operator<(const Fraction& other) const {
-        return wideProduct(m_numerator, other.m_denominator) < wideProduct(other.m_numerator, m_denominator);
+        double lhs = static_cast<double>(m_numerator) / m_denominator;
+        double rhs = static_cast<double>(other.m_numerator) / other.m_denominator;
+        return lhs < rhs;
     }
 
     /**

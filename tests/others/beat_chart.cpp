@@ -37,15 +37,13 @@ using musx::util::Fraction;
 
 namespace {
 
-/// Returns the global Edu position at an offset that does not precede the first beat.
+/// Returns the global Edu position, rounded to the nearest Edu, at an offset that does not precede the first beat.
 Edu eduFromEvpu(const others::Measure& measure, Evpu evpuFromLeftEdge,
     others::Measure::BeatChartJustification justification = others::Measure::BeatChartJustification::Modern)
 {
-    const auto result = measure.calcPositionFromEvpu(evpuFromLeftEdge, justification);
+    const auto result = measure.calcEduFromEvpu(evpuFromLeftEdge, justification);
     EXPECT_EQ(result.evpuBeforeBeat, 0);
-    const Edu edu = result.position.calcEduDuration();
-    EXPECT_EQ(result.position, Fraction::fromEdu(edu)) << "position is not a whole Edu";
-    return edu;
+    return static_cast<Edu>(std::lround(result.edu));
 }
 
 } // namespace
@@ -402,8 +400,8 @@ TEST(BeatChartElement, EduFromEvpuJustificationBranches)
     EXPECT_DOUBLE_EQ(spacing.spacingSlots[2].endOffset, 90.0);
     EXPECT_DOUBLE_EQ(measure->calcFirstBeatEvpu(), 10.0);
     // An offset inside the music area but before the first beat reports its Evpu distance from that beat.
-    const auto beforeBeat = measure->calcPositionFromEvpu(4);
-    EXPECT_EQ(beforeBeat.position, 0);
+    const auto beforeBeat = measure->calcEduFromEvpu(4);
+    EXPECT_EQ(beforeBeat.edu, 0);
     EXPECT_EQ(beforeBeat.evpuBeforeBeat, -6);
     const auto legacy = measure->calcSpacing(Justification::Legacy);
     EXPECT_DOUBLE_EQ(legacy.spacingSlots[1].offset, 751.0 / 14);
@@ -444,7 +442,7 @@ TEST(BeatChartElement, EduFromEvpuJustificationBranches)
     EXPECT_EQ(eduFromEvpu(*measure, 31), 603);
 }
 
-TEST(BeatChartElement, PositionFromEvpuForStaff)
+TEST(BeatChartElement, EduFromEvpuForStaff)
 {
     const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
 <finale>
@@ -462,21 +460,21 @@ TEST(BeatChartElement, PositionFromEvpuForStaff)
     ASSERT_EQ(measure->calcTimeStretch(1), 2);
 
     // Halfway through a 4/4 measure is a half note globally and a quarter note in the staff's 2/4.
-    EXPECT_EQ(measure->calcPositionFromEvpu(200).position, Fraction(1, 2));
-    EXPECT_EQ(measure->calcPositionFromStaffEvpu(1, 200).position, Fraction(1, 4));
-    EXPECT_EQ(measure->calcPositionFromStaffEvpu(2, 200).position, Fraction(1, 2));
-    EXPECT_EQ(measure->calcPositionFromStaffEvpu(1, 300).position, Fraction(3, 8));
+    EXPECT_DOUBLE_EQ(measure->calcEduFromEvpu(200).edu, 2048.0);
+    EXPECT_DOUBLE_EQ(measure->calcEduFromStaffEvpu(1, 200).edu, 1024.0);
+    EXPECT_DOUBLE_EQ(measure->calcEduFromStaffEvpu(2, 200).edu, 2048.0);
+    EXPECT_DOUBLE_EQ(measure->calcEduFromStaffEvpu(1, 300).edu, 1536.0);
 
     // The Evpu distance before the beat is not scaled.
-    const auto before = measure->calcPositionFromStaffEvpu(1, -7, others::Measure::BeatChartJustification::Modern, true);
-    EXPECT_EQ(before.position, 0);
+    const auto before = measure->calcEduFromStaffEvpu(1, -7, others::Measure::BeatChartJustification::Modern, true);
+    EXPECT_EQ(before.edu, 0);
     EXPECT_EQ(before.evpuBeforeBeat, -7);
-    const auto clamped = measure->calcPositionFromStaffEvpu(1, -7);
-    EXPECT_EQ(clamped.position, 0);
+    const auto clamped = measure->calcEduFromStaffEvpu(1, -7);
+    EXPECT_EQ(clamped.edu, 0);
     EXPECT_EQ(clamped.evpuBeforeBeat, 0);
 }
 
-TEST(BeatChartElement, PositionFromStaffEvpuUsesStaffDuration)
+TEST(BeatChartElement, EduFromStaffEvpuUsesStaffDuration)
 {
     // Measure 1 is 4/4 with a beat chart; measure 2 is 4/4 without one. Staff 1 is independently 3/4 in both.
     const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
@@ -507,22 +505,22 @@ TEST(BeatChartElement, PositionFromStaffEvpuUsesStaffDuration)
 
     // Halfway through the last span, the global conversion interpolates toward the global duration and
     // the staff conversion toward the staff duration.
-    EXPECT_EQ(measure->calcPositionFromEvpu(350).position, Fraction::fromEdu(3584));
-    EXPECT_EQ(measure->calcPositionFromStaffEvpu(1, 350).position, Fraction::fromEdu(2304));
-    EXPECT_NE(measure->calcPositionFromStaffEvpu(1, 350).position, Fraction::fromEdu(2688));
+    EXPECT_DOUBLE_EQ(measure->calcEduFromEvpu(350).edu, 3584.0);
+    EXPECT_DOUBLE_EQ(measure->calcEduFromStaffEvpu(1, 350).edu, 2304.0);
+    EXPECT_NE(measure->calcEduFromStaffEvpu(1, 350).edu, 2688.0);
 
     // Between interior beats, the staff position is the chart position scaled by the staff duration.
-    EXPECT_EQ(measure->calcPositionFromEvpu(150).position, Fraction::fromEdu(1536));
-    EXPECT_EQ(measure->calcPositionFromStaffEvpu(1, 150).position, Fraction::fromEdu(1152));
+    EXPECT_DOUBLE_EQ(measure->calcEduFromEvpu(150).edu, 1536.0);
+    EXPECT_DOUBLE_EQ(measure->calcEduFromStaffEvpu(1, 150).edu, 1152.0);
 
     // Without a chart, conversion is proportional to the staff duration.
     const auto linear = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 2);
     ASSERT_TRUE(linear);
-    EXPECT_EQ(linear->calcPositionFromEvpu(100).position, Fraction(1, 4));
-    EXPECT_EQ(linear->calcPositionFromStaffEvpu(1, 100).position, Fraction(3, 4) * 100 / 400);
+    EXPECT_DOUBLE_EQ(linear->calcEduFromEvpu(100).edu, 1024.0);
+    EXPECT_DOUBLE_EQ(linear->calcEduFromStaffEvpu(1, 100).edu, 768.0);
 }
 
-TEST(BeatChartElement, PositionFromStaffEvpuPickupUsesStaffDuration)
+TEST(BeatChartElement, EduFromStaffEvpuPickupUsesStaffDuration)
 {
     // The first chart element is at 2048 Edu: the staff duration (3072) less the pickup (1024),
     // but not the global duration (4096) less the pickup.
@@ -546,12 +544,12 @@ TEST(BeatChartElement, PositionFromStaffEvpuPickupUsesStaffDuration)
     ASSERT_TRUE(measure);
     ASSERT_DOUBLE_EQ(measure->calcFirstBeatEvpu(), 20.0);
 
-    const auto staff = measure->calcPositionFromStaffEvpu(1, 10);
-    EXPECT_EQ(staff.position, 0);
+    const auto staff = measure->calcEduFromStaffEvpu(1, 10);
+    EXPECT_EQ(staff.edu, 0);
     EXPECT_DOUBLE_EQ(staff.evpuBeforeBeat, -10.0);
 
-    const auto global = measure->calcPositionFromEvpu(10);
-    EXPECT_EQ(global.position, Fraction::fromEdu(2048));
+    const auto global = measure->calcEduFromEvpu(10);
+    EXPECT_DOUBLE_EQ(global.edu, 2048.0);
     EXPECT_DOUBLE_EQ(global.evpuBeforeBeat, 0.0);
 }
 
@@ -579,8 +577,8 @@ TEST(BeatChartElement, EduFromEvpuModesAndDuration)
     EXPECT_EQ(eduFromEvpu(*measure, 50), 1024);
     EXPECT_EQ(eduFromEvpu(*measure, 90), 2048);
     EXPECT_EQ(eduFromEvpu(*measure, 5), 0);
-    const auto beforeStart = measure->calcPositionFromEvpu(5, Justification::Modern, true);
-    EXPECT_EQ(beforeStart.position, 0);
+    const auto beforeStart = measure->calcEduFromEvpu(5, Justification::Modern, true);
+    EXPECT_EQ(beforeStart.edu, 0);
     EXPECT_EQ(beforeStart.evpuBeforeBeat, -5);
     auto control = doc->getOthers()->get<others::BeatChartElement>(SCORE_PARTID, 1, Inci(0))->control;
     control->totalDur = 4096;
@@ -621,7 +619,7 @@ TEST(BeatChartElement, EduFromEvpuFinalSpanEndpoint)
     }
 }
 
-TEST(BeatChartElement, PositionFromEvpuAtLastSpanEnd)
+TEST(BeatChartElement, EduFromEvpuAtLastSpanEnd)
 {
     // Ideal spans stretched by 2: [0,100], [100,160]. The music width is 200.
     const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
@@ -645,7 +643,7 @@ TEST(BeatChartElement, PositionFromEvpuAtLastSpanEnd)
     EXPECT_EQ(eduFromEvpu(*measure, 200), 2048);
 }
 
-TEST(BeatChartElement, PositionFromEvpuWideDenominators)
+TEST(BeatChartElement, EduFromEvpuWideDenominators)
 {
     // 3/2 measure with a music width of 359 Evpu, between the chart's minimum and allotted widths.
     const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
@@ -662,7 +660,7 @@ TEST(BeatChartElement, PositionFromEvpuWideDenominators)
     ASSERT_EQ(spacing.musicStart, 0);
     ASSERT_EQ(spacing.musicWidth, 359);
     for (Evpu offset = 0; offset <= 379; ++offset) {
-        EXPECT_NO_THROW((void)measure->calcPositionFromEvpu(spacing.musicStart + offset, Justification::Legacy)) << "offset " << offset;
+        EXPECT_NO_THROW((void)measure->calcEduFromEvpu(spacing.musicStart + offset, Justification::Legacy)) << "offset " << offset;
     }
 }
 
@@ -849,11 +847,11 @@ std::string makeChartXml(const ReferenceChart& c)
 
 } // namespace
 
-TEST(BeatChartElement, PositionFromEvpuMatchesLongDoubleReference)
+TEST(BeatChartElement, EduFromEvpuMatchesLongDoubleReference)
 {
     using Justification = others::Measure::BeatChartJustification;
     constexpr int caseCount = 400;
-    constexpr long double tieTolerance = 1e-6L;
+    constexpr double tolerance = 1e-6;
     TestRandom random(20261208);
     int checked = 0;
     for (int caseIndex = 0; caseIndex < caseCount; ++caseIndex) {
@@ -870,24 +868,20 @@ TEST(BeatChartElement, PositionFromEvpuMatchesLongDoubleReference)
                     return "case " + std::to_string(caseIndex) + (legacy ? " legacy" : " modern") + " evpu "
                         + std::to_string(evpu) + "\n" + xml;
                 };
-                others::Measure::EvpuPosition result;
-                ASSERT_NO_THROW(result = measure->calcPositionFromEvpu(evpu, justification)) << describe();
+                others::Measure::EduPosition result;
+                ASSERT_NO_THROW(result = measure->calcEduFromEvpu(evpu, justification)) << describe();
                 const long double offset = evpu - chart.frontSpaceExtra;
                 if (offset < 0) {
-                    EXPECT_EQ(result.position, 0) << describe();
+                    EXPECT_EQ(result.edu, 0) << describe();
                     continue;
                 }
                 const auto reference = referenceEdu(chart, spans, offset);
                 if (!reference) {
-                    EXPECT_EQ(result.position, 0) << describe();
+                    EXPECT_EQ(result.edu, 0) << describe();
                     EXPECT_LT(result.evpuBeforeBeat, 0) << describe();
                     continue;
                 }
-                const long double fraction = *reference - std::floor(*reference);
-                if (std::fabs(fraction - 0.5L) < tieTolerance) {
-                    continue;
-                }
-                EXPECT_EQ(result.position.calcEduDuration(), std::llround(*reference)) << describe();
+                EXPECT_NEAR(result.edu, double(*reference), tolerance) << describe();
                 ++checked;
             }
         }
@@ -895,7 +889,7 @@ TEST(BeatChartElement, PositionFromEvpuMatchesLongDoubleReference)
     EXPECT_GT(checked, 0);
 }
 
-TEST(BeatChartElement, PositionFromEvpuControlOnlyChart)
+TEST(BeatChartElement, EduFromEvpuControlOnlyChart)
 {
     // A beat chart with a control record and no beat elements. Staff 1 is independently 3/4.
     const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
@@ -925,13 +919,13 @@ TEST(BeatChartElement, PositionFromEvpuControlOnlyChart)
     EXPECT_DOUBLE_EQ(measure->calcFirstBeatEvpu(), 0.0);
 
     // 4096 * 0.5 * 4096 / 3072 = 2730.67
-    EXPECT_EQ(eduFromEvpu(*measure, 300), 2731);
+    EXPECT_DOUBLE_EQ(measure->calcEduFromEvpu(300).edu, 8192.0 / 3.0);
     EXPECT_EQ(eduFromEvpu(*measure, 0), 0);
     // Past the music width, conversion extrapolates along the single span: 4096 * 1.5 * 4096 / 3072.
     EXPECT_EQ(eduFromEvpu(*measure, 900), 8192);
     // Only an offset before the origin is before the first beat.
-    const auto before = measure->calcPositionFromEvpu(-10, others::Measure::BeatChartJustification::Modern, true);
-    EXPECT_EQ(before.position, 0);
+    const auto before = measure->calcEduFromEvpu(-10, others::Measure::BeatChartJustification::Modern, true);
+    EXPECT_EQ(before.edu, 0);
     EXPECT_DOUBLE_EQ(before.evpuBeforeBeat, -10.0);
 
     // A chart duration equal to the measure duration matches proportional spacing.
@@ -939,14 +933,14 @@ TEST(BeatChartElement, PositionFromEvpuControlOnlyChart)
     EXPECT_EQ(measure->calcSpacing().chartDuration, 4096);
     EXPECT_EQ(eduFromEvpu(*measure, 300), 2048);
     // Staff in 3/4: 3072 * 0.5 * 3072 / 4096 = 1152.
-    EXPECT_EQ(measure->calcPositionFromStaffEvpu(1, 300).position, Fraction::fromEdu(1152));
+    EXPECT_DOUBLE_EQ(measure->calcEduFromStaffEvpu(1, 300).edu, 1152.0);
 
     // Zero or negative music width maps every offset at or after the origin to zero.
     for (const Evpu width : {0, -20}) {
         measure->width = width;
         for (const Evpu offset : {0, 10, 100}) {
-            const auto result = measure->calcPositionFromEvpu(offset);
-            EXPECT_EQ(result.position, 0) << "width " << width << " offset " << offset;
+            const auto result = measure->calcEduFromEvpu(offset);
+            EXPECT_EQ(result.edu, 0) << "width " << width << " offset " << offset;
             EXPECT_DOUBLE_EQ(result.evpuBeforeBeat, 0.0) << "width " << width << " offset " << offset;
         }
     }
@@ -958,7 +952,7 @@ TEST(BeatChartElement, PositionFromEvpuControlOnlyChart)
     EXPECT_EQ(eduFromEvpu(*measure, 300), 2048);
 }
 
-TEST(BeatChartElement, PositionFromEvpuWithoutMusicWidth)
+TEST(BeatChartElement, EduFromEvpuWithoutMusicWidth)
 {
     const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
 <finale><others>
@@ -971,15 +965,15 @@ TEST(BeatChartElement, PositionFromEvpuWithoutMusicWidth)
     for (const Evpu width : {20, 0}) {
         measure->width = width; // music width 0, then -20
         for (const Evpu offset : {0, 10, 100}) {
-            const auto result = measure->calcPositionFromEvpu(measure->calcSpacing().musicStart + offset);
-            EXPECT_EQ(result.position, 0) << "width " << width << " offset " << offset;
+            const auto result = measure->calcEduFromEvpu(measure->calcSpacing().musicStart + offset);
+            EXPECT_EQ(result.edu, 0) << "width " << width << " offset " << offset;
             EXPECT_DOUBLE_EQ(result.evpuBeforeBeat, 0.0) << "width " << width << " offset " << offset;
         }
     }
     measure->width = 20;
     // An offset before the origin still reports its distance from the origin.
-    const auto before = measure->calcPositionFromEvpu(5, others::Measure::BeatChartJustification::Modern, true);
-    EXPECT_EQ(before.position, 0);
+    const auto before = measure->calcEduFromEvpu(5, others::Measure::BeatChartJustification::Modern, true);
+    EXPECT_EQ(before.edu, 0);
     EXPECT_DOUBLE_EQ(before.evpuBeforeBeat, -15.0);
 }
 

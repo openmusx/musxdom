@@ -649,20 +649,16 @@ EvpuFloat Measure::calcFirstBeatEvpu(BeatChartJustification justification) const
 
 namespace {
 
-/// Converts an offset to a position whose last-span endpoint, pickup test, and scaling use @p duration.
+/// Converts an offset to an Edu position whose last-span endpoint, pickup test, and scaling use @p duration.
 /// Spacing always uses the measure's global duration.
-Measure::EvpuPosition calcPositionFromEvpuForDuration(const Measure& measure, Evpu evpuFromLeftEdge,
+Measure::EduPosition calcEduFromEvpuForDuration(const Measure& measure, Evpu evpuFromLeftEdge,
     Measure::BeatChartJustification justification, bool allowNegative, util::Fraction duration)
 {
-    Measure::EvpuPosition result;
+    Measure::EduPosition result;
     const auto spacing = measure.calcSpacing(justification);
     if (duration == 0) {
         return result;
     }
-    // The result is rounded once, at the end, to the nearest whole Edu with halves away from zero.
-    auto setPosition = [&result](double edu) {
-        result.position = util::Fraction::fromEdu(static_cast<Edu>(std::lround(edu)));
-    };
     const double durationEdu = double(duration.numerator()) * EDU_PER_WHOLE_NOTE / duration.denominator();
     const EvpuFloat offset = evpuFromLeftEdge - spacing.musicStart;
     if (!allowNegative && offset < 0) {
@@ -672,7 +668,7 @@ Measure::EvpuPosition calcPositionFromEvpuForDuration(const Measure& measure, Ev
         if (offset < 0) {
             result.evpuBeforeBeat = offset;
         } else if (spacing.musicWidth > 0) {
-            setPosition(durationEdu * offset / spacing.musicWidth);
+            result.edu = durationEdu * offset / spacing.musicWidth;
         }
         return result;
     }
@@ -702,22 +698,22 @@ Measure::EvpuPosition calcPositionFromEvpuForDuration(const Measure& measure, Ev
     } else if (end != start) {
         chartPosition += (nextPosition - chartPosition) * (offset - start) / (end - start);
     }
-    setPosition(chartPosition * durationEdu / spacing.chartDuration);
+    result.edu = chartPosition * durationEdu / spacing.chartDuration;
     return result;
 }
 
 } // namespace
 
-Measure::EvpuPosition Measure::calcPositionFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justification,
+Measure::EduPosition Measure::calcEduFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justification,
     bool allowNegative) const
 {
-    return calcPositionFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration());
+    return calcEduFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration());
 }
 
-Measure::EvpuPosition Measure::calcPositionFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
+Measure::EduPosition Measure::calcEduFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
     BeatChartJustification justification, bool allowNegative) const
 {
-    return calcPositionFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration(forStaffId));
+    return calcEduFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration(forStaffId));
 }
 
 // *****************************
