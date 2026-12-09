@@ -1,5 +1,7 @@
 var NAVTREEINDEX35 =
 {
+"namespacemusx_1_1dom_1_1uuid.html#af518409164394c5c798557f14cd12c41":[1,0,1,0,4,178],
+"namespacemusx_1_1dom_1_1uuid.html#af528ec1e044961da00f13db5cb9958c1":[1,0,1,0,4,234],
 "namespacemusx_1_1dom_1_1uuid.html#af576e52388e32f6aff7b0a0a9e75e5d4":[1,0,1,0,4,490],
 "namespacemusx_1_1dom_1_1uuid.html#af5e62a3cd828c8570c0216e0ad2b93b5":[1,0,1,0,4,389],
 "namespacemusx_1_1dom_1_1uuid.html#af60e68ea5eaa2b29d50dfbc2815b263f":[1,0,1,0,4,462],
@@ -247,7 +249,5 @@ var NAVTREEINDEX35 =
 "structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html":[1,0,1,0,52,0],
 "structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html":[2,0,1,0,53,0],
 "structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#a1ac1f0bf9e5f8306ff660c4acfce45c3":[1,0,1,0,52,0,4],
-"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#a1ac1f0bf9e5f8306ff660c4acfce45c3":[2,0,1,0,53,0,4],
-"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#a48e28f7a3d2b82d9cb0d25a7a1560b58":[1,0,1,0,52,0,3],
-"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#a48e28f7a3d2b82d9cb0d25a7a1560b58":[2,0,1,0,53,0,3]
+"structmusx_1_1dom_1_1ObjectPool_1_1ObjectKey.html#a1ac1f0bf9e5f8306ff660c4acfce45c3":[2,0,1,0,53,0,4]
 };

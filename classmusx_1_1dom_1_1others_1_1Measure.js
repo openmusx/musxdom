@@ -40,6 +40,7 @@ var classmusx_1_1dom_1_1others_1_1Measure =
     [ "calcDisplayNumberText", "classmusx_1_1dom_1_1others_1_1Measure.html#a02b718c5a179e31ace1a8122066bfc94", null ],
     [ "calcDuration", "classmusx_1_1dom_1_1others_1_1Measure.html#acae376781db54c20039e5a6c6626f17b", null ],
     [ "calcEduFromEvpu", "classmusx_1_1dom_1_1others_1_1Measure.html#a32b70c0bf56007e087e3440f976aef63", null ],
+    [ "calcEduFromStaffEvpu", "classmusx_1_1dom_1_1others_1_1Measure.html#af6e8697edb86a1f56d4de30a1c153814", null ],
     [ "calcFirstBeatEvpu", "classmusx_1_1dom_1_1others_1_1Measure.html#a1a8b17431b7859448ef4060f96bf60e7", null ],
     [ "calcMinLegacyPickupSpacer", "classmusx_1_1dom_1_1others_1_1Measure.html#a53580a7769b31e9aa51fee60790865c4", null ],
     [ "calcMinLegacyPickupSpacer", "classmusx_1_1dom_1_1others_1_1Measure.html#a7292509dd15a52901b8b7e27b1c0fa1e", null ],

@@ -201,6 +201,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcShouldShowFullNam
 <tr class="memdesc:a1a8b17431b7859448ef4060f96bf60e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the first justified beat's position in <a class="el" href="namespacemusx_1_1dom.html#a759a8f26320a6122a230b9b1fbb7c249" title="EVPU value (288 per inch).">Evpu</a> from the measure's left edge.  <br /></td></tr>
 <tr class="memitem:a32b70c0bf56007e087e3440f976aef63" id="r_a32b70c0bf56007e087e3440f976aef63"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90">Edu</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32b70c0bf56007e087e3440f976aef63">calcEduFromEvpu</a> (<a class="el" href="namespacemusx_1_1dom.html#a759a8f26320a6122a230b9b1fbb7c249">Evpu</a> evpuFromLeftEdge, <a class="el" href="#afb2ed58b3b12a5f12b79e0506f13ce08">BeatChartJustification</a> justification=<a class="el" href="#afb2ed58b3b12a5f12b79e0506f13ce08aad1c9cd3e7b07e2c364c985f73188054">BeatChartJustification::Modern</a>, bool allowNegative=false) const</td></tr>
 <tr class="memdesc:a32b70c0bf56007e087e3440f976aef63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a horizontal offset from the measure's left edge to an integral global <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> position.  <br /></td></tr>
+<tr class="memitem:af6e8697edb86a1f56d4de30a1c153814" id="r_af6e8697edb86a1f56d4de30a1c153814"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90">Edu</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6e8697edb86a1f56d4de30a1c153814">calcEduFromStaffEvpu</a> (<a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> forStaffId, <a class="el" href="namespacemusx_1_1dom.html#a759a8f26320a6122a230b9b1fbb7c249">Evpu</a> evpuFromLeftEdge, <a class="el" href="#afb2ed58b3b12a5f12b79e0506f13ce08">BeatChartJustification</a> justification=<a class="el" href="#afb2ed58b3b12a5f12b79e0506f13ce08aad1c9cd3e7b07e2c364c985f73188054">BeatChartJustification::Modern</a>, bool allowNegative=false) const</td></tr>
+<tr class="memdesc:af6e8697edb86a1f56d4de30a1c153814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a horizontal offset from the measure's left edge to an integral <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> position in a staff's time.  <br /></td></tr>
 <tr class="memitem:af967a7eb6a48dbd1c5515884e593382f" id="r_af967a7eb6a48dbd1c5515884e593382f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af967a7eb6a48dbd1c5515884e593382f">calcTimeStretch</a> (<a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> forStaff) const</td></tr>
 <tr class="memdesc:af967a7eb6a48dbd1c5515884e593382f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the time stretch. This is the value by which independent time edus are multiplied to get global edus.  <br /></td></tr>
 <tr class="memitem:ad7144b217c5a024572f4965545a4f79e" id="r_ad7144b217c5a024572f4965545a4f79e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7144b217c5a024572f4965545a4f79e">integrityCheck</a> (const std::shared_ptr&lt; <a class="el" href="classmusx_1_1dom_1_1EnigmaBase.html#aafced670dd8a602bdb861337689f098f">EnigmaBase</a> &gt; &amp;ptrToThis) override</td></tr>
@@ -728,6 +730,58 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The rounded <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> position. Zero-duration measures return zero; zero-width linear conversion returns the offset from the music area's origin. </dd></dl>
+
+</div>
+</div>
+<a id="af6e8697edb86a1f56d4de30a1c153814" name="af6e8697edb86a1f56d4de30a1c153814"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6e8697edb86a1f56d4de30a1c153814">&#9670;&#160;</a></span>calcEduFromStaffEvpu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90">Edu</a> musx::dom::others::Measure::calcEduFromStaffEvpu </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a></td>          <td class="paramname"><span class="paramname"><em>forStaffId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a759a8f26320a6122a230b9b1fbb7c249">Evpu</a></td>          <td class="paramname"><span class="paramname"><em>evpuFromLeftEdge</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#afb2ed58b3b12a5f12b79e0506f13ce08">BeatChartJustification</a></td>          <td class="paramname"><span class="paramname"><em>justification</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#afb2ed58b3b12a5f12b79e0506f13ce08aad1c9cd3e7b07e2c364c985f73188054">BeatChartJustification::Modern</a></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>allowNegative</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts a horizontal offset from the measure's left edge to an integral <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> position in a staff's time. </p>
+<p>Identical to <a class="el" href="#a32b70c0bf56007e087e3440f976aef63" title="Converts a horizontal offset from the measure&#39;s left edge to an integral global Edu position.">calcEduFromEvpu</a>, except that the staff's duration, which differs from the global duration when the staff has an independent time signature, is the last span's endpoint, the pickup test, and the chart scaling. The spacing still uses the global duration.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">forStaffId</td><td>The staff whose time the result is in. </td></tr>
+    <tr><td class="paramname">evpuFromLeftEdge</td><td>The horizontal offset from the measure's left edge, in Scroll View. </td></tr>
+    <tr><td class="paramname">justification</td><td>The beat-chart justification algorithm. </td></tr>
+    <tr><td class="paramname">allowNegative</td><td>Whether offsets before the music area's origin may produce negative positions. Otherwise such offsets return zero, before the chart is consulted. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The rounded <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> position in the staff's time. A zero staff duration returns zero; zero-width linear conversion returns the offset from the music area's origin. </dd></dl>
 
 </div>
 </div>
