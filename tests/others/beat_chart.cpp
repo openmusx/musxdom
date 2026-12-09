@@ -480,3 +480,139 @@ TEST(BeatChartElement, EduFromEvpuFinalSpanEndpoint)
         EXPECT_EQ(measure->calcEduFromEvpu(150, mode), 3072);
     }
 }
+
+TEST(BeatChartElement, EduFromStaffEvpuUsesStaffDuration)
+{
+    // Measure 1 is 4/4 with a beat chart; measure 2 is 4/4 without one. Staff 1 is independently 3/4 in both.
+    const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
+<finale>
+<others>
+<measSpec cmper="1"><width>400</width><beats>4</beats><divbeat>1024</divbeat><posMode>beatchart</posMode></measSpec>
+<measSpec cmper="2"><width>400</width><beats>4</beats><divbeat>1024</divbeat></measSpec>
+<beatChart cmper="1" inci="0"><control><totalDur>4096</totalDur><totalWidth>400</totalWidth></control></beatChart>
+<beatChart cmper="1" inci="1"><endPos>100</endPos></beatChart>
+<beatChart cmper="1" inci="2"><dur>1024</dur><pos>100</pos><endPos>200</endPos></beatChart>
+<beatChart cmper="1" inci="3"><dur>2048</dur><pos>200</pos><endPos>300</endPos></beatChart>
+<beatChart cmper="1" inci="4"><dur>3072</dur><pos>300</pos><endPos>400</endPos></beatChart>
+<staffSpec cmper="1"><staffLines>5</staffLines><lineSpace>24</lineSpace><floatTime/></staffSpec>
+<staffSpec cmper="2"><staffLines>5</staffLines><lineSpace>24</lineSpace></staffSpec>
+</others>
+<details>
+<floats cmper1="1" cmper2="1"><beats>3</beats><divBeat>1024</divBeat><hasTime/></floats>
+<floats cmper1="1" cmper2="2"><beats>3</beats><divBeat>1024</divBeat><hasTime/></floats>
+</details>
+</finale>)xml"));
+    const auto measure = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 1);
+    ASSERT_TRUE(measure);
+    ASSERT_EQ(measure->calcDuration().calcEduDuration(), 4096);
+    ASSERT_EQ(measure->calcDuration(1).calcEduDuration(), 3072);
+
+    // The spacing is the same for every staff; only the conversion duration differs.
+    // Halfway through the last span, the global conversion interpolates toward the global duration (3584).
+    // The staff conversion interpolates toward the staff duration, then scales by staff duration / chart
+    // duration: 3072 * 3072 / 4096.
+    EXPECT_EQ(measure->calcEduFromEvpu(350), 3584);
+    EXPECT_EQ(measure->calcEduFromStaffEvpu(1, 350), 2304);
+    EXPECT_EQ(measure->calcEduFromStaffEvpu(2, 350), 3584);
+
+    // Between interior beats, the staff position is the chart position scaled by the staff duration.
+    EXPECT_EQ(measure->calcEduFromEvpu(150), 1536);
+    EXPECT_EQ(measure->calcEduFromStaffEvpu(1, 150), 1152);
+
+    // Without a chart, conversion is proportional to the staff duration.
+    const auto linear = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 2);
+    ASSERT_TRUE(linear);
+    EXPECT_EQ(linear->calcEduFromEvpu(100), 1024);
+    EXPECT_EQ(linear->calcEduFromStaffEvpu(1, 100), 768);
+
+    // The Evpu distance before the origin is not scaled.
+    EXPECT_EQ(linear->calcEduFromStaffEvpu(1, -7, others::Measure::BeatChartJustification::Modern, true), -7);
+    EXPECT_EQ(linear->calcEduFromStaffEvpu(1, -7), 0);
+}
+
+TEST(BeatChartElement, EduFromStaffEvpuPickupUsesStaffDuration)
+{
+    // The first chart element is at 2048 Edu: the staff duration (3072) less the pickup (1024),
+    // but not the global duration (4096) less the pickup.
+    const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
+<finale>
+<options>
+<miscOptions><pickupValue>1024</pickupValue></miscOptions>
+</options>
+<others>
+<measSpec cmper="1"><width>420</width><beats>4</beats><divbeat>1024</divbeat><posMode>beatchart</posMode></measSpec>
+<beatChart cmper="1" inci="0"><control><totalDur>4096</totalDur><totalWidth>400</totalWidth></control></beatChart>
+<beatChart cmper="1" inci="1"><dur>2048</dur><endPos>200</endPos><minPos>20</minPos></beatChart>
+<beatChart cmper="1" inci="2"><dur>3072</dur><pos>200</pos><endPos>400</endPos></beatChart>
+<staffSpec cmper="1"><staffLines>5</staffLines><lineSpace>24</lineSpace><floatTime/></staffSpec>
+</others>
+<details>
+<floats cmper1="1" cmper2="1"><beats>3</beats><divBeat>1024</divBeat><hasTime/></floats>
+</details>
+</finale>)xml"));
+    const auto measure = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 1);
+    ASSERT_TRUE(measure);
+    ASSERT_DOUBLE_EQ(measure->calcFirstBeatEvpu(), 20.0);
+
+    // Before the staff's pickup beat, the result is the negative Evpu distance from it.
+    EXPECT_EQ(measure->calcEduFromStaffEvpu(1, 10), -10);
+    // Globally the first element is not the pickup beat, so the position before it is that element's Edu.
+    EXPECT_EQ(measure->calcEduFromEvpu(10), 2048);
+}
+
+TEST(BeatChartElement, EduFromEvpuControlOnlyChart)
+{
+    // A beat chart with a control record and no beat elements is one span across the music area, scaled
+    // by the chart duration. Staff 1 is independently 3/4.
+    const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(musxtest::string_view(R"xml(
+<finale>
+<others>
+<measSpec cmper="1"><width>600</width><beats>4</beats><divbeat>1024</divbeat><posMode>beatchart</posMode></measSpec>
+<beatChart cmper="1" inci="0"><control><totalDur>3072</totalDur><totalWidth>500</totalWidth><minWidth>300</minWidth><allotWidth>700</allotWidth></control></beatChart>
+<staffSpec cmper="1"><staffLines>5</staffLines><lineSpace>24</lineSpace><floatTime/></staffSpec>
+</others>
+<details>
+<floats cmper1="1" cmper2="1"><beats>3</beats><divBeat>1024</divBeat><hasTime/></floats>
+</details>
+</finale>)xml"));
+    auto measure = std::const_pointer_cast<others::Measure>(doc->getOthers()->get<others::Measure>(SCORE_PARTID, 1));
+    ASSERT_TRUE(measure);
+    auto control = doc->getOthers()->get<others::BeatChartElement>(SCORE_PARTID, 1, Inci(0))->control;
+    ASSERT_TRUE(control);
+    using Justification = others::Measure::BeatChartJustification;
+
+    const auto spacing = measure->calcSpacing();
+    ASSERT_EQ(spacing.spacingSlots.size(), 1u);
+    EXPECT_EQ(spacing.chartDuration, 3072);
+    EXPECT_EQ(spacing.spacingSlots[0].offset, 0);
+    EXPECT_EQ(spacing.spacingSlots[0].endOffset, 600);
+    EXPECT_EQ(spacing.spacingSlots[0].edu, 0);
+    EXPECT_EQ(measure->calcSpacing(Justification::Legacy).chartDuration, 3072);
+    EXPECT_DOUBLE_EQ(measure->calcFirstBeatEvpu(), 0.0);
+
+    // Halfway is 2048, scaled by 4096 / 3072.
+    EXPECT_EQ(measure->calcEduFromEvpu(300), 2731);
+    EXPECT_EQ(measure->calcEduFromEvpu(0), 0);
+    // Past the music width, conversion extrapolates along the single span: 6144 * 4096 / 3072.
+    EXPECT_EQ(measure->calcEduFromEvpu(900), 8192);
+    // Only an offset before the origin is before the first beat.
+    EXPECT_EQ(measure->calcEduFromEvpu(-10, Justification::Modern, true), -10);
+
+    // A chart duration equal to the measure duration matches proportional spacing.
+    control->totalDur = 4096;
+    EXPECT_EQ(measure->calcEduFromEvpu(300), 2048);
+    // Staff in 3/4: 1536 * 3072 / 4096.
+    EXPECT_EQ(measure->calcEduFromStaffEvpu(1, 300), 1152);
+
+    // Without music width, a position at or after the origin is zero.
+    measure->width = 0;
+    for (const Evpu offset : {0, 10, 100}) {
+        EXPECT_EQ(measure->calcEduFromEvpu(offset), 0) << "offset " << offset;
+    }
+    measure->width = 600;
+
+    // A zero chart duration is proportional spacing.
+    control->totalDur = 0;
+    EXPECT_EQ(measure->calcSpacing().chartDuration, 0);
+    EXPECT_EQ(measure->calcEduFromEvpu(300), 2048);
+}

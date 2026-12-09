@@ -29,7 +29,7 @@ namespace {
 
 int64_t calcEntryGeometryStaffPositionSize(dom::Evpu lineSpace)
 {
-    return std::max<int64_t>(1, (int64_t(lineSpace) + 1) / 2);
+    return (std::max<int64_t>)(1, (int64_t(lineSpace) + 1) / 2);
 }
 
 } // namespace

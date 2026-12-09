@@ -1382,7 +1382,9 @@ public:
         Evpu musicWidth{};  ///< Available music width; may be nonpositive in a degenerate measure.
         Edu endEdu{};      ///< Global measure duration and final interpolation endpoint.
         Edu chartDuration{}; ///< Chart duration, or zero for proportional spacing. Positive interpolated chart
-                             ///< positions are rounded after multiplication by endEdu / chartDuration.
+                             ///< positions are rounded after multiplication by the conversion duration / chartDuration.
+                             ///< A chart with a control record but no beat elements has one span from zero to
+                             ///< #musicWidth and a nonzero chartDuration.
         std::vector<SpacingSlot> spacingSlots; ///< Justified spans in chart order. Always contains at least one span.
     };
 
@@ -1409,6 +1411,22 @@ public:
     /// @return The rounded Edu position. Zero-duration measures return zero; zero-width linear conversion
     /// returns the offset from the music area's origin.
     [[nodiscard]] Edu calcEduFromEvpu(Evpu evpuFromLeftEdge,
+        BeatChartJustification justification = BeatChartJustification::Modern, bool allowNegative = false) const;
+
+    /// @brief Converts a horizontal offset from the measure's left edge to an integral Edu position in a staff's time.
+    ///
+    /// Identical to #calcEduFromEvpu, except that the staff's duration, which differs from the global duration
+    /// when the staff has an independent time signature, is the last span's endpoint, the pickup test,
+    /// and the chart scaling. The spacing still uses the global duration.
+    ///
+    /// @param forStaffId The staff whose time the result is in.
+    /// @param evpuFromLeftEdge The horizontal offset from the measure's left edge, in Scroll View.
+    /// @param justification The beat-chart justification algorithm.
+    /// @param allowNegative Whether offsets before the music area's origin may produce negative positions.
+    /// Otherwise such offsets return zero, before the chart is consulted.
+    /// @return The rounded Edu position in the staff's time. A zero staff duration returns zero; zero-width
+    /// linear conversion returns the offset from the music area's origin.
+    [[nodiscard]] Edu calcEduFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
         BeatChartJustification justification = BeatChartJustification::Modern, bool allowNegative = false) const;
 
     /// @brief Calculates the time stretch. This is the value by which independent time edus are multiplied to get global edus.

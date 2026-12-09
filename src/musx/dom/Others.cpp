@@ -521,8 +521,14 @@ Measure::Spacing Measure::calcSpacing(BeatChartJustification justification) cons
     const auto chart = doc->getOthers()->getArray<BeatChartElement>(getRequestedPartId(), getCmper());
     const bool usesChart = positioningMode == PositioningType::BeatChart
         || positioningMode == PositioningType::BeatChartPlusPositioning;
-    if (duration == 0 || !usesChart || chart.size() < 2 || !chart.front()->control || chart.front()->control->totalDur == 0) {
+    if (duration == 0 || !usesChart || chart.empty() || !chart.front()->control || chart.front()->control->totalDur == 0) {
         spacing.spacingSlots.push_back({0, musicWidth, 0});
+        return spacing;
+    }
+    if (chart.size() < 2) {
+        // A control record without beat elements is one span across the music area, scaled by the chart duration.
+        spacing.spacingSlots.push_back({0, musicWidth, 0});
+        spacing.chartDuration = chart.front()->control->totalDur;
         return spacing;
     }
     using Span = SpacingSlot;
@@ -616,10 +622,14 @@ EvpuFloat Measure::calcFirstBeatEvpu(BeatChartJustification justification) const
     return spacing.musicStart + spacing.spacingSlots.front().offset;
 }
 
-Edu Measure::calcEduFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justification, bool allowNegative) const
+namespace {
+
+/// Converts an offset over the measure's spacing, with @p duration as the last-span endpoint, the pickup test,
+/// and the chart scaling. The spacing itself always uses the measure's global duration.
+Edu calcEduFromEvpuForDuration(const Measure& measure, Evpu evpuFromLeftEdge, Measure::BeatChartJustification justification,
+    bool allowNegative, Edu duration)
 {
-    const auto spacing = calcSpacing(justification);
-    const Edu duration = spacing.endEdu;
+    const auto spacing = measure.calcSpacing(justification);
     if (duration == 0) {
         return 0;
     }
@@ -642,8 +652,8 @@ Edu Measure::calcEduFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justi
     const Evpu end = offset < spacingSlots[index].endOffset ? spacingSlots[index].endOffset : spacing.musicWidth;
     const Edu nextEdu = index + 1 < spacingSlots.size() ? spacingSlots[index + 1].edu : duration;
     if (offset < start) {
-        const auto miscOptions = getDocument()->getOptions()->get<options::MiscOptions>();
-        const Edu pickup = getCmper() == 1 && miscOptions ? miscOptions->pickupValue : 0;
+        const auto miscOptions = measure.getDocument()->getOptions()->get<options::MiscOptions>();
+        const Edu pickup = measure.getCmper() == 1 && miscOptions ? miscOptions->pickupValue : 0;
         if (result == 0 || result == duration - pickup) {
             result = offset - start;
         }
@@ -654,6 +664,20 @@ Edu Measure::calcEduFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justi
         result = static_cast<Edu>(std::lround(double(result) * duration / spacing.chartDuration));
     }
     return result;
+}
+
+} // namespace
+
+Edu Measure::calcEduFromEvpu(Evpu evpuFromLeftEdge, BeatChartJustification justification, bool allowNegative) const
+{
+    return calcEduFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative, calcDuration().calcEduDuration());
+}
+
+Edu Measure::calcEduFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge, BeatChartJustification justification,
+    bool allowNegative) const
+{
+    return calcEduFromEvpuForDuration(*this, evpuFromLeftEdge, justification, allowNegative,
+        calcDuration(forStaffId).calcEduDuration());
 }
 
 // *****************************
