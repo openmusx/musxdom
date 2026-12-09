@@ -1360,41 +1360,32 @@ public:
         Modern  ///< Uses minimum, natural, and allotted spacing; the default for XML documents.
     };
 
-    /// @brief A justified beat span. Coordinates are unrounded EvpuFloat values relative to Spacing::musicStart.
+    /// @brief A justified beat span. Coordinates are integral Evpu relative to Spacing::musicStart.
     struct SpacingSlot
     {
-        EvpuFloat offset{};     ///< Start of the justified span.
-        EvpuFloat endOffset{};  ///< End of the span, which may precede the following start.
-        Edu edu{};              ///< Stored chart Edu at the start; zero for proportional spacing.
+        Evpu offset{};     ///< Start of the justified span.
+        Evpu endOffset{};  ///< End of the span, which may precede the following start.
+        Edu edu{};         ///< Stored chart Edu at the start; zero for proportional spacing.
     };
 
     /// @brief Justified horizontal beat spacing for the measure's current width and positioning mode.
     ///
-    /// Coordinates are unrounded EvpuFloat values and need no further stretching. Add #musicStart to a slot's
+    /// Coordinates include integer rounding and need no further stretching. Add #musicStart to a slot's
     /// offset or endOffset to obtain its position from the measure's left edge. The music area excludes
     /// both front/back spacing options and measure extras. Gaps between spans retain their separate endpoints.
-    /// For proportional spacing, and for a beat chart with a control record but no beat elements, there is one
-    /// span from zero to #musicWidth. A chart's final span end may
+    /// For proportional spacing there is one span from zero to #musicWidth. A chart's final span end may
     /// differ from #musicWidth; coordinate conversion uses that span end until it is reached, then
     /// uses #musicWidth for extrapolation.
     struct Spacing
     {
-        Evpu musicStart{};          ///< Music-area origin, from the measure's left edge.
-        Evpu musicWidth{};          ///< Available music width; may be nonpositive in a degenerate measure.
-        util::Fraction duration;    ///< Global measure duration in whole notes.
-        Edu chartDuration{};        ///< Chart duration. Nonzero whenever a beat chart applies, including a chart
-                                    ///< with a control record but no beat elements; zero for proportional spacing.
-                                    ///< Interpolated chart positions are multiplied by the conversion duration /
-                                    ///< chartDuration.
+        Evpu musicStart{};  ///< Music-area origin, from the measure's left edge.
+        Evpu musicWidth{};  ///< Available music width; may be nonpositive in a degenerate measure.
+        Edu endEdu{};      ///< Global measure duration and final interpolation endpoint.
+        Edu chartDuration{}; ///< Chart duration, or zero for proportional spacing. Positive interpolated chart
+                             ///< positions are rounded after multiplication by the conversion duration / chartDuration.
+                             ///< A chart with a control record but no beat elements has one span from zero to
+                             ///< #musicWidth and a nonzero chartDuration.
         std::vector<SpacingSlot> spacingSlots; ///< Justified spans in chart order. Always contains at least one span.
-    };
-
-    /// @brief The result of converting a horizontal Evpu offset to a metric position.
-    struct EduPosition
-    {
-        EduFloat edu{};                 ///< Unrounded metric position in Edu. Zero when #evpuBeforeBeat is nonzero.
-        EvpuFloat evpuBeforeBeat{};     ///< Negative Evpu distance of an offset before the initial beat or pickup;
-                                        ///< otherwise zero.
     };
 
     /// @brief Calculates justified horizontal beat spans, respecting the measure's positioning mode.
@@ -1405,48 +1396,37 @@ public:
     /// @param justification The beat-chart justification algorithm, also used by #calcSpacing.
     [[nodiscard]] EvpuFloat calcFirstBeatEvpu(BeatChartJustification justification = BeatChartJustification::Modern) const;
 
-    /// @brief Converts a horizontal offset from the measure's left edge to an unrounded global Edu position.
+    /// @brief Converts a horizontal offset from the measure's left edge to an integral global Edu position.
     ///
     /// Uses the measure's positioning mode, front/back spacing and extras, and justified beat-chart spans.
+    /// Justified positions and interpolated durations are rounded to nearest integers, half away from zero.
     /// Positions beyond the music area extrapolate along the last span. A position before a span's start
-    /// returns that span's position, except before the initial beat or pickup, where the result has a zero
-    /// position and reports the negative Evpu distance from that start in EduPosition::evpuBeforeBeat.
-    /// With no usable chart, conversion is proportional to measure duration. A chart with a control record but
-    /// no beat elements converts along a single span from the origin to the music width, then scales by the
-    /// measure duration divided by the chart duration. With zero or negative music width, such a chart also
-    /// returns a zero position for offsets at or after the music area's origin.
-    ///
-    /// When the music area has zero or negative width and no beat chart applies, offsets at or after the music
-    /// area's origin return a zero position. Such a measure has no usable horizontal-to-metric mapping.
+    /// returns that span's Edu, except before the initial beat or pickup, where it returns the negative
+    /// Evpu distance from that start. With no usable chart, conversion is proportional to measure duration.
     ///
     /// @param evpuFromLeftEdge The horizontal offset from the measure's left edge, in Scroll View.
     /// @param justification The beat-chart justification algorithm.
-    /// @param allowNegative Whether offsets before the music area's origin may report a negative
-    /// EduPosition::evpuBeforeBeat. Otherwise such offsets return an all-zero result, before the chart is consulted.
-    /// @return The unrounded global Edu position. Zero-duration measures and zero-width linear conversion
-    /// return a zero position.
-    [[nodiscard]] EduPosition calcEduFromEvpu(Evpu evpuFromLeftEdge,
+    /// @param allowNegative Whether offsets before the music area's origin may produce negative positions.
+    /// Otherwise such offsets return zero, before the chart is consulted.
+    /// @return The rounded Edu position. Zero-duration measures return zero; zero-width linear conversion
+    /// returns the offset from the music area's origin.
+    [[nodiscard]] Edu calcEduFromEvpu(Evpu evpuFromLeftEdge,
         BeatChartJustification justification = BeatChartJustification::Modern, bool allowNegative = false) const;
 
-    /// @brief Converts a horizontal offset from the measure's left edge to an unrounded staff-level Edu position.
+    /// @brief Converts a horizontal offset from the measure's left edge to an integral Edu position in a staff's time.
     ///
-    /// Works like #calcEduFromEvpu, but in the staff's time, which differs from the measure's global
-    /// time when the staff has an independent time signature. The justified spacing (#calcSpacing) always uses
-    /// the global measure duration. The staff duration (#calcDuration for @p forStaffId) is used instead for
-    /// the linear conversion without a chart, as the interpolation endpoint of the last span (including
-    /// extrapolation past the music area), for the initial-beat or pickup test, and for scaling chart positions,
-    /// which are multiplied by the staff duration divided by Spacing::chartDuration.
+    /// Identical to #calcEduFromEvpu, except that the staff's duration, which differs from the global duration
+    /// when the staff has an independent time signature, is the last span's endpoint, the pickup test,
+    /// and the chart scaling. The spacing still uses the global duration.
     ///
-    /// When the music area has zero or negative width and no beat chart applies, offsets at or after the music
-    /// area's origin return a zero position. Such a measure has no usable horizontal-to-metric mapping.
-    ///
-    /// @param forStaffId The staff whose time signature determines the position.
+    /// @param forStaffId The staff whose time the result is in.
     /// @param evpuFromLeftEdge The horizontal offset from the measure's left edge, in Scroll View.
     /// @param justification The beat-chart justification algorithm.
-    /// @param allowNegative Whether offsets before the music area's origin may report a negative
-    /// EduPosition::evpuBeforeBeat.
-    /// @return The unrounded staff-level Edu position. A zero staff duration returns a zero result.
-    [[nodiscard]] EduPosition calcEduFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
+    /// @param allowNegative Whether offsets before the music area's origin may produce negative positions.
+    /// Otherwise such offsets return zero, before the chart is consulted.
+    /// @return The rounded Edu position in the staff's time. A zero staff duration returns zero; zero-width
+    /// linear conversion returns the offset from the music area's origin.
+    [[nodiscard]] Edu calcEduFromStaffEvpu(StaffCmper forStaffId, Evpu evpuFromLeftEdge,
         BeatChartJustification justification = BeatChartJustification::Modern, bool allowNegative = false) const;
 
     /// @brief Calculates the time stretch. This is the value by which independent time edus are multiplied to get global edus.
@@ -2834,7 +2814,7 @@ public:
  * break positions depending on spacing. See the warning below for the actual behavior.
  *
  * The array entries are Evpu offsets from the measure's left edge in Scroll View. Determining the exact split location
- * would require Finale's layout process. #Measure::calcEduFromEvpu converts the stored offset to a
+ * would require Finale's layout process. #Measure::calcEduFromEvpu converts the stored offset to an integral
  * beat position using the measure's beat chart and spacing.
  *
  * @note This is a legacy Finale feature. It was never consistently implemented across the program,
