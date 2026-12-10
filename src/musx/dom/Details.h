@@ -2019,6 +2019,10 @@ public:
     MusxInstanceList<others::StaffUsed> systemStaves;    ///< the system staves referred to by startSlot and endSlot
 
     /// @brief Constructs information about a specific StaffGroup as it relates the the @p systemStaves
+    ///
+    /// The group's members are the staves from @ref StaffGroup::startInst through @ref StaffGroup::endInst in Scroll view order.
+    /// When @p inpSysStaves omits the first or last member, as a system does when it hides that staff, the group is placed
+    /// on the members that remain. If none remain, #startSlot and #endSlot have no value.
     /// @param staffGroup The staff group
     /// @param inpSysStaves The @ref others::StaffUsed list for a system or Scroll view.
     StaffGroupInfo(const MusxInstance<StaffGroup>& staffGroup,

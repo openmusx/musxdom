@@ -23,6 +23,7 @@
 #include <vector>
 #include <cstdlib>
 #include <exception>
+#include <stdexcept>
 
 #include "musx/musx.h"
 
@@ -53,7 +54,9 @@ std::optional<size_t> MusxInstanceList<others::StaffUsed>::getIndexForStaff(Staf
 {
     const auto it = std::find_if(this->begin(), this->end(),
         [&](const auto& inst) {
-            assert(inst && "inst should never be null");
+            MUSX_ASSERT_IF(!inst) {
+                throw std::logic_error("MusxInstanceList<StaffUsed>::getIndexForStaff encountered a null StaffUsed instance.");
+            }
             return inst->staffId == staffId;
         });
     if (it != this->end()) {

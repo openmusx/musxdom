@@ -144,6 +144,7 @@ public:
 
     /// @brief Returns the 0-based index of the StaffCmper or std::nullopt if not found.
     /// @param staffId The @ref others::Staff cmper value to find.
+    /// @throws std::logic_error if the list contains a null instance.
     std::optional<size_t> getIndexForStaff(StaffCmper staffId) const;
 
     /// @brief Returns the top staff id or zero if none
