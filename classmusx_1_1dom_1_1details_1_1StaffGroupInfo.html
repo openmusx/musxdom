@@ -155,7 +155,7 @@ std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"
 </div><div class="memdoc">
 
 <p>Constructs information about a specific <a class="el" href="classmusx_1_1dom_1_1details_1_1StaffGroup.html" title="Represents the attributes of a Finale staff group that brackets staves.">StaffGroup</a> as it relates the the <code class="param">systemStaves</code>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>The group's members are the staves from <a class="el" href="classmusx_1_1dom_1_1details_1_1StaffGroup.html#a3a2abffec16c8806501b8f0dbd2b3d26">StaffGroup::startInst</a> through <a class="el" href="classmusx_1_1dom_1_1details_1_1StaffGroup.html#aa4d3b37711a512db07284afe78eb9095">StaffGroup::endInst</a> in Scroll view order. When <code class="param">inpSysStaves</code> omits the first or last member, as a system does when it hides that staff, the group is placed on the members that remain. If none remain, <a class="el" href="#a3fc48becbef7d32d2db0377a534dd63c" title="the 0-based start slot (index) of the group in the system staves.">startSlot</a> and <a class="el" href="#a4c79b042fef2d07fd0c9cc9817ae50ba" title="the 0-based end slot (index) of the group in the system staves.">endSlot</a> have no value. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">staffGroup</td><td>The staff group </td></tr>
     <tr><td class="paramname">inpSysStaves</td><td>The <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> list for a system or Scroll view. </td></tr>
