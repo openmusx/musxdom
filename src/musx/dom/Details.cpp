@@ -1128,17 +1128,30 @@ StaffGroupInfo::StaffGroupInfo(const MusxInstance<StaffGroup>& staffGroup,
     if (inpSysStaves.empty()) {
         throw std::logic_error("Attempt to create StaffGroupInfo with no system staves (StaffGroup " + std::to_string(staffGroup->getCmper2()) + ")");
     }
-    auto it = std::find_if(inpSysStaves.begin(), inpSysStaves.end(), [&](const auto& item) {
-        return item->staffId == group->startInst;
-    });
-    if (it != inpSysStaves.end()) {
-        startSlot = std::distance(inpSysStaves.begin(), it);
+    startSlot = inpSysStaves.getIndexForStaff(group->startInst);
+    endSlot = inpSysStaves.getIndexForStaff(group->endInst);
+    if (startSlot && endSlot) {
+        return;
     }
-    it = std::find_if(inpSysStaves.begin(), inpSysStaves.end(), [&](const auto& item) {
-        return item->staffId == group->endInst;
-    });
-    if (it != inpSysStaves.end()) {
-        endSlot = std::distance(inpSysStaves.begin(), it);
+    // A system omits the staves it hides, which may include the group's first or last staff. The group's
+    // members are the staves from startInst through endInst in Scroll view order, so place the group on
+    // the members this list contains.
+    startSlot.reset();
+    endSlot.reset();
+    const auto scrollView = inpSysStaves.getDocument()->getScrollViewStaves(staffGroup->getRequestedPartId());
+    const auto scrollStart = scrollView.getIndexForStaff(group->startInst);
+    const auto scrollEnd = scrollView.getIndexForStaff(group->endInst);
+    if (!scrollStart || !scrollEnd || *scrollEnd < *scrollStart) {
+        return;
+    }
+    for (size_t slot = 0; slot < inpSysStaves.size(); slot++) {
+        const auto scrollIndex = scrollView.getIndexForStaff(inpSysStaves[slot]->staffId);
+        if (scrollIndex && *scrollIndex >= *scrollStart && *scrollIndex <= *scrollEnd) {
+            if (!startSlot) {
+                startSlot = slot;
+            }
+            endSlot = slot;
+            }
     }
 }
 
