@@ -108,40 +108,45 @@ CreatedInstanceInfo createRegisteredType(const PoolPtr& pool,
     return {instance, T::XmlNodeName};
 }
 
-template <typename T, typename... Rest, typename PoolPtr, typename... Args>
-std::optional<CreatedInstanceInfo> createRegisteredInstance(
+template <typename T, typename PoolPtr, typename... Args>
+CreatedInstanceInfo createRegisteredInstance(
     const PoolPtr& pool, ConstructionContext& context, const xml::XmlElementPtr& node,
     const dom::DocumentPtr& document, Args&&... args)
 {
-    if (node->getTagName() == T::XmlNodeName) {
-        if constexpr (std::is_constructible_v<T, const dom::DocumentPtr&, dom::Cmper,
-            dom::EnigmaBase::ShareMode, Args...>) {
-            return createRegisteredType<T>(
-                pool, context, node, document, std::forward<Args>(args)...);
-        } else {
-            assert(false);
-            throw std::logic_error("Type for " + node->getTagName()
-                + " is not constructible with given arguments");
-        }
-    }
-    if constexpr (sizeof...(Rest) > 0) {
-        return createRegisteredInstance<Rest...>(
+    if constexpr (std::is_constructible_v<T, const dom::DocumentPtr&, dom::Cmper,
+        dom::EnigmaBase::ShareMode, Args...>) {
+        return createRegisteredType<T>(
             pool, context, node, document, std::forward<Args>(args)...);
     } else {
-        return std::nullopt;
+        assert(false);
+        throw std::logic_error("Type for " + node->getTagName()
+            + " is not constructible with given arguments");
     }
 }
 
 template <typename... Types>
 struct RegisteredTypes
 {
+    /// Creates the registered type whose XML node name matches @p node, or returns std::nullopt
+    /// if no registered type has that name. When several types share a name, the first listed wins.
     template <typename PoolPtr, typename... Args>
     static std::optional<CreatedInstanceInfo> createInstance(
         const PoolPtr& pool, ConstructionContext& context, const xml::XmlElementPtr& node,
         const dom::DocumentPtr& document, Args&&... args)
     {
-        return createRegisteredInstance<Types...>(
-            pool, context, node, document, std::forward<Args>(args)...);
+        using Creator = CreatedInstanceInfo (*)(const PoolPtr&, ConstructionContext&,
+            const xml::XmlElementPtr&, const dom::DocumentPtr&, Args&&...);
+        static const std::unordered_map<std::string_view, Creator> creators = [] {
+            std::unordered_map<std::string_view, Creator> result;
+            (result.emplace(std::string_view(Types::XmlNodeName),
+                &createRegisteredInstance<Types, PoolPtr, Args...>), ...);
+            return result;
+        }();
+        const auto it = creators.find(node->getTagName());
+        if (it == creators.end()) {
+            return std::nullopt;
+        }
+        return it->second(pool, context, node, document, std::forward<Args>(args)...);
     }
 };
 
