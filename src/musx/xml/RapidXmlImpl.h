@@ -59,6 +59,7 @@ public:
 
     std::string getName() const override { return m_attribute->name(); }
     std::string getValue() const override { return m_attribute->value(); }
+    StringResult getValueDirect() const override { return std::string_view(m_attribute->value(), m_attribute->value_size()); }
 
     std::shared_ptr<IXmlAttribute> nextAttribute() const override {
         ::rapidxml::xml_attribute<>* next = m_attribute->next_attribute();
@@ -87,6 +88,29 @@ public:
 
     std::string getText() const override {
         return m_element->value() ? m_element->value() : "";
+    }
+
+    StringResult getTagNameDirect() const override { return std::string_view(m_element->name(), m_element->name_size()); }
+    StringResult getTextDirect() const override {
+        return m_element->value() ? std::string_view(m_element->value(), m_element->value_size()) : std::string_view();
+    }
+
+    std::optional<StringResult> findAttributeValue(const std::string& name) const override {
+        ::rapidxml::xml_attribute<>* attr = m_element->first_attribute(name.c_str());
+        return attr ? std::optional<StringResult>(std::string_view(attr->value(), attr->value_size())) : std::nullopt;
+    }
+
+    void forEachChildElement(const std::function<void(const std::shared_ptr<IXmlElement>&)>& callback) const override {
+        ::rapidxml::xml_node<>* child = m_element->first_node();
+        if (!child) {
+            return;
+        }
+        auto current = std::make_shared<Element>(child);
+        const std::shared_ptr<IXmlElement> handle = current;
+        for (; child; child = child->next_sibling()) {
+            current->m_element = child;
+            callback(handle);
+        }
     }
 
     std::shared_ptr<IXmlAttribute> getFirstAttribute() const override {

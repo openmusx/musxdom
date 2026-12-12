@@ -70,8 +70,8 @@ MUSX_XML_ENUM_MAPPING(StemDirection, {
 #ifndef DOXYGEN_SHOULD_IGNORE_THIS
 void populateFontEfx(ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<dom::FontInfo>& i)
 {
-    for (auto efxChild = e->getFirstChildElement(); efxChild; efxChild = efxChild->getNextSibling()) {
-        auto efxName = efxChild->getTagName();
+    e->forEachChildElement([&](const XmlElementPtr& efxChild) {
+        const auto efxName = efxChild->getTagNameDirect();
         if (efxName == "bold") {
             i->bold = true;
         } else if (efxName == "italic") {
@@ -85,7 +85,7 @@ void populateFontEfx(ConstructionContext&, const XmlElementPtr& e, const std::sh
         } else if (efxName == "hidden") {
             i->hidden = true;
         }
-    }
+    });
 }
 #endif // DOXYGEN_SHOULD_IGNORE_THIS
 

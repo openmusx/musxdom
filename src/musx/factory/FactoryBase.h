@@ -179,7 +179,7 @@ EnumClass toEnum(const FromClass& value)
 template<typename EnumClass, bool IgnoreUnknown = false>
 EnumClass toEnum(const ::musx::xml::XmlElementPtr& e)
 {
-    return toEnum<EnumClass, std::string_view, IgnoreUnknown>(e->getTextTrimmed());
+    return toEnum<EnumClass, std::string_view, IgnoreUnknown>(::musx::xml::detail::trimView(e->getTextDirect()));
 }
 
 #define MUSX_XML_ELEMENT_ARRAY(Type, ...) \
@@ -194,7 +194,7 @@ struct FieldPopulator : public FactoryBase
 {
     static void populateField(ConstructionContext& context, const std::shared_ptr<T>& instance, const XmlElementPtr& fieldElement)
     {
-        auto it = elementXref().find(fieldElement->getTagName());
+        auto it = elementXref().find(fieldElement->getTagNameDirect());
         if (it != elementXref().end()) {
             std::get<1>(*it)(context, fieldElement, instance);
         } else {
@@ -216,9 +216,9 @@ struct FieldPopulator : public FactoryBase
         if constexpr (std::is_base_of_v<TextsBase, T>) {
             instance->text = element->getText();
         } else {
-            for (auto child = element->getFirstChildElement(); child; child = child->getNextSibling()) {
+            element->forEachChildElement([&](const XmlElementPtr& child) {
                 populateField(context, instance, child);
-            }
+            });
         }
     }
 
@@ -291,10 +291,10 @@ template <typename T>
 inline std::vector<T> populateEmbeddedArray(ConstructionContext& context, const XmlElementPtr& e, const std::string_view& elementNodeName)
 {
     std::vector<T> result;
-    for (auto child = e->getFirstChildElement(); child; child = child->getNextSibling()) {
-        if (child->getTagName() != elementNodeName) {
+    e->forEachChildElement([&](const XmlElementPtr& child) {
+        if (child->getTagNameDirect() != elementNodeName) {
             MUSX_UNKNOWN_XML("Unknown tag <" + child->getTagName() + "> while processing embedded xml array <" + e->getTagName() + ">");
-            continue;
+            return;
         }
         if constexpr (std::is_fundamental_v<T>) {
             result.push_back(child->getTextAs<T>());
@@ -303,7 +303,7 @@ inline std::vector<T> populateEmbeddedArray(ConstructionContext& context, const 
         } else {
             result.push_back(FieldPopulator<T>::createAndPopulate(context, child));
         }
-    }
+    });
     return result;
 }
 

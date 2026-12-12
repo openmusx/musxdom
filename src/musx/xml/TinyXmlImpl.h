@@ -58,6 +58,7 @@ public:
 
     std::string getName() const override { return m_attribute->Name(); }
     std::string getValue() const override { return m_attribute->Value(); }
+    StringResult getValueDirect() const override { return m_attribute->Value(); }
 
     std::shared_ptr<IXmlAttribute> nextAttribute() const override {
         const ::tinyxml2::XMLAttribute *next = m_attribute->Next();
@@ -70,7 +71,7 @@ public:
  */
 class Element : public musx::xml::IXmlElement
 {
-    const ::tinyxml2::XMLElement* const m_element; ///< Read-only pointer to tinyxml2::XMLElement.
+    const ::tinyxml2::XMLElement* m_element; ///< Pointer to tinyxml2::XMLElement. Changes only while iterating children.
 
     static const char* tagPtr(const std::string& tagName) {
         return tagName.empty() ? nullptr : tagName.c_str();
@@ -86,6 +87,29 @@ public:
 
     std::string getText() const override {
         return m_element->GetText() ? m_element->GetText() : "";
+    }
+
+    StringResult getTagNameDirect() const override { return m_element->Name(); }
+    StringResult getTextDirect() const override {
+        return m_element->GetText() ? std::string_view(m_element->GetText()) : std::string_view();
+    }
+
+    std::optional<StringResult> findAttributeValue(const std::string& name) const override {
+        const ::tinyxml2::XMLAttribute* attr = m_element->FindAttribute(name.c_str());
+        return attr ? std::optional<StringResult>(attr->Value()) : std::nullopt;
+    }
+
+    void forEachChildElement(const std::function<void(const std::shared_ptr<IXmlElement>&)>& callback) const override {
+        const ::tinyxml2::XMLElement* child = m_element->FirstChildElement();
+        if (!child) {
+            return;
+        }
+        auto current = std::make_shared<Element>(child);
+        const std::shared_ptr<IXmlElement> handle = current;
+        for (; child; child = child->NextSiblingElement()) {
+            current->m_element = child;
+            callback(handle);
+        }
     }
 
     std::shared_ptr<IXmlAttribute> getFirstAttribute() const override {
