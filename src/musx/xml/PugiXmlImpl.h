@@ -56,6 +56,7 @@ public:
 
     std::string getName() const override { return m_attribute.name(); }
     std::string getValue() const override { return m_attribute.value(); }
+    StringResult getValueDirect() const override { return m_attribute.value(); }
 
     std::shared_ptr<IXmlAttribute> nextAttribute() const override {
         ::pugi::xml_attribute next = m_attribute.next_attribute();
@@ -67,7 +68,7 @@ public:
  * @brief Implementation of IXmlElement using PugiXML.
  */
 class Element : public musx::xml::IXmlElement {
-    const ::pugi::xml_node m_element; ///< Read-only PugiXML node.
+    ::pugi::xml_node m_element; ///< PugiXML node. Changes only while iterating children.
 
     static const char* tagPtr(const std::string& tagName) {
         return tagName.empty() ? nullptr : tagName.c_str();
@@ -83,6 +84,27 @@ public:
 
     std::string getText() const override {
         return m_element.child_value();
+    }
+
+    StringResult getTagNameDirect() const override { return m_element.name(); }
+    StringResult getTextDirect() const override { return m_element.child_value(); }
+
+    std::optional<StringResult> findAttributeValue(const std::string& name) const override {
+        ::pugi::xml_attribute attr = m_element.attribute(name.c_str());
+        return attr ? std::optional<StringResult>(attr.value()) : std::nullopt;
+    }
+
+    void forEachChildElement(const std::function<void(const std::shared_ptr<IXmlElement>&)>& callback) const override {
+        ::pugi::xml_node child = m_element.first_child();
+        if (!child) {
+            return;
+        }
+        auto current = std::make_shared<Element>(child);
+        const std::shared_ptr<IXmlElement> handle = current;
+        for (; child; child = child.next_sibling()) {
+            current->m_element = child;
+            callback(handle);
+        }
     }
 
     std::shared_ptr<IXmlAttribute> getFirstAttribute() const override {

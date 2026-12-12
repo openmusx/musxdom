@@ -73,6 +73,17 @@ auto getScoreValue(const PoolPtr& pool, Args&&... args)
     }
 }
 
+/// Returns the value of attribute @p name converted to @p T, or std::nullopt if it is absent.
+template <typename T>
+std::optional<T> findAttributeAs(const xml::XmlElementPtr& node, const std::string& name)
+{
+    const auto value = node->findAttributeValue(name);
+    if (!value) {
+        return std::nullopt;
+    }
+    return xml::detail::convertAttributeValue<T>(*value);
+}
+
 template <typename T, typename PoolPtr, typename... Args>
 CreatedInstanceInfo createRegisteredType(const PoolPtr& pool,
                                          ConstructionContext& context,
@@ -82,9 +93,7 @@ CreatedInstanceInfo createRegisteredType(const PoolPtr& pool,
 {
     static_assert(std::is_constructible_v<T, const dom::DocumentPtr&, dom::Cmper,
         dom::EnigmaBase::ShareMode, Args...>);
-    const auto partAttr = node->findAttribute("part");
-    const dom::Cmper partId = partAttr
-        ? partAttr->template getValueAs<dom::Cmper>() : dom::SCORE_PARTID;
+    const dom::Cmper partId = findAttributeAs<dom::Cmper>(node, "part").value_or(dom::SCORE_PARTID);
     auto shareMode = dom::EnigmaBase::ShareMode::All;
     if (const auto shareAttr = node->findAttribute("shared")) {
         const bool isPartial = PartSharingFactory::isPartialDespiteUnshared<T>()
@@ -142,7 +151,7 @@ struct RegisteredTypes
                 &createRegisteredInstance<Types, PoolPtr, Args...>), ...);
             return result;
         }();
-        const auto it = creators.find(node->getTagName());
+        const auto it = creators.find(node->getTagNameDirect());
         if (it == creators.end()) {
             return std::nullopt;
         }
@@ -364,10 +373,7 @@ std::shared_ptr<PoolType> createPool(const xml::XmlElementPtr& element,
     util::Logger::log(util::Logger::LogLevel::Verbose, element->getTagName());
     util::Logger::log(util::Logger::LogLevel::Verbose, "============");
 #endif
-    for (auto child = element->getFirstChildElement(); child; child = child->getNextSibling()) {
-        if (filter && !filter(child)) {
-            continue;
-        }
+    auto addChild = [&](const xml::XmlElementPtr& child) {
         if (auto info = extractor(context, child, pool)) {
 #ifdef MUSX_DISPLAY_NODE_NAMES
             if (currentTag != child->getTagName()) {
@@ -380,7 +386,7 @@ std::shared_ptr<PoolType> createPool(const xml::XmlElementPtr& element,
             }
             ++currentTagCount;
 #endif
-            MUSX_ASSERT_IF(child->getTagName() != info->xmlNodeName) {
+            MUSX_ASSERT_IF(child->getTagNameDirect() != info->xmlNodeName) {
                 throw std::logic_error("Instance of " + std::string(info->xmlNodeName)
                     + " does not match xml tag " + child->getTagName());
             }
@@ -396,6 +402,16 @@ std::shared_ptr<PoolType> createPool(const xml::XmlElementPtr& element,
                 pool->add(info->xmlNodeName, std::move(typed));
             }
         }
+    };
+    if (filter) {
+        // A caller-supplied filter receives each child and may keep it, so each child gets its own element.
+        for (auto child = element->getFirstChildElement(); child; child = child->getNextSibling()) {
+            if (filter(child)) {
+                addChild(child);
+            }
+        }
+    } else {
+        element->forEachChildElement(addChild);
     }
 #ifdef MUSX_DISPLAY_NODE_NAMES
     if (!currentTag.empty() && currentTagCount != 0) {
@@ -440,17 +456,14 @@ dom::OthersPoolPtr OthersFactory::create(
 {
     return createPool<dom::OthersBase, dom::OthersPool>(element, context, document, filter,
         [&](auto& c, const auto& child, const auto& pool) {
-            auto cmper = child->findAttribute("cmper");
+            const auto cmper = findAttributeAs<dom::Cmper>(child, "cmper");
             if (!cmper) {
                 throw std::invalid_argument("missing cmper for others element " + child->getTagName());
             }
-            if (auto inci = child->findAttribute("inci")) {
-                return RegisteredOthers::createInstance(pool, c, child, document,
-                    cmper->template getValueAs<dom::Cmper>(),
-                    inci->template getValueAs<dom::Inci>());
+            if (const auto inci = findAttributeAs<dom::Inci>(child, "inci")) {
+                return RegisteredOthers::createInstance(pool, c, child, document, *cmper, *inci);
             }
-            return RegisteredOthers::createInstance(pool, c, child, document,
-                cmper->template getValueAs<dom::Cmper>());
+            return RegisteredOthers::createInstance(pool, c, child, document, *cmper);
         });
 }
 
@@ -460,32 +473,23 @@ dom::DetailsPoolPtr DetailsFactory::create(
 {
     return createPool<dom::DetailsBase, dom::DetailsPool>(element, context, document, filter,
         [&](auto& c, const auto& child, const auto& pool) {
-            std::optional<dom::Inci> inci;
-            if (auto attr = child->findAttribute("inci")) {
-                inci = attr->template getValueAs<dom::Inci>();
-            }
-            if (auto entnum = child->findAttribute("entnum")) {
+            const std::optional<dom::Inci> inci = findAttributeAs<dom::Inci>(child, "inci");
+            if (const auto entnum = findAttributeAs<dom::EntryNumber>(child, "entnum")) {
                 if (inci) {
-                    return RegisteredDetails::createInstance(pool, c, child, document,
-                        entnum->template getValueAs<dom::EntryNumber>(), *inci);
+                    return RegisteredDetails::createInstance(pool, c, child, document, *entnum, *inci);
                 }
-                return RegisteredDetails::createInstance(pool, c, child, document,
-                    entnum->template getValueAs<dom::EntryNumber>());
+                return RegisteredDetails::createInstance(pool, c, child, document, *entnum);
             }
-            auto cmper1 = child->findAttribute("cmper1");
-            auto cmper2 = child->findAttribute("cmper2");
+            const auto cmper1 = findAttributeAs<dom::Cmper>(child, "cmper1");
+            const auto cmper2 = findAttributeAs<dom::Cmper>(child, "cmper2");
             if (!cmper1 || !cmper2) {
                 throw std::invalid_argument("missing cmper1 or cmper2 for details element "
                     + child->getTagName());
             }
             if (inci) {
-                return RegisteredDetails::createInstance(pool, c, child, document,
-                    cmper1->template getValueAs<dom::Cmper>(),
-                    cmper2->template getValueAs<dom::Cmper>(), *inci);
+                return RegisteredDetails::createInstance(pool, c, child, document, *cmper1, *cmper2, *inci);
             }
-            return RegisteredDetails::createInstance(pool, c, child, document,
-                cmper1->template getValueAs<dom::Cmper>(),
-                cmper2->template getValueAs<dom::Cmper>());
+            return RegisteredDetails::createInstance(pool, c, child, document, *cmper1, *cmper2);
         });
 }
 
@@ -495,16 +499,13 @@ dom::EntryPoolPtr EntryFactory::create(
 {
     return createPool<dom::Entry, dom::EntryPool>(element, context, document, filter,
         [&](auto& c, const auto& child, const auto& pool) {
-            auto entnum = child->findAttribute("entnum");
-            auto prev = child->findAttribute("prev");
-            auto next = child->findAttribute("next");
+            const auto entnum = findAttributeAs<dom::EntryNumber>(child, "entnum");
+            const auto prev = findAttributeAs<dom::EntryNumber>(child, "prev");
+            const auto next = findAttributeAs<dom::EntryNumber>(child, "next");
             if (!entnum || !prev || !next) {
                 throw std::invalid_argument("entry is missing entnum, prev, or next attribute");
             }
-            return RegisteredEntries::createInstance(pool, c, child, document,
-                entnum->template getValueAs<dom::EntryNumber>(),
-                prev->template getValueAs<dom::EntryNumber>(),
-                next->template getValueAs<dom::EntryNumber>());
+            return RegisteredEntries::createInstance(pool, c, child, document, *entnum, *prev, *next);
         });
 }
 

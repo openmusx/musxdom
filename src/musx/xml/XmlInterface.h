@@ -32,9 +32,11 @@
 #include <cctype>
 #include <functional>
 #include <limits>
+#include <optional>
 #include <system_error>
 #include <type_traits>
 #include <utility>
+#include <variant>
 
 // Do not add header dependencies from musx.
 
@@ -139,8 +141,77 @@ bool parseInteger(std::string_view text, T& result)
     return true;
 }
 
+/**
+ * @brief Converts an attribute value to the integer type @p T exactly as @ref IXmlAttribute::getValueAs does.
+ * @throws std::invalid_argument if the conversion fails.
+ */
+template <typename T>
+T convertAttributeValue(std::string_view value)
+{
+    const std::string_view trimmed = trimView(value);
+    T result{};
+    if (!parseInteger(trimmed, result)) {
+        throw std::invalid_argument("Failed to convert attribute value [" + std::string(trimmed) + "] to the specified type");
+    }
+    return result;
+}
+
 } // namespace detail
 #endif // DOXYGEN_SHOULD_IGNORE_THIS
+
+/**
+ * @brief A string returned by the XML interfaces, which either refers to text in the XML document or owns a copy of it.
+ *
+ * Use it like a returned @c std::string: its text stays valid while the StringResult is alive and, if it
+ * refers to the document, while the document is alive. A @c std::string_view taken from a temporary
+ * StringResult is valid only until the end of the full expression.
+ */
+class StringResult
+{
+public:
+    /// @brief Constructs an empty string.
+    StringResult() = default;
+
+    /// @brief Constructs a string that refers to @p text without copying it. The text must outlive this object.
+    StringResult(std::string_view text) : m_text(text) {}
+
+    /// @brief Constructs a string that refers to the null-terminated @p text without copying it.
+    /// @param text The text, which must outlive this object. A null pointer gives an empty string.
+    StringResult(const char* text) : m_text(text ? std::string_view(text) : std::string_view()) {}
+
+    /// @brief Constructs a string that owns @p text.
+    StringResult(std::string text) : m_text(std::move(text)) {}
+
+    /// @brief Gets the text.
+    std::string_view view() const
+    {
+        if (const auto* text = std::get_if<std::string_view>(&m_text)) {
+            return *text;
+        }
+        return std::get<std::string>(m_text);
+    }
+
+    /// @brief Gets the text.
+    operator std::string_view() const { return view(); }
+
+    /// @brief Returns a copy of the text.
+    std::string str() const { return std::string(view()); }
+
+    /// @brief Returns true if the text is empty.
+    bool empty() const { return view().empty(); }
+
+    /// @brief Returns true if the texts are equal.
+    friend bool operator==(const StringResult& lhs, std::string_view rhs) { return lhs.view() == rhs; }
+    /// @brief Returns true if the texts are equal.
+    friend bool operator==(std::string_view lhs, const StringResult& rhs) { return lhs == rhs.view(); }
+    /// @brief Returns true if the texts differ.
+    friend bool operator!=(const StringResult& lhs, std::string_view rhs) { return lhs.view() != rhs; }
+    /// @brief Returns true if the texts differ.
+    friend bool operator!=(std::string_view lhs, const StringResult& rhs) { return lhs != rhs.view(); }
+
+private:
+    std::variant<std::string_view, std::string> m_text; ///< A reference into the document, or an owned copy.
+};
 
 /**
  * @brief Interface for an XML attribute.
@@ -163,6 +234,15 @@ public:
     virtual std::string getValue() const = 0;
 
     /**
+     * @brief Gets the value of the attribute, without copying it if the implementation allows.
+     * @return The value. The default implementation returns a copy of @ref getValue.
+     */
+    virtual StringResult getValueDirect() const
+    {
+        return getValue();
+    }
+
+    /**
      * @brief Gets the text content of the attribute with whitespace trimmed.
      */
     std::string getValueTrimmed() const { return trim(getValue()); }
@@ -176,13 +256,7 @@ public:
     template <typename T>
     T getValueAs() const {
         if constexpr (detail::isFastIntegerV<T>) {
-            const std::string value = getValue();
-            const std::string_view trimmed = detail::trimView(value);
-            T result{};
-            if (!detail::parseInteger(trimmed, result)) {
-                throw std::invalid_argument("Failed to convert attribute value [" + std::string(trimmed) + "] to the specified type");
-            }
-            return result;
+            return detail::convertAttributeValue<T>(getValueDirect());
         } else {
             std::istringstream iss(getValueTrimmed());
             T value;
@@ -241,6 +315,53 @@ public:
     virtual std::string getText() const = 0;
 
     /**
+     * @brief Gets the tag name of the element, without copying it if the implementation allows.
+     * @return The tag name. The default implementation returns a copy of @ref getTagName.
+     */
+    virtual StringResult getTagNameDirect() const
+    {
+        return getTagName();
+    }
+
+    /**
+     * @brief Gets the text content of the element, without copying it if the implementation allows.
+     * @return The text. The default implementation returns a copy of @ref getText.
+     */
+    virtual StringResult getTextDirect() const
+    {
+        return getText();
+    }
+
+    /**
+     * @brief Finds an attribute and gets its value, without copying it if the implementation allows.
+     * @param name The name of the attribute to find.
+     * @return The value, or std::nullopt if the attribute does not exist. The default
+     * implementation returns a copy of the value from @ref findAttribute.
+     */
+    virtual std::optional<StringResult> findAttributeValue(const std::string& name) const
+    {
+        const auto attribute = findAttribute(name);
+        if (!attribute) {
+            return std::nullopt;
+        }
+        return StringResult(attribute->getValue());
+    }
+
+    /**
+     * @brief Calls @p callback for each child that @ref getFirstChildElement and @ref getNextSibling
+     * would visit, in the same order.
+     * @details The element passed to @p callback is valid only during that call, because an
+     * implementation may reuse a single element object for every child.
+     * @param callback The function to call for each child.
+     */
+    virtual void forEachChildElement(const std::function<void(const std::shared_ptr<IXmlElement>&)>& callback) const
+    {
+        for (auto child = getFirstChildElement(); child; child = child->getNextSibling()) {
+            callback(child);
+        }
+    }
+
+    /**
      * @brief Gets the text content of the element with whitespace trimmed.
      */
     std::string getTextTrimmed() const { return trim(getText()); }
@@ -259,7 +380,7 @@ public:
             "getTextAs requires a numeric type. Use getText for string content.");
         static_assert(!std::is_same_v<T, bool>, "Do not use getTextAs with bool type. Simply assign true. (The presence of the node means true.)");
 
-        const std::string text = getText();
+        const StringResult text = getTextDirect();
         const std::string_view trimmed = detail::trimView(text);
         if (trimmed.empty()) {
             return defaultValue;
