@@ -119,6 +119,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:ac56fcc7553463e9f8b61c0f31296bf55"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the name of the attribute.  <br /></td></tr>
 <tr class="memitem:a4de5b444b9be983b9d57c2558741a3c8" id="r_a4de5b444b9be983b9d57c2558741a3c8"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4de5b444b9be983b9d57c2558741a3c8">getValue</a> () const override</td></tr>
 <tr class="memdesc:a4de5b444b9be983b9d57c2558741a3c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the value of the attribute.  <br /></td></tr>
+<tr class="memitem:ad95e17ed0aeea1793c17aec32f694c4b" id="r_ad95e17ed0aeea1793c17aec32f694c4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad95e17ed0aeea1793c17aec32f694c4b">getValueDirect</a> () const override</td></tr>
+<tr class="memdesc:ad95e17ed0aeea1793c17aec32f694c4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the value of the attribute, without copying it if the implementation allows.  <br /></td></tr>
 <tr class="memitem:a93df8d37ec5f5d183f5fce6bf2d3177e" id="r_a93df8d37ec5f5d183f5fce6bf2d3177e"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classmusx_1_1xml_1_1IXmlAttribute.html">IXmlAttribute</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93df8d37ec5f5d183f5fce6bf2d3177e">nextAttribute</a> () const override</td></tr>
 <tr class="memdesc:a93df8d37ec5f5d183f5fce6bf2d3177e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advances to the next attribute.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmusx_1_1xml_1_1IXmlAttribute"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classmusx_1_1xml_1_1IXmlAttribute')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classmusx_1_1xml_1_1IXmlAttribute.html">musx::xml::IXmlAttribute</a></td></tr>
@@ -189,6 +191,36 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>getValueTrimme
 <dl class="section return"><dt>Returns</dt><dd>The value of the attribute. </dd></dl>
 
 <p>Implements <a class="el" href="classmusx_1_1xml_1_1IXmlAttribute.html#a529bfe178f0ff5ccec1a0e89a98a8c3c">musx::xml::IXmlAttribute</a>.</p>
+
+</div>
+</div>
+<a id="ad95e17ed0aeea1793c17aec32f694c4b" name="ad95e17ed0aeea1793c17aec32f694c4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad95e17ed0aeea1793c17aec32f694c4b">&#9670;&#160;</a></span>getValueDirect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a> musx::xml::pugi::Attribute::getValueDirect </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the value of the attribute, without copying it if the implementation allows. </p>
+<dl class="section return"><dt>Returns</dt><dd>The value. The default implementation returns a copy of <a class="el" href="#a4de5b444b9be983b9d57c2558741a3c8">getValue</a>. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classmusx_1_1xml_1_1IXmlAttribute.html#a582afc2a2a04bb992ddeb45f459871c2">musx::xml::IXmlAttribute</a>.</p>
 
 </div>
 </div>

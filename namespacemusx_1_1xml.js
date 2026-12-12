@@ -4,6 +4,7 @@ var namespacemusx_1_1xml =
     [ "rapidxml", "namespacemusx_1_1xml_1_1rapidxml.html", "namespacemusx_1_1xml_1_1rapidxml" ],
     [ "tinyxml2", "namespacemusx_1_1xml_1_1tinyxml2.html", "namespacemusx_1_1xml_1_1tinyxml2" ],
     [ "load_error", "classmusx_1_1xml_1_1load__error.html", null ],
+    [ "StringResult", "classmusx_1_1xml_1_1StringResult.html", "classmusx_1_1xml_1_1StringResult" ],
     [ "IXmlAttribute", "classmusx_1_1xml_1_1IXmlAttribute.html", "classmusx_1_1xml_1_1IXmlAttribute" ],
     [ "IXmlElement", "classmusx_1_1xml_1_1IXmlElement.html", "classmusx_1_1xml_1_1IXmlElement" ],
     [ "IXmlDocument", "classmusx_1_1xml_1_1IXmlDocument.html", "classmusx_1_1xml_1_1IXmlDocument" ],

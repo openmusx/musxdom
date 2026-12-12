@@ -69,7 +69,8 @@ var searchData=
   ['stemoptions_66',['StemOptions',['../classmusx_1_1dom_1_1options_1_1StemOptions.html',1,'musx::dom::options']]],
   ['stepelement_67',['StepElement',['../classmusx_1_1dom_1_1others_1_1KeyMapArray_1_1StepElement.html',1,'musx::dom::others::KeyMapArray']]],
   ['stringinfo_68',['StringInfo',['../classmusx_1_1dom_1_1others_1_1FretInstrument_1_1StringInfo.html',1,'musx::dom::others::FretInstrument']]],
-  ['svgconvert_69',['SvgConvert',['../classmusx_1_1util_1_1SvgConvert.html',1,'musx::util']]],
-  ['syllableposstyle_70',['SyllablePosStyle',['../structmusx_1_1dom_1_1options_1_1LyricOptions_1_1SyllablePosStyle.html',1,'musx::dom::options::LyricOptions']]],
-  ['systemlock_71',['SystemLock',['../classmusx_1_1dom_1_1others_1_1SystemLock.html',1,'musx::dom::others']]]
+  ['stringresult_69',['StringResult',['../classmusx_1_1xml_1_1StringResult.html',1,'musx::xml']]],
+  ['svgconvert_70',['SvgConvert',['../classmusx_1_1util_1_1SvgConvert.html',1,'musx::util']]],
+  ['syllableposstyle_71',['SyllablePosStyle',['../structmusx_1_1dom_1_1options_1_1LyricOptions_1_1SyllablePosStyle.html',1,'musx::dom::options::LyricOptions']]],
+  ['systemlock_72',['SystemLock',['../classmusx_1_1dom_1_1others_1_1SystemLock.html',1,'musx::dom::others']]]
 ];

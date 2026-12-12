@@ -518,6 +518,7 @@ var hierarchy =
     [ "musx::dom::options::StemOptions::StemConnection", "classmusx_1_1dom_1_1options_1_1StemOptions_1_1StemConnection.html", null ],
     [ "musx::dom::others::KeyMapArray::StepElement", "classmusx_1_1dom_1_1others_1_1KeyMapArray_1_1StepElement.html", null ],
     [ "musx::dom::others::FretInstrument::StringInfo", "classmusx_1_1dom_1_1others_1_1FretInstrument_1_1StringInfo.html", null ],
+    [ "musx::xml::StringResult", "classmusx_1_1xml_1_1StringResult.html", null ],
     [ "musx::util::SvgConvert", "classmusx_1_1util_1_1SvgConvert.html", null ],
     [ "musx::dom::options::LyricOptions::SyllablePosStyle", "structmusx_1_1dom_1_1options_1_1LyricOptions_1_1SyllablePosStyle.html", null ],
     [ "musx::util::Tablature", "classmusx_1_1util_1_1Tablature.html", null ],

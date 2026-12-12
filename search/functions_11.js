@@ -46,7 +46,9 @@ var searchData=
   ['stemalterations_43',['StemAlterations',['../classmusx_1_1dom_1_1details_1_1StemAlterations.html#af06394782e64b9ed871698af6ca27495',1,'musx::dom::details::StemAlterations::StemAlterations()'],['../classmusx_1_1dom_1_1details_1_1StemAlterationsUnderBeam.html#af06394782e64b9ed871698af6ca27495',1,'musx::dom::details::StemAlterationsUnderBeam::StemAlterations()']]],
   ['stemoptions_44',['StemOptions',['../classmusx_1_1dom_1_1options_1_1StemOptions.html#a5c48c35393259a1e2ff79abcd5495acf',1,'musx::dom::options::StemOptions']]],
   ['stepwisetranspose_45',['stepwiseTranspose',['../classmusic__theory_1_1Transposer.html#a549005f7f6843171987b3ff128c76152',1,'music_theory::Transposer']]],
-  ['sumcounts_46',['sumCounts',['../structmusx_1_1dom_1_1TimeSignature_1_1TimeSigComponent.html#a7f520211e7fe24c719f3d682ee248f0e',1,'musx::dom::TimeSignature::TimeSigComponent']]],
-  ['sumunits_47',['sumUnits',['../structmusx_1_1dom_1_1TimeSignature_1_1TimeSigComponent.html#ad6741949876b88d061a2fc0656eca76c',1,'musx::dom::TimeSignature::TimeSigComponent']]],
-  ['systemlock_48',['SystemLock',['../classmusx_1_1dom_1_1others_1_1SystemLock.html#abc2ae56f0a50eae89ef3e46ab66f0ad0',1,'musx::dom::others::SystemLock']]]
+  ['str_46',['str',['../classmusx_1_1xml_1_1StringResult.html#aa2bf6b591be6f7cd9d031a8e2ba9f3d5',1,'musx::xml::StringResult']]],
+  ['stringresult_47',['StringResult',['../classmusx_1_1xml_1_1StringResult.html#a088d15bc2cf4a30286b7f886e098d563',1,'musx::xml::StringResult::StringResult()=default'],['../classmusx_1_1xml_1_1StringResult.html#a66ea543f746deb607129bd7a07e55782',1,'musx::xml::StringResult::StringResult(std::string_view text)'],['../classmusx_1_1xml_1_1StringResult.html#a9c5e301746c056bfb2758b68b7f85c8b',1,'musx::xml::StringResult::StringResult(const char *text)'],['../classmusx_1_1xml_1_1StringResult.html#acba3c14086e311d76ce42149d9736b84',1,'musx::xml::StringResult::StringResult(std::string text)']]],
+  ['sumcounts_48',['sumCounts',['../structmusx_1_1dom_1_1TimeSignature_1_1TimeSigComponent.html#a7f520211e7fe24c719f3d682ee248f0e',1,'musx::dom::TimeSignature::TimeSigComponent']]],
+  ['sumunits_49',['sumUnits',['../structmusx_1_1dom_1_1TimeSignature_1_1TimeSigComponent.html#ad6741949876b88d061a2fc0656eca76c',1,'musx::dom::TimeSignature::TimeSigComponent']]],
+  ['systemlock_50',['SystemLock',['../classmusx_1_1dom_1_1others_1_1SystemLock.html#abc2ae56f0a50eae89ef3e46ab66f0ad0',1,'musx::dom::others::SystemLock']]]
 ];

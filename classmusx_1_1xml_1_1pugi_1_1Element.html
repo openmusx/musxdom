@@ -119,6 +119,14 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a54cfb76f8e2e5ff35e82bf34aa61b59d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the tag name of the element.  <br /></td></tr>
 <tr class="memitem:a759bfaa848d3d26874c972fc58a72b15" id="r_a759bfaa848d3d26874c972fc58a72b15"><td class="memItemLeft" align="right" valign="top">std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a759bfaa848d3d26874c972fc58a72b15">getText</a> () const override</td></tr>
 <tr class="memdesc:a759bfaa848d3d26874c972fc58a72b15"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the text content of the element.  <br /></td></tr>
+<tr class="memitem:a1f799e4d6e4035d91ec2e8d2e46424e9" id="r_a1f799e4d6e4035d91ec2e8d2e46424e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f799e4d6e4035d91ec2e8d2e46424e9">getTagNameDirect</a> () const override</td></tr>
+<tr class="memdesc:a1f799e4d6e4035d91ec2e8d2e46424e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the tag name of the element, without copying it if the implementation allows.  <br /></td></tr>
+<tr class="memitem:ad401d06eda6bcf7dfa33f4aa3da16278" id="r_ad401d06eda6bcf7dfa33f4aa3da16278"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad401d06eda6bcf7dfa33f4aa3da16278">getTextDirect</a> () const override</td></tr>
+<tr class="memdesc:ad401d06eda6bcf7dfa33f4aa3da16278"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the text content of the element, without copying it if the implementation allows.  <br /></td></tr>
+<tr class="memitem:af11db60c6182c8bc4fff05a4b5126cc7" id="r_af11db60c6182c8bc4fff05a4b5126cc7"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af11db60c6182c8bc4fff05a4b5126cc7">findAttributeValue</a> (const std::string &amp;name) const override</td></tr>
+<tr class="memdesc:af11db60c6182c8bc4fff05a4b5126cc7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds an attribute and gets its value, without copying it if the implementation allows.  <br /></td></tr>
+<tr class="memitem:aa6e296724bd3bc786c4f2220efefff8b" id="r_aa6e296724bd3bc786c4f2220efefff8b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6e296724bd3bc786c4f2220efefff8b">forEachChildElement</a> (const std::function&lt; void(const std::shared_ptr&lt; <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html">IXmlElement</a> &gt; &amp;)&gt; &amp;callback) const override</td></tr>
+<tr class="memdesc:aa6e296724bd3bc786c4f2220efefff8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calls <code class="param">callback</code> for each child that <a class="el" href="#a13b2314f9c8a52e23709725667f245ec">getFirstChildElement</a> and <a class="el" href="#abfad97b5bf79ffad602be0d22e28f4ef">getNextSibling</a> would visit, in the same order.  <br /></td></tr>
 <tr class="memitem:a81bcef1aefcb85d94b589e5fb7dfa967" id="r_a81bcef1aefcb85d94b589e5fb7dfa967"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classmusx_1_1xml_1_1IXmlAttribute.html">IXmlAttribute</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a81bcef1aefcb85d94b589e5fb7dfa967">getFirstAttribute</a> () const override</td></tr>
 <tr class="memdesc:a81bcef1aefcb85d94b589e5fb7dfa967"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gets the first attribute.  <br /></td></tr>
 <tr class="memitem:acc264e273383f4c8701b780fb762d481" id="r_acc264e273383f4c8701b780fb762d481"><td class="memItemLeft" align="right" valign="top">std::shared_ptr&lt; <a class="el" href="classmusx_1_1xml_1_1IXmlAttribute.html">IXmlAttribute</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc264e273383f4c8701b780fb762d481">findAttribute</a> (const std::string &amp;name) const override</td></tr>
@@ -175,6 +183,77 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>getTextTrimmed
 <dl class="section return"><dt>Returns</dt><dd>A shared pointer to the attribute, or nullptr if not found. </dd></dl>
 
 <p>Implements <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html#ae6afaf06b540902e9467cf2e9c47b8f0">musx::xml::IXmlElement</a>.</p>
+
+</div>
+</div>
+<a id="af11db60c6182c8bc4fff05a4b5126cc7" name="af11db60c6182c8bc4fff05a4b5126cc7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af11db60c6182c8bc4fff05a4b5126cc7">&#9670;&#160;</a></span>findAttributeValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a> &gt; musx::xml::pugi::Element::findAttributeValue </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds an attribute and gets its value, without copying it if the implementation allows. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">name</td><td>The name of the attribute to find. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The value, or std::nullopt if the attribute does not exist. The default implementation returns a copy of the value from <a class="el" href="#acc264e273383f4c8701b780fb762d481">findAttribute</a>. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html#a0c1d3416ed8b0a6200b15bdd4a1a2da1">musx::xml::IXmlElement</a>.</p>
+
+</div>
+</div>
+<a id="aa6e296724bd3bc786c4f2220efefff8b" name="aa6e296724bd3bc786c4f2220efefff8b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa6e296724bd3bc786c4f2220efefff8b">&#9670;&#160;</a></span>forEachChildElement()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void musx::xml::pugi::Element::forEachChildElement </td>
+          <td>(</td>
+          <td class="paramtype">const std::function&lt; void(const std::shared_ptr&lt; <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html">IXmlElement</a> &gt; &amp;)&gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>callback</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calls <code class="param">callback</code> for each child that <a class="el" href="#a13b2314f9c8a52e23709725667f245ec">getFirstChildElement</a> and <a class="el" href="#abfad97b5bf79ffad602be0d22e28f4ef">getNextSibling</a> would visit, in the same order. </p>
+<p>The element passed to <code class="param">callback</code> is valid only during that call, because an implementation may reuse a single element object for every child. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">callback</td><td>The function to call for each child. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Reimplemented from <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html#ab50da40d9470c1e7539e3ef60c099302">musx::xml::IXmlElement</a>.</p>
 
 </div>
 </div>
@@ -376,6 +455,36 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>getTextTrimmed
 
 </div>
 </div>
+<a id="a1f799e4d6e4035d91ec2e8d2e46424e9" name="a1f799e4d6e4035d91ec2e8d2e46424e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f799e4d6e4035d91ec2e8d2e46424e9">&#9670;&#160;</a></span>getTagNameDirect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a> musx::xml::pugi::Element::getTagNameDirect </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the tag name of the element, without copying it if the implementation allows. </p>
+<dl class="section return"><dt>Returns</dt><dd>The tag name. The default implementation returns a copy of <a class="el" href="#a54cfb76f8e2e5ff35e82bf34aa61b59d">getTagName</a>. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html#a15f578b8a0246b0ae781afbb80edfe34">musx::xml::IXmlElement</a>.</p>
+
+</div>
+</div>
 <a id="a759bfaa848d3d26874c972fc58a72b15" name="a759bfaa848d3d26874c972fc58a72b15"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a759bfaa848d3d26874c972fc58a72b15">&#9670;&#160;</a></span>getText()</h2>
 
@@ -403,6 +512,36 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>getTextTrimmed
 <dl class="section return"><dt>Returns</dt><dd>The text content of the element. </dd></dl>
 
 <p>Implements <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html#a7f0de914f3ee2ea3a20e529e93dd7cee">musx::xml::IXmlElement</a>.</p>
+
+</div>
+</div>
+<a id="ad401d06eda6bcf7dfa33f4aa3da16278" name="ad401d06eda6bcf7dfa33f4aa3da16278"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad401d06eda6bcf7dfa33f4aa3da16278">&#9670;&#160;</a></span>getTextDirect()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1xml_1_1StringResult.html">StringResult</a> musx::xml::pugi::Element::getTextDirect </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Gets the text content of the element, without copying it if the implementation allows. </p>
+<dl class="section return"><dt>Returns</dt><dd>The text. The default implementation returns a copy of <a class="el" href="#a759bfaa848d3d26874c972fc58a72b15">getText</a>. </dd></dl>
+
+<p>Reimplemented from <a class="el" href="classmusx_1_1xml_1_1IXmlElement.html#aec87175a172ccf770376d626c1caac3d">musx::xml::IXmlElement</a>.</p>
 
 </div>
 </div>

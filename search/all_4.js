@@ -29,7 +29,7 @@ var searchData=
   ['embeddedgraphicfile_26',['EmbeddedGraphicFile',['../structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions_1_1EmbeddedGraphicFile.html',1,'musx::factory::DocumentFactory::CreateOptions']]],
   ['embeddedgraphicsmap_27',['EmbeddedGraphicsMap',['../namespacemusx_1_1dom.html#a211bff8f91362b9f64509edd74b0ab68',1,'musx::dom']]],
   ['emplace_28',['emplace',['../classmusx_1_1dom_1_1DeferredReference.html#a6bf38324e5d6b10c0a7f4ec313d2afc0',1,'musx::dom::DeferredReference']]],
-  ['empty_29',['empty',['../classmusx_1_1dom_1_1EntryPool.html#a865acedc4277cd5c82c349bb63701de5',1,'musx::dom::EntryPool']]],
+  ['empty_29',['empty',['../classmusx_1_1dom_1_1EntryPool.html#a865acedc4277cd5c82c349bb63701de5',1,'musx::dom::EntryPool::empty()'],['../classmusx_1_1xml_1_1StringResult.html#aa0c333054cd618c64266c4830d5e0182',1,'musx::xml::StringResult::empty()']]],
   ['enabled_30',['enabled',['../classmusx_1_1dom_1_1others_1_1PartVoicing.html#a15bd39947911c26cbb9410f063a0fde7',1,'musx::dom::others::PartVoicing']]],
   ['enclosure_31',['Enclosure',['../classmusx_1_1dom_1_1others_1_1Enclosure.html',1,'musx::dom::others::Enclosure'],['../classmusx_1_1dom_1_1others_1_1Enclosure.html#a16eb6d6996b874384713fe3b28a5b81c',1,'musx::dom::others::Enclosure::Enclosure()'],['../classmusx_1_1dom_1_1others_1_1TextRepeatEnclosure.html#a16eb6d6996b874384713fe3b28a5b81c',1,'musx::dom::others::TextRepeatEnclosure::Enclosure()']]],
   ['enclosure_32',['enclosure',['../classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#ace833fda4bb0f1ef5a0c09f4d832f185',1,'musx::dom::details::MeasureNumberIndividualPositioning']]],
