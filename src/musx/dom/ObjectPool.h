@@ -33,6 +33,7 @@
 #include <functional>
 #include <iterator>
 #include <limits>
+#include <optional>
 #include <typeindex>
 
 #include "MusxInstance.h"
@@ -204,6 +205,21 @@ private:
         return a.cmper1 == b.cmper1 && a.cmper2 == b.cmper2 && a.inci == b.inci;
     }
 
+    /// @brief True if @p a and @p b identify the same pool entry under the map ordering.
+    inline static bool sameEntry(const ObjectKey& a, const ObjectKey& b)
+    {
+        return a.typeId == b.typeId && a.partId == b.partId && logicalEq(a, b);
+    }
+
+    /// @brief Returns the most recently added entry if it has @p key, or the end of the pool otherwise.
+    typename PoolMap::const_iterator findLastAdded(const ObjectKey& key) const
+    {
+        if (m_lastAdded && sameEntry((*m_lastAdded)->first, key)) {
+            return *m_lastAdded;
+        }
+        return m_pool.end();
+    }
+
 public:
     /** @brief virtual destructor */
     virtual ~ObjectPool() = default;
@@ -231,25 +247,32 @@ public:
             // Checking only the predecessor reports a gap once rather than again for every inci after it.
             ObjectKey priorKey = key;
             priorKey.inci = key.inci.value() - 1;
-            const bool priorIsHint = m_insertionHint && !((*m_insertionHint)->first < priorKey) && !(priorKey < (*m_insertionHint)->first);
-            if (!priorIsHint && m_pool.find(priorKey) == m_pool.end()) {
+            if (findLastAdded(priorKey) == m_pool.end() && m_pool.find(priorKey) == m_pool.end()) {
                 MUSX_INTEGRITY_ERROR("Node " + std::string(key.nodeId) + " has inci " + std::to_string(key.inci.value()) + " that is out of sequence.");
             }
         }
         auto shareModeIt = m_shareMode.find(key.nodeId);
         const auto objectShareMode = object->getShareMode();
+        // Objects of one type arrive together, and within a type each part's keys arrive in
+        // ascending order, interleaved with the other parts. Remembering the last position per
+        // part lets nearly every insertion use a hint that is immediately before its position.
+        if (m_hintTypeId != key.typeId) {
+            m_partHints.clear();
+            m_hintTypeId = key.typeId;
+        }
+        const Cmper partId = key.partId;
+        const auto partHint = m_partHints.find(partId);
         const auto priorSize = m_pool.size();
         typename PoolMap::iterator poolIt;
-        if (m_insertionHint
-            && (*m_insertionHint)->first.typeId == key.typeId
-            && (*m_insertionHint)->first < key) {
+        if (partHint != m_partHints.end() && partHint->second->first < key) {
             poolIt = m_pool.emplace_hint(
-                std::next(*m_insertionHint), std::move(key), std::move(object));
+                std::next(partHint->second), std::move(key), std::move(object));
         } else {
             poolIt = m_pool.emplace(std::move(key), std::move(object)).first;
         }
         const bool emplaced = m_pool.size() != priorSize;
-        m_insertionHint = poolIt;
+        m_partHints.insert_or_assign(partId, poolIt);
+        m_lastAdded = poolIt;
         if (!emplaced) {
             MUSX_INTEGRITY_ERROR("Attempted to add same key more than once: " + poolIt->first.description());
         }
@@ -378,7 +401,10 @@ public:
     template <typename T>
     MusxInstance<T> getSource(const ObjectKey& key) const
     {
-        auto it = m_pool.find(key);
+        auto it = findLastAdded(key);
+        if (it == m_pool.end()) {
+            it = m_pool.find(key);
+        }
         if (it == m_pool.end()) {
             return nullptr;
         }
@@ -526,7 +552,9 @@ public:
             m_document = other.m_document;
             m_shareMode = other.m_shareMode;
             m_pool = other.m_pool;
-            m_insertionHint.reset();
+            m_partHints.clear();
+            m_hintTypeId.reset();
+            m_lastAdded.reset();
         }
         return *this;
     }
@@ -539,7 +567,10 @@ private:
     std::unordered_map<std::string_view, dom::EnigmaBase::ShareMode> m_shareMode;
 
     PoolMap m_pool;
-    std::optional<typename PoolMap::iterator> m_insertionHint;
+    // Insertion state. It only ever refers to entries of m_pool, which are never erased.
+    std::unordered_map<Cmper, typename PoolMap::iterator> m_partHints; ///< last position added per part, for m_hintTypeId
+    std::optional<std::type_index> m_hintTypeId;                      ///< type whose positions m_partHints holds
+    std::optional<typename PoolMap::iterator> m_lastAdded;            ///< most recently added entry
 };
 
 /**
