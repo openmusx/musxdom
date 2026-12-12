@@ -119,7 +119,7 @@ CreatedInstanceInfo createRegisteredInstance(
             pool, context, node, document, std::forward<Args>(args)...);
     } else {
         assert(false);
-        throw std::logic_error("Type for " + node->getTagName()
+        throw std::invalid_argument("Type for " + node->getTagName()
             + " is not constructible with given arguments");
     }
 }
