@@ -143,6 +143,7 @@ add_executable(musxdomtests
     util/svg_arrowheads.cpp
     util/svg_convert.cpp
     util/svg_ext_graphics.cpp
+    util/xml_text_conversion.cpp
 )
 
 # Enable Unity/Jumbo build for this target

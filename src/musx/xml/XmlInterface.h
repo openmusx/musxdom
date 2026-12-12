@@ -22,12 +22,17 @@
 #pragma once
 
 #include <string>
+#include <string_view>
 #include <memory>
 #include <vector>
 #include <sstream>
 #include <stdexcept>
 #include <algorithm>
+#include <charconv>
+#include <cctype>
 #include <functional>
+#include <limits>
+#include <system_error>
 #include <type_traits>
 #include <utility>
 
@@ -62,6 +67,79 @@ inline std::string trim(const std::string& str)
     auto end = std::find_if_not(str.rbegin(), str.rend(), ::isspace).base();
     return (start < end) ? std::string(start, end) : std::string();
 }
+
+namespace detail {
+
+/** @brief Returns a view of @p str without leading or trailing whitespace. */
+inline std::string_view trimView(std::string_view str)
+{
+    const auto isSpace = [](char ch) { return std::isspace(static_cast<unsigned char>(ch)) != 0; };
+    std::size_t start = 0;
+    while (start < str.size() && isSpace(str[start])) {
+        ++start;
+    }
+    std::size_t end = str.size();
+    while (end > start && isSpace(str[end - 1])) {
+        --end;
+    }
+    return str.substr(start, end - start);
+}
+
+/** @brief True for integer types converted by @ref parseInteger rather than by a stream. */
+template <typename T>
+inline constexpr bool isFastIntegerV = std::is_integral_v<T>
+    && !std::is_same_v<T, bool>
+    && !std::is_same_v<T, char> && !std::is_same_v<T, signed char> && !std::is_same_v<T, unsigned char>
+    && !std::is_same_v<T, wchar_t> && !std::is_same_v<T, char16_t> && !std::is_same_v<T, char32_t>;
+
+/**
+ * @brief Parses a decimal integer the way `std::istream >> value` does for trimmed input.
+ * @details An optional leading `+` or `-` is followed by at least one digit. Parsing stops at
+ * the first character that is not a digit. For an unsigned @p T, a leading `-` negates the
+ * parsed magnitude in @p T, as the standard stream extraction does.
+ * @return false if there is no digit or the value does not fit in @p T.
+ */
+template <typename T>
+bool parseInteger(std::string_view text, T& result)
+{
+    static_assert(isFastIntegerV<T>);
+    const char* first = text.data();
+    const char* const last = first + text.size();
+    const bool negate = first != last && *first == '-';
+    if (first != last && (*first == '+' || *first == '-')) {
+        ++first;
+    }
+    if (first == last || *first < '0' || *first > '9') {
+        return false;
+    }
+    if constexpr (std::is_signed_v<T>) {
+        long long value = 0;
+        // Re-include the minus sign so that the most negative value parses without overflow.
+        const char* const start = negate ? first - 1 : first;
+        const auto [ptr, ec] = std::from_chars(start, last, value);
+        (void)ptr;
+        if (ec != std::errc()
+            || value < static_cast<long long>((std::numeric_limits<T>::min)())
+            || value > static_cast<long long>((std::numeric_limits<T>::max)())) {
+            return false;
+        }
+        result = static_cast<T>(value);
+    } else {
+        unsigned long long magnitude = 0;
+        const auto [ptr, ec] = std::from_chars(first, last, magnitude);
+        (void)ptr;
+        if (ec != std::errc() || magnitude > static_cast<unsigned long long>((std::numeric_limits<T>::max)())) {
+            return false;
+        }
+        result = static_cast<T>(magnitude);
+        if (negate) {
+            result = static_cast<T>(T(0) - result);
+        }
+    }
+    return true;
+}
+
+} // namespace detail
 #endif // DOXYGEN_SHOULD_IGNORE_THIS
 
 /**
@@ -97,23 +175,33 @@ public:
      */
     template <typename T>
     T getValueAs() const {
-        std::istringstream iss(getValueTrimmed());
-        T value;
-        if constexpr (std::is_same_v<T, bool>) {
-            std::string str;
-            iss >> str;
-            std::transform(str.begin(), str.end(), str.begin(), ::tolower); // Ensure case insensitivity
-            if (str == "true") {
-                return true;
+        if constexpr (detail::isFastIntegerV<T>) {
+            const std::string value = getValue();
+            const std::string_view trimmed = detail::trimView(value);
+            T result{};
+            if (!detail::parseInteger(trimmed, result)) {
+                throw std::invalid_argument("Failed to convert attribute value [" + std::string(trimmed) + "] to the specified type");
             }
-            else if (str == "false") {
-                return false;
+            return result;
+        } else {
+            std::istringstream iss(getValueTrimmed());
+            T value;
+            if constexpr (std::is_same_v<T, bool>) {
+                std::string str;
+                iss >> str;
+                std::transform(str.begin(), str.end(), str.begin(), ::tolower); // Ensure case insensitivity
+                if (str == "true") {
+                    return true;
+                }
+                else if (str == "false") {
+                    return false;
+                }
             }
+            if (!(iss >> value)) {
+                throw std::invalid_argument("Failed to convert attribute value [" + iss.str() + "] to the specified type");
+            }
+            return value;
         }
-        if (!(iss >> value)) {
-            throw std::invalid_argument("Failed to convert attribute value [" + iss.str() + "] to the specified type");
-        }
-        return value;
     }
 
     /**
@@ -171,8 +259,9 @@ public:
             "getTextAs requires a numeric type. Use getText for string content.");
         static_assert(!std::is_same_v<T, bool>, "Do not use getTextAs with bool type. Simply assign true. (The presence of the node means true.)");
 
-        std::istringstream iss(getTextTrimmed());
-        if (iss.str().empty()) {
+        const std::string text = getText();
+        const std::string_view trimmed = detail::trimView(text);
+        if (trimmed.empty()) {
             return defaultValue;
         }
 
@@ -183,11 +272,18 @@ public:
                             || std::is_same_v<T, char32_t>, int, T>;
         ValueType value = ValueType(defaultValue);
 
-        if (!(iss >> value)) {
-            throw std::invalid_argument("Failed to convert text content [" + iss.str() + "] to the specified type");
+        if constexpr (detail::isFastIntegerV<ValueType>) {
+            if (!detail::parseInteger(trimmed, value)) {
+                throw std::invalid_argument("Failed to convert text content [" + std::string(trimmed) + "] to the specified type");
+            }
+            return T(value);
+        } else {
+            std::istringstream iss{std::string(trimmed)};
+            if (!(iss >> value)) {
+                throw std::invalid_argument("Failed to convert text content [" + iss.str() + "] to the specified type");
+            }
+            return T(value);
         }
-
-        return T(value);
     }
 
     /**
