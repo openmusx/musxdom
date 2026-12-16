@@ -441,12 +441,17 @@ public:
         int xEvpuOffset{};                      ///< Horizontal EVPU adjustment for mid-measure clefs.
     };
 
-    /// @brief Iterate clef changes in this staff at the given measure.
+    /// @brief Iterate the clefs in this staff at the given measure, in position order.
+    ///
+    /// When @p forWrittenPitch is true and the staff's transposition sets a clef, that clef is the only one iterated, at the
+    /// start of the measure, whether or not the measure has a frame on the staff. Otherwise the clef at the start of the
+    /// measure is iterated whether or not it differs from the previous measure's, followed by any mid-measure clefs.
+    /// Nothing is iterated for a measure with no frame on the staff, except measure 1, which iterates the staff's default clef.
     /// @param measureId The measure to inspect.
     /// @param forWrittenPitch If true, use an active transposed clef as Finale's written clef.
     /// @param iterator The callback function. Return false to stop iteration.
     /// @return True if iteration completed. False if @p iterator returned false and exited early.
-    bool iterateClefChangesAtMeasure(
+    bool iterateClefsAtMeasure(
         MeasCmper measureId,
         bool forWrittenPitch,
         std::function<bool(const ClefChange&)> iterator) const;
