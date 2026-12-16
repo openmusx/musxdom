@@ -532,7 +532,7 @@ ClefIndex Staff::calcFirstClefIndex(const DocumentPtr& document, Cmper partId, S
     }
 }
 
-bool Staff::iterateClefChangesAtMeasure(
+bool Staff::iterateClefsAtMeasure(
     MeasCmper measureId,
     bool forWrittenPitch,
     std::function<bool(const ClefChange&)> iterator) const

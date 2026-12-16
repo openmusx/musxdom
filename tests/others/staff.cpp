@@ -268,7 +268,7 @@ TEST(StaffTest, IterateClefChangesAtMeasureSingleClef)
     ASSERT_TRUE(staff);
 
     std::vector<others::Staff::ClefChange> changes;
-    EXPECT_TRUE(staff->iterateClefChangesAtMeasure(1, false, [&](const others::Staff::ClefChange& change) {
+    EXPECT_TRUE(staff->iterateClefsAtMeasure(1, false, [&](const others::Staff::ClefChange& change) {
         changes.push_back(change);
         return true;
     }));
@@ -351,7 +351,7 @@ TEST(StaffTest, IterateClefChangesAtMeasureClefList)
     ASSERT_TRUE(staff);
 
     std::vector<others::Staff::ClefChange> changes;
-    EXPECT_TRUE(staff->iterateClefChangesAtMeasure(1, false, [&](const others::Staff::ClefChange& change) {
+    EXPECT_TRUE(staff->iterateClefsAtMeasure(1, false, [&](const others::Staff::ClefChange& change) {
         changes.push_back(change);
         return true;
     }));
@@ -408,7 +408,7 @@ TEST(StaffTest, IterateClefChangesAtMeasureStopsWhenCallbackReturnsFalse)
     ASSERT_TRUE(staff);
 
     int calls = 0;
-    EXPECT_FALSE(staff->iterateClefChangesAtMeasure(1, false, [&](const others::Staff::ClefChange&) {
+    EXPECT_FALSE(staff->iterateClefsAtMeasure(1, false, [&](const others::Staff::ClefChange&) {
         calls++;
         return false;
     }));
@@ -462,7 +462,7 @@ TEST(StaffTest, IterateClefChangesAtMeasureUsesWrittenPitchTransposedClef)
     ASSERT_TRUE(staff);
 
     std::vector<others::Staff::ClefChange> changes;
-    EXPECT_TRUE(staff->iterateClefChangesAtMeasure(1, true, [&](const others::Staff::ClefChange& change) {
+    EXPECT_TRUE(staff->iterateClefsAtMeasure(1, true, [&](const others::Staff::ClefChange& change) {
         changes.push_back(change);
         return true;
     }));
