@@ -222,8 +222,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>showNamesForPart</b> 
 <tr class="memitem:ae105cbae363560acab42afbc47941b89" id="r_ae105cbae363560acab42afbc47941b89"><td class="memItemLeft" align="right" valign="top"><a id="ae105cbae363560acab42afbc47941b89" name="ae105cbae363560acab42afbc47941b89"></a>
 <a class="el" href="namespacemusx_1_1dom.html#a9deb6be448181bece9642cb8034778e6">ClefIndex</a>&#160;</td><td class="memItemRight" valign="bottom"><b>calcFirstClefIndex</b> (bool forWrittenPitch=false) const</td></tr>
 <tr class="memdesc:ae105cbae363560acab42afbc47941b89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the first clef in this staff. <br /></td></tr>
-<tr class="memitem:a2287feb684527946505a21535094557b" id="r_a2287feb684527946505a21535094557b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2287feb684527946505a21535094557b">iterateClefChangesAtMeasure</a> (<a class="el" href="namespacemusx_1_1dom.html#afb1a720df5550a18a2f0fe9081afe927">MeasCmper</a> measureId, bool forWrittenPitch, std::function&lt; bool(const <a class="el" href="structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html">ClefChange</a> &amp;)&gt; iterator) const</td></tr>
-<tr class="memdesc:a2287feb684527946505a21535094557b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterate clef changes in this staff at the given measure.  <br /></td></tr>
+<tr class="memitem:a2dabd41c53428d6a3016621b8442622b" id="r_a2dabd41c53428d6a3016621b8442622b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dabd41c53428d6a3016621b8442622b">iterateClefsAtMeasure</a> (<a class="el" href="namespacemusx_1_1dom.html#afb1a720df5550a18a2f0fe9081afe927">MeasCmper</a> measureId, bool forWrittenPitch, std::function&lt; bool(const <a class="el" href="structmusx_1_1dom_1_1others_1_1Staff_1_1ClefChange.html">ClefChange</a> &amp;)&gt; iterator) const</td></tr>
+<tr class="memdesc:a2dabd41c53428d6a3016621b8442622b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Iterate the clefs in this staff at the given measure, in position order.  <br /></td></tr>
 <tr class="memitem:a2358db6269aa8601b023e5b1b93e4748" id="r_a2358db6269aa8601b023e5b1b93e4748"><td class="memItemLeft" align="right" valign="top"><a id="a2358db6269aa8601b023e5b1b93e4748" name="a2358db6269aa8601b023e5b1b93e4748"></a>
 int&#160;</td><td class="memItemRight" valign="bottom"><b>calcNumberOfStafflines</b> () const</td></tr>
 <tr class="memdesc:a2358db6269aa8601b023e5b1b93e4748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the number of staff lines on this staff. <br /></td></tr>
@@ -1581,14 +1581,14 @@ template&lt;typename BaselineType, std::enable_if_t&lt; std::is_base_of&lt; <a c
 
 </div>
 </div>
-<a id="a2287feb684527946505a21535094557b" name="a2287feb684527946505a21535094557b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2287feb684527946505a21535094557b">&#9670;&#160;</a></span>iterateClefChangesAtMeasure()</h2>
+<a id="a2dabd41c53428d6a3016621b8442622b" name="a2dabd41c53428d6a3016621b8442622b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2dabd41c53428d6a3016621b8442622b">&#9670;&#160;</a></span>iterateClefsAtMeasure()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool musx::dom::others::Staff::iterateClefChangesAtMeasure </td>
+          <td class="memname">bool musx::dom::others::Staff::iterateClefsAtMeasure </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#afb1a720df5550a18a2f0fe9081afe927">MeasCmper</a></td>          <td class="paramname"><span class="paramname"><em>measureId</em></span>, </td>
         </tr>
@@ -1605,8 +1605,8 @@ template&lt;typename BaselineType, std::enable_if_t&lt; std::is_base_of&lt; <a c
       </table>
 </div><div class="memdoc">
 
-<p>Iterate clef changes in this staff at the given measure. </p>
-<dl class="params"><dt>Parameters</dt><dd>
+<p>Iterate the clefs in this staff at the given measure, in position order. </p>
+<p>When <code class="param">forWrittenPitch</code> is true and the staff's transposition sets a clef, that clef is the only one iterated, at the start of the measure, whether or not the measure has a frame on the staff. Otherwise the clef at the start of the measure is iterated whether or not it differs from the previous measure's, followed by any mid-measure clefs. Nothing is iterated for a measure with no frame on the staff, except measure 1, which iterates the staff's default clef. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">measureId</td><td>The measure to inspect. </td></tr>
     <tr><td class="paramname">forWrittenPitch</td><td>If true, use an active transposed clef as Finale's written clef. </td></tr>

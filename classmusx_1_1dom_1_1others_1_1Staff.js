@@ -69,7 +69,7 @@ var classmusx_1_1dom_1_1others_1_1Staff =
     [ "getPlaybackRouteName", "classmusx_1_1dom_1_1others_1_1Staff.html#a9540ad0d5203a9a990ecc63c6bcca030", null ],
     [ "hasInstrumentAssigned", "classmusx_1_1dom_1_1others_1_1Staff.html#a76f425b19ecab6f653dedb641f226748", null ],
     [ "integrityCheck", "classmusx_1_1dom_1_1others_1_1Staff.html#a307f203b57bd0e60a5255f8758fb44a8", null ],
-    [ "iterateClefChangesAtMeasure", "classmusx_1_1dom_1_1others_1_1Staff.html#a2287feb684527946505a21535094557b", null ],
+    [ "iterateClefsAtMeasure", "classmusx_1_1dom_1_1others_1_1Staff.html#a2dabd41c53428d6a3016621b8442622b", null ],
     [ "iterateEntries", "classmusx_1_1dom_1_1others_1_1Staff.html#a527875ed46af13e7e93d5469e064996a", null ],
     [ "showNamesForPart", "classmusx_1_1dom_1_1others_1_1Staff.html#ac9c53dc5f21562bebfaf99be4d6d4cd5", null ],
     [ "abbrvNameTextId", "classmusx_1_1dom_1_1others_1_1Staff.html#aa33a3c157327823a02f0f3a5e69fd76d", null ],
