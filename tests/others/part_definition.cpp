@@ -20,6 +20,9 @@
  * THE SOFTWARE.
  */
 
+#include <unordered_set>
+#include <vector>
+
 #include "gtest/gtest.h"
 #include "musx/musx.h"
 #include "test_utils.h"
@@ -286,4 +289,27 @@ TEST(PartDefinitionTest, MissingPartGlobals)
     EXPECT_EQ(partGlobals->scrollViewIUlist, BASE_SYSTEM_ID);
     EXPECT_EQ(partGlobals->studioViewIUlist, STUDIO_VIEW_SYSTEM_ID);
     EXPECT_EQ(partGlobals->specialPartExtractionIUList, 0);
+}
+
+TEST(PartDefinitionTest, FindByStaves)
+{
+    std::vector<char> enigmaXml;
+    musxtest::readFile(musxtest::getInputPath() / "multistaff_inst.enigmaxml", enigmaXml);
+    auto doc = musx::factory::DocumentFactory::create<musx::xml::rapidxml::Document>(enigmaXml);
+    ASSERT_TRUE(doc);
+
+    const auto findCmpers = [&](const std::unordered_set<StaffCmper>& staves) {
+        std::vector<Cmper> result;
+        for (const auto& linkedPart : others::PartDefinition::findByStaves(doc, staves)) {
+            result.push_back(linkedPart->getCmper());
+        }
+        return result;
+    };
+
+    EXPECT_EQ(findCmpers({4}), std::vector<Cmper>({2}));           // a single staff
+    EXPECT_EQ(findCmpers({1, 2, 3}), std::vector<Cmper>({1}));     // a multi-staff instrument
+    EXPECT_TRUE(findCmpers({1, 2}).empty());                       // a subset does not match
+    EXPECT_TRUE(findCmpers({4, 5}).empty());                       // nor does a superset of a part's staves
+    EXPECT_TRUE(findCmpers({1, 2, 3, 4, 5, 6, 7, 8, 9}).empty());  // the score is never included
+    EXPECT_TRUE(findCmpers({}).empty());
 }
