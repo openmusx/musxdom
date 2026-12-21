@@ -179,6 +179,8 @@ static <a class="el" href="namespacemusx_1_1dom.html#aefac507e930a2b09628fb708f4
 <tr class="memitem:a9a99e583b2ecccb757c975e5ca84272d" id="r_a9a99e583b2ecccb757c975e5ca84272d"><td class="memItemLeft" align="right" valign="top"><a id="a9a99e583b2ecccb757c975e5ca84272d" name="a9a99e583b2ecccb757c975e5ca84272d"></a>
 static <a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="#ab40117d77eb4a5b281a92e47c14d3871">PartDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><b>getInUserOrder</b> (const <a class="el" href="namespacemusx_1_1dom.html#a95f727f6ac0878e2a4d15618c0fa0651">DocumentPtr</a> &amp;document)</td></tr>
 <tr class="memdesc:a9a99e583b2ecccb757c975e5ca84272d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the linked parts sorted in UI order by <a class="el" href="#a905607c86784a417ba48bbd86cc01f4a" title="Value that determines the order of listed parts in Finale&#39;s UI.">partOrder</a>. <br /></td></tr>
+<tr class="memitem:ab602d1c8eb914966753098b7e96c607b" id="r_ab602d1c8eb914966753098b7e96c607b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="#ab40117d77eb4a5b281a92e47c14d3871">PartDefinition</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab602d1c8eb914966753098b7e96c607b">findByStaves</a> (const <a class="el" href="namespacemusx_1_1dom.html#a95f727f6ac0878e2a4d15618c0fa0651">DocumentPtr</a> &amp;document, const std::unordered_set&lt; <a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> &gt; &amp;staves)</td></tr>
+<tr class="memdesc:ab602d1c8eb914966753098b7e96c607b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the linked parts whose staves are exactly <code class="param">staves</code>.  <br /></td></tr>
 <tr class="memitem:a7ea20a43041224fe8848a646df25b59e" id="r_a7ea20a43041224fe8848a646df25b59e"><td class="memItemLeft" align="right" valign="top"><a id="a7ea20a43041224fe8848a646df25b59e" name="a7ea20a43041224fe8848a646df25b59e"></a>
 static const <a class="el" href="namespacemusx_1_1xml.html#abec9a9d80156f2ffbd894705d4fa332f">xml::XmlElementArray</a>&lt; <a class="el" href="#ab40117d77eb4a5b281a92e47c14d3871">PartDefinition</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>xmlMappingArray</b> ()</td></tr>
 <tr class="memdesc:a7ea20a43041224fe8848a646df25b59e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Required for musx::factory::FieldPopulator. <br /></td></tr>
@@ -377,6 +379,51 @@ Additional Inherited Members</h2></td></tr>
 <dl class="exception"><dt>Exceptions</dt><dd>
   <table class="exception">
     <tr><td class="paramname"><a class="el" href="classmusx_1_1dom_1_1integrity__error.html" title="Exception for integrity errors. (Used when MUSX_THROW_ON_INTEGRITY_CHECK_FAIL is defined....">integrity_error</a></td><td>If the indexed system is missing and integrity errors are configured to throw. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab602d1c8eb914966753098b7e96c607b" name="ab602d1c8eb914966753098b7e96c607b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab602d1c8eb914966753098b7e96c607b">&#9670;&#160;</a></span>findByStaves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="#ab40117d77eb4a5b281a92e47c14d3871">PartDefinition</a> &gt; musx::dom::others::PartDefinition::findByStaves </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="namespacemusx_1_1dom.html#a95f727f6ac0878e2a4d15618c0fa0651">DocumentPtr</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>document</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::unordered_set&lt; <a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>staves</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Finds the linked parts whose staves are exactly <code class="param">staves</code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">document</td><td>The document to search. </td></tr>
+    <tr><td class="paramname">staves</td><td>The staves a linked part must contain, and no others. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Every such linked part, in cmper order. The score is never included, and an empty <code class="param">staves</code> matches nothing. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::invalid_argument</td><td>if <code class="param">document</code> is null. </td></tr>
   </table>
   </dd>
 </dl>
