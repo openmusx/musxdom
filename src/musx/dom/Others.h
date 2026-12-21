@@ -21,14 +21,15 @@
  */
 #pragma once
 
-#include <string>
-#include <unordered_map>
-#include <vector>
+#include <map>
 #include <memory>
 #include <stdexcept>
-#include <map>
+#include <string>
 #include <tuple>
+#include <unordered_map>
+#include <unordered_set>
 #include <utility>
+#include <vector>
 
 #include "musx/util/EnigmaString.h"
 #include "musx/util/Logger.h"
@@ -2288,6 +2289,13 @@ public:
 
     /** @brief Return the linked parts sorted in UI order by #partOrder */
     static MusxInstanceList<PartDefinition> getInUserOrder(const DocumentPtr& document);
+
+    /// @brief Finds the linked parts whose staves are exactly @p staves.
+    /// @param document The document to search.
+    /// @param staves The staves a linked part must contain, and no others.
+    /// @return Every such linked part, in cmper order. The score is never included, and an empty @p staves matches nothing.
+    /// @throws std::invalid_argument if @p document is null.
+    static MusxInstanceList<PartDefinition> findByStaves(const DocumentPtr& document, const std::unordered_set<StaffCmper>& staves);
 
     constexpr static std::string_view XmlNodeName = "partDef"; ///< The XML node name for this type.
     static const xml::XmlElementArray<PartDefinition>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.

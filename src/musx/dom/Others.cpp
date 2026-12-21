@@ -19,13 +19,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-#include <string>
-#include <vector>
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
 #include <exception>
+#include <string>
 #include <type_traits>
+#include <unordered_set>
+#include <vector>
 
 #include "musx/musx.h"
 #include "musx/util/EnigmaString.h"
@@ -1447,6 +1448,29 @@ MusxInstanceList<PartDefinition> PartDefinition::getInUserOrder(const DocumentPt
     std::sort(result.begin(), result.end(), [](const auto& lhs, const auto& rhs) {
         return lhs->partOrder < rhs->partOrder;
     });
+    return result;
+}
+
+MusxInstanceList<PartDefinition> PartDefinition::findByStaves(const DocumentPtr& document, const std::unordered_set<StaffCmper>& staves)
+{
+    MUSX_ASSERT_IF(!document) {
+        throw std::invalid_argument("PartDefinition::findByStaves received a null document");
+    }
+    MusxInstanceList<PartDefinition> result(document, SCORE_PARTID);
+    if (staves.empty()) {
+        return result;
+    }
+    for (const auto& linkedPart : document->getOthers()->getArray<PartDefinition>(SCORE_PARTID)) {
+        if (linkedPart->isScore()) {
+            continue;
+        }
+        // A scroll view lists each staff once, so the same count and no staff outside the set mean the same staves.
+        const auto scrollView = document->getScrollViewStaves(linkedPart->getCmper());
+        if (scrollView.size() == staves.size()
+            && std::all_of(scrollView.begin(), scrollView.end(), [&](const auto& staffUsed) { return staves.count(staffUsed->staffId) > 0; })) {
+            result.push_back(linkedPart);
+        }
+    }
     return result;
 }
 
