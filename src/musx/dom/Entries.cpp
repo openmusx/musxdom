@@ -83,7 +83,7 @@ EntryInfoPtr calcNearestEntryInFrame(const EntryFrame& frame, util::Fraction pos
     EntryInfoPtr result;
     util::Fraction bestDiff = (std::numeric_limits<util::Fraction>::max)();
     int bestVoiceRank = (std::numeric_limits<int>::max)();
-    const auto exactTolerance = util::Fraction::fromEdu(1);
+    constexpr auto exactTolerance = util::Fraction::fromEdu(1);
 
     auto iterator = [&](const EntryInfoPtr& entryInfo) {
         if (!matchesEntry(entryInfo)) {
