@@ -159,7 +159,15 @@ public:
     [[nodiscard]] util::Fraction calcPosition() const;
 
     /// @brief Calculates the global position of the endpoint within its measure, based on whether it is measure- or entry-attached
+    /// @note A measure-attached endpoint's position is the stored one. Use #calcSnappedGlobalPosition to resolve it to an entry.
     [[nodiscard]] util::Fraction calcGlobalPosition() const;
+
+    /// @brief Calculates the global position of the endpoint within its measure, snapping a measure-attached endpoint to an
+    /// entry if possible.
+    ///
+    /// A measure-attached endpoint is resolved by #others::Measure::calcSnappedGlobalPosition. In every other case, including
+    /// when the endpoint's measure does not exist, the result is that of #calcGlobalPosition.
+    [[nodiscard]] util::Fraction calcSnappedGlobalPosition() const;
 
     /// @brief Compares the metric position of two endpoints.
     /// @param other The endpoint to compare.

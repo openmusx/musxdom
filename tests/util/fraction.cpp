@@ -50,3 +50,19 @@ TEST(Fraction, MaxMin)
     auto maxEduFrac = Fraction::fromEdu(maxEdu);
     EXPECT_EQ(maxEduFrac.calcEduDuration(), maxEdu);
 }
+
+TEST(Fraction, IsWithinOneEdu)
+{
+    static_assert(Fraction(1, 12).isWithinOneEdu(Fraction::fromEdu(341)));
+    // A triplet eighth note starts at Edu 341 1/3.
+    EXPECT_TRUE(Fraction::fromEdu(341).isWithinOneEdu(Fraction(1, 12)));
+    EXPECT_TRUE(Fraction::fromEdu(342).isWithinOneEdu(Fraction(1, 12)));
+    EXPECT_FALSE(Fraction::fromEdu(340).isWithinOneEdu(Fraction(1, 12)));
+    EXPECT_FALSE(Fraction::fromEdu(343).isWithinOneEdu(Fraction(1, 12)));
+
+    EXPECT_TRUE(Fraction::fromEdu(100).isWithinOneEdu(Fraction::fromEdu(100)));
+    EXPECT_TRUE(Fraction::fromEdu(100).isWithinOneEdu(Fraction::fromEdu(101)));
+    EXPECT_TRUE(Fraction::fromEdu(101).isWithinOneEdu(Fraction::fromEdu(100)));
+    EXPECT_FALSE(Fraction::fromEdu(100).isWithinOneEdu(Fraction::fromEdu(102)));
+    EXPECT_FALSE(Fraction::fromEdu(102).isWithinOneEdu(Fraction::fromEdu(100)));
+}

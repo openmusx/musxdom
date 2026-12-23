@@ -597,3 +597,98 @@ TEST(SplitMeasureTest, Populate)
     EXPECT_EQ(splits->values[0], Evpu{112});
     EXPECT_EQ(splits->values[1], Evpu{368});
 }
+
+namespace {
+
+// In measure 1, staff 1 has triplet eighths starting at 2048, 2389 1/3 and 2730 2/3. Staff 2 has triplet eighths starting at
+// 1024, 1365 1/3 and 1706 2/3, and nothing after them. The two staves are one multistaff instrument.
+std::string loadSnapPositionXml()
+{
+    std::vector<char> xml;
+    musxtest::readFile(musxtest::getInputPath() / "tie_across_gap.enigmaxml", xml);
+    return { xml.begin(), xml.end() };
+}
+
+void insertSnapPositionXml(std::string& xml, const std::string& after, const std::string& before, const std::string& text)
+{
+    const auto start = xml.find(after);
+    ASSERT_NE(start, std::string::npos) << after;
+    const auto pos = xml.find(before, start);
+    ASSERT_NE(pos, std::string::npos) << before;
+    xml.insert(pos, text);
+}
+
+DocumentPtr createSnapPositionDocument(const std::string& xml)
+{
+    return musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(std::vector<char>(xml.begin(), xml.end()));
+}
+
+} // namespace
+
+TEST(MeasureTest, SnappedGlobalPosition)
+{
+    using Fraction = musx::util::Fraction;
+
+    const auto doc = createSnapPositionDocument(loadSnapPositionXml());
+    const auto measure = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 1);
+    ASSERT_TRUE(measure);
+    const auto snap = [&](StaffCmper staffId, Edu edu) {
+        return measure->calcSnappedGlobalPosition(staffId, Fraction::fromEdu(edu));
+    };
+
+    // the staff's own entries, stored rounded down and rounded up
+    EXPECT_EQ(snap(1, 2389), Fraction(7, 12));
+    EXPECT_EQ(snap(1, 2731), Fraction(2, 3));
+    // entries on the instrument's other staff
+    EXPECT_EQ(snap(1, 1365), Fraction(1, 3));
+    EXPECT_EQ(snap(2, 2389), Fraction(7, 12));
+    EXPECT_EQ(snap(2, 2731), Fraction(2, 3));
+    // no entry within an Edu on either staff
+    EXPECT_EQ(snap(1, 2387), Fraction::fromEdu(2387));
+    EXPECT_EQ(snap(2, 2391), Fraction::fromEdu(2391));
+    EXPECT_EQ(snap(1, 0), Fraction(0));
+}
+
+TEST(MeasureTest, SnappedGlobalPositionIgnoresOtherInstruments)
+{
+    using Fraction = musx::util::Fraction;
+
+    auto xml = loadSnapPositionXml();
+    // Without the multistaff group, staves with different instruments are separate.
+    const std::string endTag = "</multiStaffGroupID>";
+    const auto groupStart = xml.find("<multiStaffInstGroup ");
+    ASSERT_NE(groupStart, std::string::npos);
+    xml.erase(groupStart, xml.find(endTag, groupStart) + endTag.size() - groupStart);
+    const std::string uuidTag = "<instUuid>";
+    const auto uuidStart = xml.find(uuidTag, xml.find("<staffSpec cmper=\"2\">"));
+    ASSERT_NE(uuidStart, std::string::npos);
+    xml.replace(uuidStart + uuidTag.size(), uuid::Violin.size(), std::string(uuid::Violin));
+
+    const auto doc = createSnapPositionDocument(xml);
+    ASSERT_EQ(doc->getInstruments().size(), 2u);
+    const auto measure = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 1);
+    ASSERT_TRUE(measure);
+    EXPECT_EQ(measure->calcSnappedGlobalPosition(1, Fraction::fromEdu(2389)), Fraction(7, 12));
+    EXPECT_EQ(measure->calcSnappedGlobalPosition(2, Fraction::fromEdu(2389)), Fraction::fromEdu(2389));
+}
+
+TEST(MeasureTest, SnappedGlobalPositionInIndependentTime)
+{
+    using Fraction = musx::util::Fraction;
+
+    auto xml = loadSnapPositionXml();
+    // Staff 2 counts 5 quarters in the time of staff 1's 4.
+    insertSnapPositionXml(xml, "<staffSpec cmper=\"2\">", "</staffSpec>", "<floatTime/>");
+    insertSnapPositionXml(xml, "<details>", "</details>",
+        "<floats cmper1=\"2\" cmper2=\"1\"><beats>5</beats><divBeat>1024</divBeat><hasTime/></floats>");
+
+    const auto doc = createSnapPositionDocument(xml);
+    const auto measure = doc->getOthers()->get<others::Measure>(SCORE_PARTID, 1);
+    ASSERT_TRUE(measure);
+    ASSERT_EQ(measure->calcTimeStretch(2), Fraction(4, 5));
+    // staff 2's own second triplet note
+    EXPECT_EQ(measure->calcSnappedGlobalPosition(2, Fraction::fromEdu(1365)), Fraction(1, 3) * Fraction(4, 5));
+    // staff 1's note at 2389 1/3 is at 2986 2/3 in staff 2's time
+    EXPECT_EQ(measure->calcSnappedGlobalPosition(2, Fraction::fromEdu(2987)), Fraction(7, 12));
+    EXPECT_EQ(measure->calcSnappedGlobalPosition(2, Fraction::fromEdu(2389)), Fraction::fromEdu(2389) * Fraction(4, 5));
+}

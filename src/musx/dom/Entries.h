@@ -204,6 +204,8 @@ public:
     /// @return If an entry lies within the matching tolerance of @p location,
     ///         returns the entry position. Otherwise returns @p location unchanged.
     ///         If @p location is zero, zero is alwsy returned.
+    /// @note The position stays in the staff's time and only this staff's entries are considered. For a global position that
+    ///       also considers the instrument's other staves, use #others::Measure::calcSnappedGlobalPosition.
     util::Fraction snapLocationToEntryOrKeep(util::Fraction location, bool findExact = true) const;
 
     /// @brief Calculates the minimum legacy pickup spacer, if any.

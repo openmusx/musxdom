@@ -1437,6 +1437,23 @@ public:
         return calcDuration() / calcDuration(forStaff);
     }
 
+    /// @brief Converts a position in a staff's time to a global position in this measure, snapping it to an entry if possible.
+    ///
+    /// Finale stores a position as a whole number of Edus, but an entry in a tuplet can start between two of them. A position
+    /// within one Edu of a non-grace entry on @p staffId is therefore taken to be that entry's exact position. If the staff has
+    /// no such entry, the other staves of its instrument are searched, each in its own time, and the nearest entry within one
+    /// Edu is used. The staves of the instrument are those in the score (see #Document::getInstruments), including when this
+    /// measure was requested for a linked part.
+    ///
+    /// To snap to one staff's entries and stay in that staff's time, use #details::GFrameHoldContext::snapLocationToEntryOrKeep.
+    /// To convert without snapping, multiply by #calcTimeStretch.
+    /// @param staffId The staff whose time @p staffPosition is in.
+    /// @param staffPosition The position within the measure, in the staff's time.
+    /// @return The global position of the entry found. If there is none, @p staffPosition converted to global time. Zero is
+    /// always returned as zero.
+    /// @throws std::logic_error if the document's instrument map is needed before it has been constructed.
+    [[nodiscard]] util::Fraction calcSnappedGlobalPosition(StaffCmper staffId, util::Fraction staffPosition) const;
+
     /// @brief Checks that score measure cmpers are sequential, starting with 1.
     static void checkMeasureCmperSequence(const DocumentPtr& document);
 
