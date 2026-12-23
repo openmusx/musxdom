@@ -775,6 +775,7 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcPolicyVoicingIncl
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>If an entry lies within the matching tolerance of <code class="param">location</code>, returns the entry position. Otherwise returns <code class="param">location</code> unchanged. If <code class="param">location</code> is zero, zero is alwsy returned. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>The position stays in the staff's time and only this staff's entries are considered. For a global position that also considers the instrument's other staves, use #others::Measure::calcSnappedGlobalPosition. </dd></dl>
 
 </div>
 </div>

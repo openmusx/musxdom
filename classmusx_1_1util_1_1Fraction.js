@@ -5,6 +5,7 @@ var classmusx_1_1util_1_1Fraction =
     [ "abs", "classmusx_1_1util_1_1Fraction.html#a848234ceadb9f10f10ed314b2d450dd9", null ],
     [ "calcEduDuration", "classmusx_1_1util_1_1Fraction.html#a7e647ecefdfbf2a02b25d16467393f3a", null ],
     [ "denominator", "classmusx_1_1util_1_1Fraction.html#a40e9fc0ad4a437eb1fdcc450021943de", null ],
+    [ "isWithinOneEdu", "classmusx_1_1util_1_1Fraction.html#a11a66514d89630fb68948855032532e6", null ],
     [ "numerator", "classmusx_1_1util_1_1Fraction.html#a19f5a89536f40e005c9fbc112143eb5f", null ],
     [ "operator bool", "classmusx_1_1util_1_1Fraction.html#a405d4376622c66e4b0391838222bf815", null ],
     [ "operator!=", "classmusx_1_1util_1_1Fraction.html#adae152da7f042ba42251b99979f74310", null ],

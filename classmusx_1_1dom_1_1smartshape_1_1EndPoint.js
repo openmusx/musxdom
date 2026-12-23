@@ -6,6 +6,7 @@ var classmusx_1_1dom_1_1smartshape_1_1EndPoint =
     [ "calcIsValid", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#ab5e145bf9b29cd720f41f226326b071f", null ],
     [ "calcMeasure", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#a375e6f7453ef08857a79ac90bd0f6700", null ],
     [ "calcPosition", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#a323e31a14fcd66725881171714e04cf4", null ],
+    [ "calcSnappedGlobalPosition", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#aa72048ebc86da76dd0c03f7fc9026d4a", null ],
     [ "calcStaff", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#a2c8b73811eaa3935e2bac58fea34d7f1", null ],
     [ "compareMetricPosition", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#a347640f292abaa7ead07973429b082eb", null ],
     [ "ContainedClassBase", "classmusx_1_1dom_1_1smartshape_1_1EndPoint.html#a3e1b557e7c6827ba497c48cad3022f95", null ],

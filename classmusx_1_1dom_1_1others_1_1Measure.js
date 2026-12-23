@@ -45,6 +45,7 @@ var classmusx_1_1dom_1_1others_1_1Measure =
     [ "calcMinLegacyPickupSpacer", "classmusx_1_1dom_1_1others_1_1Measure.html#a53580a7769b31e9aa51fee60790865c4", null ],
     [ "calcMinLegacyPickupSpacer", "classmusx_1_1dom_1_1others_1_1Measure.html#a7292509dd15a52901b8b7e27b1c0fa1e", null ],
     [ "calcShouldShowFullNames", "classmusx_1_1dom_1_1others_1_1Measure.html#a9ff1882e9350038250970527105eebc1", null ],
+    [ "calcSnappedGlobalPosition", "classmusx_1_1dom_1_1others_1_1Measure.html#a039d55fc6759425c2ffb3aad0732242b", null ],
     [ "calcSpacing", "classmusx_1_1dom_1_1others_1_1Measure.html#a1cb7eb5091039098364cfdfe50ec22e2", null ],
     [ "calcTimeStretch", "classmusx_1_1dom_1_1others_1_1Measure.html#af967a7eb6a48dbd1c5515884e593382f", null ],
     [ "createDisplayTimeSignature", "classmusx_1_1dom_1_1others_1_1Measure.html#af87c40eb79db6e09ac99b05c46e8bedb", null ],

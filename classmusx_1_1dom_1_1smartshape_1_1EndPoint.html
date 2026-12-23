@@ -124,9 +124,10 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcIsValid</b> () co
 <tr class="memitem:a323e31a14fcd66725881171714e04cf4" id="r_a323e31a14fcd66725881171714e04cf4"><td class="memItemLeft" align="right" valign="top"><a id="a323e31a14fcd66725881171714e04cf4" name="a323e31a14fcd66725881171714e04cf4"></a>
 <a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><b>calcPosition</b> () const</td></tr>
 <tr class="memdesc:a323e31a14fcd66725881171714e04cf4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the staff-level position of the endpoint within its measure, based on whether it is measure- or entry-attached. <br /></td></tr>
-<tr class="memitem:a00d74b5dfaf87ddf5cd91b0d34922332" id="r_a00d74b5dfaf87ddf5cd91b0d34922332"><td class="memItemLeft" align="right" valign="top"><a id="a00d74b5dfaf87ddf5cd91b0d34922332" name="a00d74b5dfaf87ddf5cd91b0d34922332"></a>
-<a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><b>calcGlobalPosition</b> () const</td></tr>
-<tr class="memdesc:a00d74b5dfaf87ddf5cd91b0d34922332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the global position of the endpoint within its measure, based on whether it is measure- or entry-attached. <br /></td></tr>
+<tr class="memitem:a00d74b5dfaf87ddf5cd91b0d34922332" id="r_a00d74b5dfaf87ddf5cd91b0d34922332"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00d74b5dfaf87ddf5cd91b0d34922332">calcGlobalPosition</a> () const</td></tr>
+<tr class="memdesc:a00d74b5dfaf87ddf5cd91b0d34922332"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the global position of the endpoint within its measure, based on whether it is measure- or entry-attached.  <br /></td></tr>
+<tr class="memitem:aa72048ebc86da76dd0c03f7fc9026d4a" id="r_aa72048ebc86da76dd0c03f7fc9026d4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa72048ebc86da76dd0c03f7fc9026d4a">calcSnappedGlobalPosition</a> () const</td></tr>
+<tr class="memdesc:aa72048ebc86da76dd0c03f7fc9026d4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the global position of the endpoint within its measure, snapping a measure-attached endpoint to an entry if possible.  <br /></td></tr>
 <tr class="memitem:a347640f292abaa7ead07973429b082eb" id="r_a347640f292abaa7ead07973429b082eb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a347640f292abaa7ead07973429b082eb">compareMetricPosition</a> (const <a class="el" href="classmusx_1_1dom_1_1smartshape_1_1EndPoint.html">EndPoint</a> &amp;other) const</td></tr>
 <tr class="memdesc:a347640f292abaa7ead07973429b082eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compares the metric position of two endpoints.  <br /></td></tr>
 <tr class="memitem:a51adf348efb78ee6dca1f3137a4fe6aa" id="r_a51adf348efb78ee6dca1f3137a4fe6aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1dom_1_1EntryInfoPtr.html">EntryInfoPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51adf348efb78ee6dca1f3137a4fe6aa">calcAssociatedEntry</a> (bool findExact=false) const</td></tr>
@@ -278,6 +279,34 @@ Additional Inherited Members</h2></td></tr>
 
 </div>
 </div>
+<a id="a00d74b5dfaf87ddf5cd91b0d34922332" name="a00d74b5dfaf87ddf5cd91b0d34922332"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a00d74b5dfaf87ddf5cd91b0d34922332">&#9670;&#160;</a></span>calcGlobalPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a> musx::dom::smartshape::EndPoint::calcGlobalPosition </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculates the global position of the endpoint within its measure, based on whether it is measure- or entry-attached. </p>
+<dl class="section note"><dt>Note</dt><dd>A measure-attached endpoint's position is the stored one. Use <a class="el" href="#aa72048ebc86da76dd0c03f7fc9026d4a" title="Calculates the global position of the endpoint within its measure, snapping a measure-attached endpoi...">calcSnappedGlobalPosition</a> to resolve it to an entry. </dd></dl>
+
+</div>
+</div>
 <a id="a375e6f7453ef08857a79ac90bd0f6700" name="a375e6f7453ef08857a79ac90bd0f6700"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a375e6f7453ef08857a79ac90bd0f6700">&#9670;&#160;</a></span>calcMeasure()</h2>
 
@@ -303,6 +332,34 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Calculates the measure the endpoint is in. </p>
 <p>An entry-attached endpoint is in its entry's measure, even when <a class="el" href="#ab3c0f43eb609192c74450412f5397d78" title="Measure ID (xml node is &lt;meas&gt;).">measId</a> disagrees; any other endpoint is in <a class="el" href="#ab3c0f43eb609192c74450412f5397d78" title="Measure ID (xml node is &lt;meas&gt;).">measId</a>. Prefer this over reading <a class="el" href="#ab3c0f43eb609192c74450412f5397d78" title="Measure ID (xml node is &lt;meas&gt;).">measId</a>, with the same exception as <a class="el" href="#a2c8b73811eaa3935e2bac58fea34d7f1" title="Calculates the staff the endpoint is on.">calcStaff</a>. </p>
+
+</div>
+</div>
+<a id="aa72048ebc86da76dd0c03f7fc9026d4a" name="aa72048ebc86da76dd0c03f7fc9026d4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa72048ebc86da76dd0c03f7fc9026d4a">&#9670;&#160;</a></span>calcSnappedGlobalPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a> musx::dom::smartshape::EndPoint::calcSnappedGlobalPosition </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculates the global position of the endpoint within its measure, snapping a measure-attached endpoint to an entry if possible. </p>
+<p>A measure-attached endpoint is resolved by #others::Measure::calcSnappedGlobalPosition. In every other case, including when the endpoint's measure does not exist, the result is that of <a class="el" href="#a00d74b5dfaf87ddf5cd91b0d34922332" title="Calculates the global position of the endpoint within its measure, based on whether it is measure- or...">calcGlobalPosition</a>. </p>
 
 </div>
 </div>

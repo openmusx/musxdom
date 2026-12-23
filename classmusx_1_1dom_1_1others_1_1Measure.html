@@ -205,6 +205,8 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>calcShouldShowFullNam
 <tr class="memdesc:af6e8697edb86a1f56d4de30a1c153814"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a horizontal offset from the measure's left edge to an integral <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> position in a staff's time.  <br /></td></tr>
 <tr class="memitem:af967a7eb6a48dbd1c5515884e593382f" id="r_af967a7eb6a48dbd1c5515884e593382f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af967a7eb6a48dbd1c5515884e593382f">calcTimeStretch</a> (<a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> forStaff) const</td></tr>
 <tr class="memdesc:af967a7eb6a48dbd1c5515884e593382f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the time stretch. This is the value by which independent time edus are multiplied to get global edus.  <br /></td></tr>
+<tr class="memitem:a039d55fc6759425c2ffb3aad0732242b" id="r_a039d55fc6759425c2ffb3aad0732242b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a039d55fc6759425c2ffb3aad0732242b">calcSnappedGlobalPosition</a> (<a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> staffId, <a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a> staffPosition) const</td></tr>
+<tr class="memdesc:a039d55fc6759425c2ffb3aad0732242b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Converts a position in a staff's time to a global position in this measure, snapping it to an entry if possible.  <br /></td></tr>
 <tr class="memitem:ad7144b217c5a024572f4965545a4f79e" id="r_ad7144b217c5a024572f4965545a4f79e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad7144b217c5a024572f4965545a4f79e">integrityCheck</a> (const std::shared_ptr&lt; <a class="el" href="classmusx_1_1dom_1_1EnigmaBase.html#aafced670dd8a602bdb861337689f098f">EnigmaBase</a> &gt; &amp;ptrToThis) override</td></tr>
 <tr class="memdesc:ad7144b217c5a024572f4965545a4f79e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Performs a final consistency check after population.  <br /></td></tr>
 <tr class="inherit_header pub_methods_classmusx_1_1dom_1_1OthersBase"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_methods_classmusx_1_1dom_1_1OthersBase')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Public Member Functions inherited from <a class="el" href="classmusx_1_1dom_1_1OthersBase.html">musx::dom::OthersBase</a></td></tr>
@@ -861,6 +863,52 @@ Additional Inherited Members</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>The smallest legacy pickup spacer encountered in a layer for this measure and staff. Zero if none. </dd></dl>
+
+</div>
+</div>
+<a id="a039d55fc6759425c2ffb3aad0732242b" name="a039d55fc6759425c2ffb3aad0732242b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a039d55fc6759425c2ffb3aad0732242b">&#9670;&#160;</a></span>calcSnappedGlobalPosition()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a> musx::dom::others::Measure::calcSnappedGlobalPosition </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a></td>          <td class="paramname"><span class="paramname"><em>staffId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a></td>          <td class="paramname"><span class="paramname"><em>staffPosition</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Converts a position in a staff's time to a global position in this measure, snapping it to an entry if possible. </p>
+<p>Finale stores a position as a whole number of Edus, but an entry in a tuplet can start between two of them. A position within one <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> of a non-grace entry on <code class="param">staffId</code> is therefore taken to be that entry's exact position. If the staff has no such entry, the other staves of its instrument are searched, each in its own time, and the nearest entry within one <a class="el" href="namespacemusx_1_1dom.html#a4cd6856c83a6fc3f3b1c44ef02532c90" title="&quot;Enigma Durational Units&quot; value (1024 per quarter note)">Edu</a> is used. The staves of the instrument are those in the score (see #Document::getInstruments), including when this measure was requested for a linked part.</p>
+<p>To snap to one staff's entries and stay in that staff's time, use #details::GFrameHoldContext::snapLocationToEntryOrKeep. To convert without snapping, multiply by <a class="el" href="#af967a7eb6a48dbd1c5515884e593382f" title="Calculates the time stretch. This is the value by which independent time edus are multiplied to get g...">calcTimeStretch</a>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">staffId</td><td>The staff whose time <code class="param">staffPosition</code> is in. </td></tr>
+    <tr><td class="paramname">staffPosition</td><td>The position within the measure, in the staff's time. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The global position of the entry found. If there is none, <code class="param">staffPosition</code> converted to global time. Zero is always returned as zero. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::logic_error</td><td>if the document's instrument map is needed before it has been constructed. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
