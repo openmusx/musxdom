@@ -1106,3 +1106,38 @@ TEST(SmartShapes, BackwardShapes)
         EXPECT_EQ(smartShape->calcIsValid(), expected.valid) << "smart shape " << expected.shapeId;
     }
 }
+
+TEST(SmartShapes, SnappedGlobalPosition)
+{
+    using Fraction = musx::util::Fraction;
+
+    std::vector<char> enigmaXml;
+    musxtest::readFile(musxtest::getInputPath() / "tie_across_gap.enigmaxml", enigmaXml);
+    std::string xml(enigmaXml.begin(), enigmaXml.end());
+    const auto startPoint = [](const DocumentPtr& doc) {
+        const auto shape = doc->getOthers()->get<others::SmartShape>(SCORE_PARTID, 1);
+        return shape ? shape->startTermSeg->endPoint : nullptr;
+    };
+
+    {
+        // The triplet note starts at Edu 1706 2/3 and the measure-attached endpoint is stored at 1707.
+        const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(enigmaXml);
+        const auto endPoint = startPoint(doc);
+        ASSERT_TRUE(endPoint);
+        EXPECT_EQ(endPoint->calcGlobalPosition(), Fraction::fromEdu(1707));
+        EXPECT_EQ(endPoint->calcSnappedGlobalPosition(), Fraction(5, 12));
+    }
+    {
+        // An entry-attached endpoint is already at its entry.
+        const std::string storedEdu = "<edu>1707</edu>";
+        const auto pos = xml.find(storedEdu, xml.find("<smartShape cmper=\"1\">"));
+        ASSERT_NE(pos, std::string::npos);
+        xml.replace(pos, storedEdu.size(), "<entryNum>11</entryNum>");
+        const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(std::vector<char>(xml.begin(), xml.end()));
+        const auto endPoint = startPoint(doc);
+        ASSERT_TRUE(endPoint);
+        ASSERT_EQ(endPoint->entryNumber, 11);
+        EXPECT_EQ(endPoint->calcGlobalPosition(), Fraction(5, 12));
+        EXPECT_EQ(endPoint->calcSnappedGlobalPosition(), Fraction(5, 12));
+    }
+}

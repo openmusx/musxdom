@@ -250,6 +250,20 @@ util::Fraction smartshape::EndPoint::calcGlobalPosition() const
     return 0;
 }
 
+util::Fraction smartshape::EndPoint::calcSnappedGlobalPosition() const
+{
+    auto shapeParent = getParent<others::SmartShape>();
+    MUSX_ASSERT_IF(!shapeParent) {
+        throw std::logic_error("Unknown parent type for SmartShape::EndPoint.");
+    }
+    if (!entryNumber) {
+        if (const auto measure = getDocument()->getOthers()->get<others::Measure>(shapeParent->getRequestedPartId(), measId)) {
+            return measure->calcSnappedGlobalPosition(staffId, util::Fraction::fromEdu(eduPosition));
+        }
+    }
+    return calcGlobalPosition();
+}
+
 int smartshape::EndPoint::compareMetricPosition(const EndPoint& other) const
 {
     if (this->entryNumber != 0 && other.entryNumber != 0 && this->entryNumber == other.entryNumber) {

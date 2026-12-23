@@ -23,6 +23,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <exception>
+#include <optional>
 #include <string>
 #include <type_traits>
 #include <unordered_set>
@@ -501,6 +502,40 @@ util::Fraction Measure::calcMinLegacyPickupSpacer() const
     }
 
     return (std::max)(util::Fraction(0), result);
+}
+
+util::Fraction Measure::calcSnappedGlobalPosition(StaffCmper staffId, util::Fraction staffPosition) const
+{
+    if (staffPosition == 0) {
+        return 0;
+    }
+    // Entries are located in their own staff's time, so a position is matched in that time and converted afterwards.
+    const auto findEntry = [&](StaffCmper searchStaffId, util::Fraction searchPosition) -> EntryInfoPtr {
+        const auto gfHold = details::GFrameHoldContext(getDocument(), getRequestedPartId(), searchStaffId, getCmper());
+        return gfHold ? gfHold.calcNearestEntry(searchPosition, /*findExact*/ true) : EntryInfoPtr{};
+    };
+    if (const auto entryInfo = findEntry(staffId, staffPosition)) {
+        return entryInfo.calcGlobalElapsedDuration();
+    }
+    const auto storedPosition = staffPosition * calcTimeStretch(staffId);
+    auto result = storedPosition;
+    if (const auto* instrument = getDocument()->getInstruments().getInstrumentForStaff(staffId)) {
+        std::optional<util::Fraction> bestDistance;
+        for (const auto otherStaffId : instrument->getSequentialStaves()) {
+            if (otherStaffId == staffId) {
+                continue;
+            }
+            if (const auto entryInfo = findEntry(otherStaffId, storedPosition / calcTimeStretch(otherStaffId))) {
+                const auto entryPosition = entryInfo.calcGlobalElapsedDuration();
+                const auto distance = (entryPosition - storedPosition).abs();
+                if (!bestDistance || distance < *bestDistance) {
+                    bestDistance = distance;
+                    result = entryPosition;
+                }
+            }
+        }
+    }
+    return result;
 }
 
 util::Fraction Measure::calcDuration(const std::optional<StaffCmper>& forStaff) const

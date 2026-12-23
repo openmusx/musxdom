@@ -180,6 +180,17 @@ public:
     }
 
     /**
+     * @brief Returns whether this value and @p other differ by no more than one Edu.
+     *
+     * Finale stores a position as a whole number of Edus, so a stored position can differ by less than one Edu from
+     * the exact position it stands for.
+     * @param other The value to compare with.
+     */
+    [[nodiscard]]
+    constexpr bool isWithinOneEdu(const Fraction& other) const
+    { return (*this - other).abs() <= fromEdu(1); }
+
+    /**
      * @brief Converts the fraction to floating point double.
      */
     [[nodiscard]]
