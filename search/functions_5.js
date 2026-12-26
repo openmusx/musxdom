@@ -46,7 +46,8 @@ var searchData=
   ['fretinstrument_43',['FretInstrument',['../classmusx_1_1dom_1_1others_1_1FretInstrument.html#ae923130111aab0502e86ac8ed7fa9519',1,'musx::dom::others::FretInstrument']]],
   ['fromedu_44',['fromEdu',['../classmusx_1_1util_1_1Fraction.html#a6b0c43a6ff364c44a37edc240c229281',1,'musx::util::Fraction']]],
   ['fromentrynumber_45',['fromEntryNumber',['../classmusx_1_1dom_1_1EntryInfoPtr.html#a2b8b400300cafe8e989285b0a96fea8a',1,'musx::dom::EntryInfoPtr']]],
-  ['fromnoteinfo_46',['fromNoteInfo',['../classmusx_1_1dom_1_1details_1_1TieAlterBase.html#a6c27ad99d5bcab254c21716a3594fe5b',1,'musx::dom::details::TieAlterBase']]],
-  ['frompercent_47',['fromPercent',['../classmusx_1_1util_1_1Fraction.html#a2154d703070b963f95896a11df847148',1,'musx::util::Fraction']]],
-  ['fromu8_48',['fromU8',['../classmusx_1_1util_1_1EnigmaString.html#a13ea76fa4dcd68196d8a3a973da01d9e',1,'musx::util::EnigmaString']]]
+  ['frommaxedu_46',['fromMaxEdu',['../classmusx_1_1util_1_1Fraction.html#a18ef90eab27200752524ea202da0d3c1',1,'musx::util::Fraction']]],
+  ['fromnoteinfo_47',['fromNoteInfo',['../classmusx_1_1dom_1_1details_1_1TieAlterBase.html#a6c27ad99d5bcab254c21716a3594fe5b',1,'musx::dom::details::TieAlterBase']]],
+  ['frompercent_48',['fromPercent',['../classmusx_1_1util_1_1Fraction.html#a2154d703070b963f95896a11df847148',1,'musx::util::Fraction']]],
+  ['fromu8_49',['fromU8',['../classmusx_1_1util_1_1EnigmaString.html#a13ea76fa4dcd68196d8a3a973da01d9e',1,'musx::util::EnigmaString']]]
 ];
