@@ -1945,6 +1945,30 @@ std::optional<Cmper> importCategoryStaffListInto(const DocumentPtr& target, cons
     return cmper;
 }
 
+// ****************
+// ***** Page *****
+// ****************
+
+/// Multiplies before dividing, because the product of a whole-EVPU length and the numerator is exact.
+static EvpuFloat calcScaledLength(EvpuFloat length, const util::Fraction& scaling)
+{
+    return length * scaling.numerator() / scaling.denominator();
+}
+
+Page::DrawnFormat Page::calcDrawnFormat() const
+{
+    const auto scaling = holdMargins ? util::Fraction(1) : calcPageScaling();
+    // The top and right margins are stored with their signs reversed.
+    return {
+        calcScaledLength(width, scaling),
+        calcScaledLength(height, scaling),
+        calcScaledLength(-margTop, scaling),
+        calcScaledLength(margLeft, scaling),
+        calcScaledLength(margBottom, scaling),
+        calcScaledLength(-margRight, scaling),
+    };
+}
+
 // ***********************
 // ***** StaffSystem *****
 // ***********************
@@ -1964,6 +1988,24 @@ util::Fraction StaffSystem::calcEffectiveScaling() const
     auto result = calcSystemScaling();
     if (auto page = getPage()) {
         result *= page->calcPageScaling();
+    }
+    return result;
+}
+
+std::optional<StaffSystem::DrawnMargins> StaffSystem::calcDrawnHorizontalMargins() const
+{
+    const auto page = getPage();
+    if (!page) {
+        return std::nullopt;
+    }
+    const auto pageScaling = page->calcPageScaling();
+    // The right margin is stored with its sign reversed.
+    DrawnMargins result{ calcScaledLength(left, pageScaling), calcScaledLength(-right, pageScaling) };
+    if (!holdMargins) {
+        const auto pageFormat = page->calcDrawnFormat();
+        const EvpuFloat pageRightMarginX = pageFormat.width - pageFormat.marginRight;
+        const EvpuFloat systemRightX = calcScaledLength(pageRightMarginX - result.right, calcSystemScaling());
+        result.right = pageRightMarginX - systemRightX;
     }
     return result;
 }

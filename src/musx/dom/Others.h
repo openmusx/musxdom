@@ -23,6 +23,7 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <tuple>
@@ -2035,6 +2036,25 @@ public:
     util::Fraction calcPageScaling() const
     { return util::Fraction::fromPercent(percent); }
 
+    /// @struct DrawnFormat
+    /// @brief The size and margins of a page as drawn, in fractional @ref EvpuFloat.
+    /// Every margin is the distance inward from its edge of the drawn page.
+    struct DrawnFormat
+    {
+        EvpuFloat width{};          ///< Width of the drawn page.
+        EvpuFloat height{};         ///< Height of the drawn page.
+        EvpuFloat marginTop{};      ///< Distance from the top edge to the top margin.
+        EvpuFloat marginLeft{};     ///< Distance from the left edge to the left margin.
+        EvpuFloat marginBottom{};   ///< Distance from the bottom edge to the bottom margin.
+        EvpuFloat marginRight{};    ///< Distance from the right edge to the right margin.
+    };
+
+    /// @brief Calculates the page's size and margins as drawn.
+    ///
+    /// If #holdMargins is true, they are the stored values. Otherwise they are the stored values
+    /// multiplied by #calcPageScaling.
+    DrawnFormat calcDrawnFormat() const;
+
     constexpr static std::string_view XmlNodeName = "pageSpec"; ///< The XML node name for this type.
     static const xml::XmlElementArray<Page>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
 };
@@ -3116,6 +3136,27 @@ public:
 
     /// @brief Calculates the effective scaling on this system, taking into account page scaling.
     util::Fraction calcEffectiveScaling() const;
+
+    /// @struct DrawnMargins
+    /// @brief The horizontal margins of a system as drawn, in fractional @ref EvpuFloat.
+    /// Each is the distance inward from the corresponding page margin.
+    struct DrawnMargins
+    {
+        EvpuFloat left{};           ///< Distance from the left page margin to the left edge of the system.
+        EvpuFloat right{};          ///< Distance from the right edge of the system to the right page margin.
+    };
+
+    /// @brief Calculates the system's left and right margins as drawn.
+    ///
+    /// The left margin is always the stored margin multiplied by the page scaling.
+    ///
+    /// The right margin depends on #holdMargins:
+    /// - If true, it is also the stored margin multiplied by the page scaling.
+    /// - If false, that value only locates the right edge of the unreduced system. The distance from
+    ///   the left edge of the page to that point is multiplied by #calcSystemScaling to give the right
+    ///   edge as drawn, and the margin is the distance from there to the right page margin.
+    /// @return The margins, or std::nullopt if #getPage returns nullptr.
+    std::optional<DrawnMargins> calcDrawnHorizontalMargins() const;
 
     /// @brief Calculates the maximum and minimum staff scaling values for this system by searching each staff
     /// for individual staff scaling.
