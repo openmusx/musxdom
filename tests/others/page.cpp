@@ -444,3 +444,61 @@ TEST(PageTest, SystemIndexContinuesPastUnresolvedPage)
     EXPECT_EQ(secondSystem->getCmper(), kSecondSystemId);
     EXPECT_EQ(secondSystem->pageId, kSecondPageId);
 }
+
+TEST(PageTest, CalcDrawnFormat)
+{
+    constexpr static musxtest::string_view xml = R"xml(
+<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <pageSpec cmper="1">
+      <height>3000</height>
+      <width>2000</width>
+      <percent>80</percent>
+      <firstSystem>-1</firstSystem>
+      <scaleContentOnly/>
+      <margTop>-100</margTop>
+      <margLeft>200</margLeft>
+      <margBottom>300</margBottom>
+      <margRight>-400</margRight>
+    </pageSpec>
+    <pageSpec cmper="2">
+      <height>3000</height>
+      <width>2000</width>
+      <percent>80</percent>
+      <firstSystem>-1</firstSystem>
+      <margTop>-100</margTop>
+      <margLeft>200</margLeft>
+      <margBottom>300</margBottom>
+      <margRight>-400</margRight>
+    </pageSpec>
+    <pageSpec cmper="3">
+      <height>3000</height>
+      <width>2000</width>
+      <percent>100</percent>
+      <firstSystem>-1</firstSystem>
+      <margTop>-100</margTop>
+      <margLeft>200</margLeft>
+      <margBottom>300</margBottom>
+      <margRight>-400</margRight>
+    </pageSpec>
+  </others>
+</finale>
+)xml";
+    auto doc = musx::factory::DocumentFactory::create<musx::xml::rapidxml::Document>(xml);
+    const auto expectFormat = [&](PageCmper pageId, double scaling) {
+        SCOPED_TRACE(pageId);
+        const auto page = doc->getOthers()->get<others::Page>(SCORE_PARTID, pageId);
+        ASSERT_TRUE(page);
+        const auto format = page->calcDrawnFormat();
+        EXPECT_DOUBLE_EQ(format.width, 2000 * scaling);
+        EXPECT_DOUBLE_EQ(format.height, 3000 * scaling);
+        EXPECT_DOUBLE_EQ(format.marginTop, 100 * scaling);
+        EXPECT_DOUBLE_EQ(format.marginLeft, 200 * scaling);
+        EXPECT_DOUBLE_EQ(format.marginBottom, 300 * scaling);
+        EXPECT_DOUBLE_EQ(format.marginRight, 400 * scaling);
+    };
+    expectFormat(1, 1.0); // held
+    expectFormat(2, 0.8); // not held
+    expectFormat(3, 1.0); // not held, but not reduced either
+}
