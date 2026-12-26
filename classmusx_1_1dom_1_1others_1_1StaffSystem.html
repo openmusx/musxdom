@@ -112,6 +112,11 @@ $(function(){initNavTree('classmusx_1_1dom_1_1others_1_1StaffSystem.html','','cl
   </map>
 </div></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:DrawnMargins" id="r_DrawnMargins"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmusx_1_1dom_1_1others_1_1StaffSystem_1_1DrawnMargins.html">DrawnMargins</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The horizontal margins of a system as drawn, in fractional <a class="el" href="namespacemusx_1_1dom.html#ac0adb7fad78281ce16d69ec58e87c794">EvpuFloat</a>. Each is the distance inward from the corresponding page margin.  <a href="structmusx_1_1dom_1_1others_1_1StaffSystem_1_1DrawnMargins.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2379e9502bd46ef93a559ee15a8e8440" id="r_a2379e9502bd46ef93a559ee15a8e8440"><td class="memItemLeft" align="right" valign="top"><a id="a2379e9502bd46ef93a559ee15a8e8440" name="a2379e9502bd46ef93a559ee15a8e8440"></a>
@@ -132,6 +137,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a27be821d045e9eea38e8f1471321ed10" id="r_a27be821d045e9eea38e8f1471321ed10"><td class="memItemLeft" align="right" valign="top"><a id="a27be821d045e9eea38e8f1471321ed10" name="a27be821d045e9eea38e8f1471321ed10"></a>
 <a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>&#160;</td><td class="memItemRight" valign="bottom"><b>calcEffectiveScaling</b> () const</td></tr>
 <tr class="memdesc:a27be821d045e9eea38e8f1471321ed10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the effective scaling on this system, taking into account page scaling. <br /></td></tr>
+<tr class="memitem:ac6193574fcd7b8d82ba28f8552705649" id="r_ac6193574fcd7b8d82ba28f8552705649"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structmusx_1_1dom_1_1others_1_1StaffSystem_1_1DrawnMargins.html">DrawnMargins</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6193574fcd7b8d82ba28f8552705649">calcDrawnHorizontalMargins</a> () const</td></tr>
+<tr class="memdesc:ac6193574fcd7b8d82ba28f8552705649"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the system's left and right margins as drawn.  <br /></td></tr>
 <tr class="memitem:a7c389946c1c3da2aad1ee0f41066d5f2" id="r_a7c389946c1c3da2aad1ee0f41066d5f2"><td class="memItemLeft" align="right" valign="top">std::pair&lt; <a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a>, <a class="el" href="classmusx_1_1util_1_1Fraction.html">util::Fraction</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c389946c1c3da2aad1ee0f41066d5f2">calcMinMaxStaffSizes</a> () const</td></tr>
 <tr class="memdesc:a7c389946c1c3da2aad1ee0f41066d5f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the maximum and minimum staff scaling values for this system by searching each staff for individual staff scaling.  <br /></td></tr>
 <tr class="memitem:a7e37b5ba98bd7a500b6f489fcf8772ec" id="r_a7e37b5ba98bd7a500b6f489fcf8772ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e37b5ba98bd7a500b6f489fcf8772ec">integrityCheck</a> (const std::shared_ptr&lt; <a class="el" href="classmusx_1_1dom_1_1EnigmaBase.html#aafced670dd8a602bdb861337689f098f">EnigmaBase</a> &gt; &amp;ptrToThis) override</td></tr>
@@ -282,6 +289,31 @@ Additional Inherited Members</h2></td></tr>
 <div class="textblock"><p>Represents the attributes of a staff system in the page layout. </p>
 <p>This class is identified by the XML node name "staffSystemSpec". </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ac6193574fcd7b8d82ba28f8552705649" name="ac6193574fcd7b8d82ba28f8552705649"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6193574fcd7b8d82ba28f8552705649">&#9670;&#160;</a></span>calcDrawnHorizontalMargins()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structmusx_1_1dom_1_1others_1_1StaffSystem_1_1DrawnMargins.html">StaffSystem::DrawnMargins</a> &gt; musx::dom::others::StaffSystem::calcDrawnHorizontalMargins </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calculates the system's left and right margins as drawn. </p>
+<p>The left margin is always the stored margin multiplied by the page scaling.</p>
+<p>The right margin depends on <a class="el" href="#a5514179abffe777cf4e682ec7bf4f94b" title="&quot;Hold Margins&quot; (xml node is &lt;scaleContentOnly&gt;)">holdMargins</a>:</p><ul>
+<li>If true, it is also the stored margin multiplied by the page scaling.</li>
+<li>If false, that value only locates the right edge of the unreduced system. The distance from the left edge of the page to that point is multiplied by <a class="el" href="#a0a69cd425e0dde3521710a337c3e6783" title="Calculate the system scaling.">calcSystemScaling</a> to give the right edge as drawn, and the margin is the distance from there to the right page margin. <dl class="section return"><dt>Returns</dt><dd>The margins, or std::nullopt if <a class="el" href="#add8d95778750e13767c6337044ebdafa" title="Gets the page this system is on, or nullptr if the page layout is unavailable.">getPage</a> returns nullptr. </dd></dl>
+</li>
+</ul>
+
+</div>
+</div>
 <a id="a7c389946c1c3da2aad1ee0f41066d5f2" name="a7c389946c1c3da2aad1ee0f41066d5f2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7c389946c1c3da2aad1ee0f41066d5f2">&#9670;&#160;</a></span>calcMinMaxStaffSizes()</h2>
 

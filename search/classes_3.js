@@ -17,6 +17,8 @@ var searchData=
   ['documentfactory_14',['DocumentFactory',['../classmusx_1_1factory_1_1DocumentFactory.html',1,'musx::factory']]],
   ['dotalterations_15',['DotAlterations',['../classmusx_1_1dom_1_1details_1_1DotAlterations.html',1,'musx::dom::details']]],
   ['drawchar_16',['DrawChar',['../structmusx_1_1dom_1_1ShapeDefInstruction_1_1DrawChar.html',1,'musx::dom::ShapeDefInstruction::DrawChar'],['../structmusx_1_1util_1_1ShapeDefInstruction_1_1DrawChar.html',1,'musx::util::ShapeDefInstruction::DrawChar']]],
-  ['drumstaff_17',['DrumStaff',['../classmusx_1_1dom_1_1others_1_1DrumStaff.html',1,'musx::dom::others']]],
-  ['drumstaffstyle_18',['DrumStaffStyle',['../classmusx_1_1dom_1_1others_1_1DrumStaffStyle.html',1,'musx::dom::others']]]
+  ['drawnformat_17',['DrawnFormat',['../structmusx_1_1dom_1_1others_1_1Page_1_1DrawnFormat.html',1,'musx::dom::others::Page']]],
+  ['drawnmargins_18',['DrawnMargins',['../structmusx_1_1dom_1_1others_1_1StaffSystem_1_1DrawnMargins.html',1,'musx::dom::others::StaffSystem']]],
+  ['drumstaff_19',['DrumStaff',['../classmusx_1_1dom_1_1others_1_1DrumStaff.html',1,'musx::dom::others']]],
+  ['drumstaffstyle_20',['DrumStaffStyle',['../classmusx_1_1dom_1_1others_1_1DrumStaffStyle.html',1,'musx::dom::others']]]
 ];

@@ -1,5 +1,9 @@
 var NAVTREEINDEX27 =
 {
+"classmusx_1_1dom_1_1others_1_1TextBlock.html#afaaee136aeca861afd7196a00498d6df":[2,0,1,0,1,77,7],
+"classmusx_1_1dom_1_1others_1_1TextBlock.html#afc7936cb2a20d22c2fb86626281948c0":[1,0,1,0,1,77,16],
+"classmusx_1_1dom_1_1others_1_1TextBlock.html#afc7936cb2a20d22c2fb86626281948c0":[2,0,1,0,1,77,16],
+"classmusx_1_1dom_1_1others_1_1TextBlock.html#afe72246ff14c5ca09fb78f47a1c9900d":[1,0,1,0,1,77,22],
 "classmusx_1_1dom_1_1others_1_1TextBlock.html#afe72246ff14c5ca09fb78f47a1c9900d":[2,0,1,0,1,77,22],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html":[1,0,1,0,1,78],
 "classmusx_1_1dom_1_1others_1_1TextExpressionDef.html":[2,0,1,0,1,78],
@@ -245,9 +249,5 @@ var NAVTREEINDEX27 =
 "classmusx_1_1dom_1_1texts_1_1FileInfoText.html#a4813709e7777d0f98f6d746116fd8600":[2,0,1,0,2,0,2],
 "classmusx_1_1dom_1_1texts_1_1FileInfoText.html#a7e93e0409cafac7d9486eec0cae8db02":[1,0,1,0,2,0,3],
 "classmusx_1_1dom_1_1texts_1_1FileInfoText.html#a7e93e0409cafac7d9486eec0cae8db02":[2,0,1,0,2,0,3],
-"classmusx_1_1dom_1_1texts_1_1FileInfoText.html#aa6e25b12fcac3b717a33210c3df0447f":[1,0,1,0,2,0,1],
-"classmusx_1_1dom_1_1texts_1_1FileInfoText.html#aa6e25b12fcac3b717a33210c3df0447f":[2,0,1,0,2,0,1],
-"classmusx_1_1dom_1_1texts_1_1LyricsChorus.html":[1,0,1,0,2,3],
-"classmusx_1_1dom_1_1texts_1_1LyricsChorus.html":[2,0,1,0,2,3],
-"classmusx_1_1dom_1_1texts_1_1LyricsSection.html":[1,0,1,0,2,4]
+"classmusx_1_1dom_1_1texts_1_1FileInfoText.html#aa6e25b12fcac3b717a33210c3df0447f":[1,0,1,0,2,0,1]
 };

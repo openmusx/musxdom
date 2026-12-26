@@ -1,5 +1,9 @@
 var NAVTREEINDEX31 =
 {
+"namespacemusic__theory.html#aaf657cfd2d18ef5386cc35a5d1283ea4":[1,0,0,14],
+"namespacemusic__theory.html#ab35adc6b33ebe9aa9f6606f04216c1d5":[1,0,0,22],
+"namespacemusic__theory.html#acb68e55d250cfd1ba7a7d5ca0bcbb869":[1,0,0,4],
+"namespacemusic__theory.html#acca84f587bc2b11d1a42cfb98a869ed4":[1,0,0,18],
 "namespacemusic__theory.html#acf8c49a568a6a6043714a796c4de89e4":[1,0,0,5],
 "namespacemusic__theory.html#ad044685489c9b3d008be12762a490463":[1,0,0,15],
 "namespacemusic__theory.html#af0e72207b9ce2605cdf0bae1e2176ef1":[1,0,0,20],
@@ -245,9 +249,5 @@ var NAVTREEINDEX31 =
 "namespacemusx_1_1dom_1_1others.html#a0011ef89c1f8c2154d6d1a5de94f7c2ca93be409ac7c9c027ce0a4b75b532bd00":[1,0,1,0,1,104,2],
 "namespacemusx_1_1dom_1_1others.html#a0011ef89c1f8c2154d6d1a5de94f7c2cab1bd9fa27efd0a1bee5095b30adaf958":[1,0,1,0,1,104,4],
 "namespacemusx_1_1dom_1_1others.html#a0011ef89c1f8c2154d6d1a5de94f7c2cacbebfa21dbe8e87e788d94a76f073807":[1,0,1,0,1,104,5],
-"namespacemusx_1_1dom_1_1others.html#a0011ef89c1f8c2154d6d1a5de94f7c2cacd8d64cdb20ce5679ebe747747c3cc4c":[1,0,1,0,1,104,1],
-"namespacemusx_1_1dom_1_1others.html#a0011ef89c1f8c2154d6d1a5de94f7c2cadc8ea808f0be554472d0f923e5d81f6e":[1,0,1,0,1,104,3],
-"namespacemusx_1_1dom_1_1others.html#a023ae0114cd3ab43481656c49ef69371":[1,0,1,0,1,107],
-"namespacemusx_1_1dom_1_1others.html#a023ae0114cd3ab43481656c49ef69371a17a026eb256d96a5d552b198c50dd42d":[1,0,1,0,1,107,8],
-"namespacemusx_1_1dom_1_1others.html#a023ae0114cd3ab43481656c49ef69371a6d110e8e8a97bf03ffaac649605e4ff5":[1,0,1,0,1,107,5]
+"namespacemusx_1_1dom_1_1others.html#a0011ef89c1f8c2154d6d1a5de94f7c2cacd8d64cdb20ce5679ebe747747c3cc4c":[1,0,1,0,1,104,1]
 };

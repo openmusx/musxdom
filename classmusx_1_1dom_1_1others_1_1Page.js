@@ -1,6 +1,8 @@
 var classmusx_1_1dom_1_1others_1_1Page =
 [
+    [ "DrawnFormat", "structmusx_1_1dom_1_1others_1_1Page_1_1DrawnFormat.html", "structmusx_1_1dom_1_1others_1_1Page_1_1DrawnFormat" ],
     [ "Page", "classmusx_1_1dom_1_1others_1_1Page.html#af8f0848db759b0fbb57d3c40e9e209e3", null ],
+    [ "calcDrawnFormat", "classmusx_1_1dom_1_1others_1_1Page.html#ae55be0fd35c7426a3421c16309d7b447", null ],
     [ "calcPageScaling", "classmusx_1_1dom_1_1others_1_1Page.html#a18a1c2569960221a82797e695bd4a45c", null ],
     [ "isBlank", "classmusx_1_1dom_1_1others_1_1Page.html#a2394f352b3461ee765fe821c8d1432bd", null ],
     [ "isLayoutCalculated", "classmusx_1_1dom_1_1others_1_1Page.html#a64cb90adf9e323b6458baa3cdc821e96", null ],

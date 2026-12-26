@@ -1,5 +1,9 @@
 var NAVTREEINDEX37 =
 {
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetDash.html#ad2d4857944bae7052f68b1360c112bc3":[1,0,1,0,67,12,0],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetDash.html#ad2d4857944bae7052f68b1360c112bc3":[2,0,1,0,68,12,0],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetFont.html":[1,0,1,0,67,13],
+"structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetFont.html":[2,0,1,0,68,13],
 "structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetFont.html#ad7b32f5bd6b476a8724c6c0bb7bcc3e4":[1,0,1,0,67,13,0],
 "structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetFont.html#ad7b32f5bd6b476a8724c6c0bb7bcc3e4":[2,0,1,0,68,13,0],
 "structmusx_1_1dom_1_1ShapeDefInstruction_1_1SetFont.html#ad84d2b006fe1a462d0987d5849c98fba":[1,0,1,0,67,13,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX37 =
 "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a64dddac4922d9997b963af2eb0c65632":[1,0,1,0,5,24,0,3],
 "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a64dddac4922d9997b963af2eb0c65632":[2,0,1,0,4,24,0,3],
 "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a8038c695540334a67aee1b2ba42deb00":[1,0,1,0,5,24,0,2],
-"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a8038c695540334a67aee1b2ba42deb00":[2,0,1,0,4,24,0,2],
-"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#ae2d93cb453eabd285b1680f1dfe782a2":[1,0,1,0,5,24,0,6],
-"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#ae2d93cb453eabd285b1680f1dfe782a2":[2,0,1,0,4,24,0,6],
-"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#af200cadce559f5246025b0f2e837a47c":[1,0,1,0,5,24,0,1],
-"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#af200cadce559f5246025b0f2e837a47c":[2,0,1,0,4,24,0,1]
+"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a8038c695540334a67aee1b2ba42deb00":[2,0,1,0,4,24,0,2]
 };
