@@ -92,6 +92,11 @@ public:
     /// constructed as Fraction(1, 4).
     static constexpr Fraction fromEdu(dom::Edu edu) { return Fraction(edu, dom::EDU_PER_WHOLE_NOTE); }
 
+    /// @brief Constructs a Fraction from the maximum Edu value, which Finale uses as the end position of a range that
+    /// takes in all of its last measure. Unlike the measure's duration, it includes any entries past the end of the
+    /// time signature.
+    static constexpr Fraction fromMaxEdu() { return fromEdu((std::numeric_limits<dom::Edu>::max)()); }
+
     /// @brief Constructs a Fraction from a percent (where 100 is 100%)
     /// @param percent The integral percent value to convert.
     static constexpr Fraction fromPercent(int percent) { return Fraction(percent, dom::FULL_SIZE_PERCENT); }
