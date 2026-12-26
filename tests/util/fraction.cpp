@@ -66,3 +66,10 @@ TEST(Fraction, IsWithinOneEdu)
     EXPECT_FALSE(Fraction::fromEdu(100).isWithinOneEdu(Fraction::fromEdu(102)));
     EXPECT_FALSE(Fraction::fromEdu(102).isWithinOneEdu(Fraction::fromEdu(100)));
 }
+
+TEST(Fraction, FromMaxEdu)
+{
+    constexpr auto maxEdu = (std::numeric_limits<musx::dom::Edu>::max)();
+    EXPECT_EQ(Fraction::fromMaxEdu(), Fraction::fromEdu(maxEdu));
+    EXPECT_EQ(Fraction::fromMaxEdu().calcEduDuration(), maxEdu);
+}
