@@ -1,5 +1,7 @@
 var NAVTREEINDEX38 =
 {
+"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a5dea2d4320cb8e07057969ff5a644a7f":[1,0,1,0,5,24,0,4],
+"structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a5dea2d4320cb8e07057969ff5a644a7f":[2,0,1,0,4,24,0,4],
 "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a64dddac4922d9997b963af2eb0c65632":[1,0,1,0,5,24,0,3],
 "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a64dddac4922d9997b963af2eb0c65632":[2,0,1,0,4,24,0,3],
 "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html#a8038c695540334a67aee1b2ba42deb00":[1,0,1,0,5,24,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX38 =
 "structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#aac582447ab1a424692622177f2ad734a":[2,0,1,3,15,1,2],
 "structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#aac910068ee4ac2802de111497c1e578c":[2,0,1,3,15,1,6],
 "structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#aae941cf59fbc648bb9725ba3a6137628":[2,0,1,3,15,1,4],
-"structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#ac1bee6b270f73227af32e63c210be8d4":[2,0,1,3,15,1,7],
-"structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#ad17ea97e10686f7b92b014eb5506b70c":[2,0,1,3,15,1,5],
-"structmusx_1_1util_1_1FretboardDisplayData.html":[2,0,1,3,17]
+"structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#ac1bee6b270f73227af32e63c210be8d4":[2,0,1,3,15,1,7]
 };

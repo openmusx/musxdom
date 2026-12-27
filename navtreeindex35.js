@@ -1,5 +1,7 @@
 var NAVTREEINDEX35 =
 {
+"namespacemusx_1_1dom_1_1uuid.html#ad6cd55a8f955a088e0d54cc0b7ed8274":[1,0,1,0,4,503],
+"namespacemusx_1_1dom_1_1uuid.html#ad6e0c2d9875eddb61c48c0d34d46b6ad":[1,0,1,0,4,200],
 "namespacemusx_1_1dom_1_1uuid.html#ad716415915dc3f312f69cb3ce44af86d":[1,0,1,0,4,602],
 "namespacemusx_1_1dom_1_1uuid.html#ad71f28b305a933ce93292ed01bba688b":[1,0,1,0,4,739],
 "namespacemusx_1_1dom_1_1uuid.html#ad751440ba2a492b437074fc1a0cd256c":[1,0,1,0,4,742],
@@ -247,7 +249,5 @@ var NAVTREEINDEX35 =
 "structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a12654c6494a3f08116515d3a61db44cd":[1,0,1,0,39,2,3],
 "structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a12654c6494a3f08116515d3a61db44cd":[2,0,1,0,40,2,3],
 "structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a68f383ffc9cebd912e4a6b8fa4ec7fe8":[1,0,1,0,39,2,1],
-"structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a68f383ffc9cebd912e4a6b8fa4ec7fe8":[2,0,1,0,40,2,1],
-"structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a9222dd9b342cd5b9b703bbb3055e3faa":[1,0,1,0,39,2,2],
-"structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a9222dd9b342cd5b9b703bbb3055e3faa":[2,0,1,0,40,2,2]
+"structmusx_1_1dom_1_1NoteInfoPtr_1_1ArpeggiatedTieInfo.html#a68f383ffc9cebd912e4a6b8fa4ec7fe8":[2,0,1,0,40,2,1]
 };

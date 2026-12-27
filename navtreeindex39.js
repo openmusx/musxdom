@@ -1,5 +1,7 @@
 var NAVTREEINDEX39 =
 {
+"structmusx_1_1util_1_1EntryGeometry_1_1Positions.html#ad17ea97e10686f7b92b014eb5506b70c":[2,0,1,3,15,1,5],
+"structmusx_1_1util_1_1FretboardDisplayData.html":[2,0,1,3,17],
 "structmusx_1_1util_1_1FretboardDisplayData.html#a25825a6b12c695e63ad41f988112427e":[2,0,1,3,17,9],
 "structmusx_1_1util_1_1FretboardDisplayData.html#a2ecfc67f3e052baf9c1e498b73b8b2b8":[2,0,1,3,17,7],
 "structmusx_1_1util_1_1FretboardDisplayData.html#a3cacba415b4e3f16a5e47fee8d72e0b5":[2,0,1,3,17,6],

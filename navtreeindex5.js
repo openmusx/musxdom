@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"classmusx_1_1dom_1_1TextsBase.html#a0b5a5394a432cea7d5bda90097ecfbb8":[2,0,1,0,19,4],
+"classmusx_1_1dom_1_1TextsBase.html#a164c362e1d8d1c4b009d606d6707ecd1":[1,0,1,0,18,3],
 "classmusx_1_1dom_1_1TextsBase.html#a164c362e1d8d1c4b009d606d6707ecd1":[2,0,1,0,19,3],
 "classmusx_1_1dom_1_1TextsBase.html#a17d58ff4af7dcfcda2269e1439740c4e":[1,0,1,0,18,6],
 "classmusx_1_1dom_1_1TextsBase.html#a17d58ff4af7dcfcda2269e1439740c4e":[2,0,1,0,19,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "classmusx_1_1dom_1_1details_1_1BeamExtension.html#ad41ca63b84f933637908360e620dc93e":[2,0,1,0,0,21,0],
 "classmusx_1_1dom_1_1details_1_1BeamExtension.html#ad712b382cdc3c2b38e313552591af2a6":[1,0,1,0,0,21,3],
 "classmusx_1_1dom_1_1details_1_1BeamExtension.html#ad712b382cdc3c2b38e313552591af2a6":[2,0,1,0,0,21,3],
-"classmusx_1_1dom_1_1details_1_1BeamExtensionDownStem.html":[1,0,1,0,0,22],
-"classmusx_1_1dom_1_1details_1_1BeamExtensionDownStem.html":[2,0,1,0,0,22],
-"classmusx_1_1dom_1_1details_1_1BeamExtensionDownStem.html#ad41ca63b84f933637908360e620dc93e":[1,0,1,0,0,22,0]
+"classmusx_1_1dom_1_1details_1_1BeamExtensionDownStem.html":[1,0,1,0,0,22]
 };
