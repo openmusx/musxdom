@@ -37,7 +37,8 @@ namespace others {
 void Staff::calcAllAutoNumberValues(const DocumentPtr& document)
 {
     // Auto-numbering must consider every staff in the file, so use the base system list rather than
-    // the Scroll View list, which may be the Special Part Extraction subset for the score.
+    // the Scroll View list, which may be the Special Part Extraction subset for the score. The list may
+    // name a staff more than once, but each staff has one number.
     auto scrollViewList = document->getOthers()->getArray<StaffUsed>(SCORE_PARTID, BASE_SYSTEM_ID);
 
     // Map to track counts for instUuid
@@ -54,7 +55,11 @@ void Staff::calcAllAutoNumberValues(const DocumentPtr& document)
     }
 
     // Pass 2: Count occurrences of instUuid, considering multistaff instruments
+    std::unordered_set<StaffCmper> visitedStaves;
     for (const auto& instrumentUsed : scrollViewList) {
+        if (!visitedStaves.insert(instrumentUsed->staffId).second) {
+            continue;
+        }
         auto staff = instrumentUsed->getStaffInstance();
         if (!staff || staff->instUuid.empty() || disabledInstUuids.count(staff->instUuid)) {
             continue;
@@ -81,8 +86,12 @@ void Staff::calcAllAutoNumberValues(const DocumentPtr& document)
     // Pass 3: Assign auto-numbering values
     std::unordered_map<std::string, int> instUuidNumbers;
     countedMultistaffGroups.clear(); // Reset for numbering
+    visitedStaves.clear();
 
     for (const auto& instrumentUsed : scrollViewList) {
+        if (!visitedStaves.insert(instrumentUsed->staffId).second) {
+            continue;
+        }
         auto staff = instrumentUsed->getStaffInstance();
         Staff* mutableStaff = const_cast<Staff*>(staff.get());
         if (!staff) continue;

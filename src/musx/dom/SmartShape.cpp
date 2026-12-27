@@ -393,7 +393,7 @@ MusicRange others::SmartShape::createGlobalMusicRange() const
 bool others::SmartShape::iterateEntries(std::function<bool(const EntryInfoPtr&)> iterator, DeferredReference<MusxInstanceList<others::StaffUsed>> staffList) const
 {
     if (!staffList) {
-        staffList.emplace(getDocument()->getScrollViewStaves(getRequestedPartId()));
+        staffList.emplace(getDocument()->calcUniqueScrollViewStaves(getRequestedPartId()));
     }
     auto startIndex = staffList->getIndexForStaff(startTermSeg->endPoint->calcStaff());
     auto endIndex = staffList->getIndexForStaff(endTermSeg->endPoint->calcStaff());

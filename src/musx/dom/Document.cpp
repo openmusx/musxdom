@@ -143,6 +143,18 @@ MusxInstanceList<others::StaffUsed> Document::getScrollViewStaves(Cmper partId) 
     return getOthers()->getArray<others::StaffUsed>(partId, calcScrollViewCmper(partId));
 }
 
+MusxInstanceList<others::StaffUsed> Document::calcUniqueScrollViewStaves(Cmper partId) const
+{
+    MusxInstanceList<others::StaffUsed> result(m_self, partId);
+    std::unordered_set<StaffCmper> staffIds;
+    for (const auto& staffItem : getScrollViewStaves(partId)) {
+        if (staffIds.insert(staffItem->staffId).second) {
+            result.push_back(staffItem);
+        }
+    }
+    return result;
+}
+
 MusxInstanceList<others::StaffUsed> Document::getStudioViewStaves(Cmper partId) const
 {
     const Cmper studioViewCmper = [&]() {
@@ -362,7 +374,7 @@ InstrumentMap Document::createInstrumentMap(Cmper forPartId) const
 {
     InstrumentMap result(m_self, forPartId);
 
-    const auto scrollView = getScrollViewStaves(forPartId);
+    const auto scrollView = calcUniqueScrollViewStaves(forPartId);
     if (scrollView.empty()) {
         return result;
     }
@@ -382,17 +394,20 @@ InstrumentMap Document::createInstrumentMap(Cmper forPartId) const
                             it->second.staffGroupId = multiStaffGroupId->staffGroupId;
                         }
                         it->second.multistaffGroupId = rawStaff->multiStaffInstId;
-                        std::optional<size_t> topIndex = scrollView.getIndexForStaff(rawStaff->getCmper());
-                        MUSX_ASSERT_IF(!topIndex.has_value()) {
-                            throw std::logic_error("Unable to find " + std::to_string(rawStaff->getCmper()) + " in scrollView.");
+                        const auto& staffNums = multiStaffInst->staffNums;
+                        // Number the staves in list order. They may not be adjacent when Scroll View repeats a staff.
+                        for (const auto& nextItem : scrollView) {
+                            if (std::find(staffNums.begin(), staffNums.end(), nextItem->staffId) != staffNums.end()) {
+                                const size_t staffIndex = it->second.staves.size();
+                                it->second.staves.emplace(nextItem->staffId, staffIndex);
+                                mappedStaves.emplace(nextItem->staffId);
+                            }
                         }
-                        for (StaffCmper staffId : multiStaffInst->staffNums) {
-                            std::optional<size_t> staffIndex = scrollView.getIndexForStaff(staffId);
-                            if (staffIndex.has_value()) {
-                                it->second.staves.emplace(staffId, staffIndex.value() - topIndex.value());
-                                mappedStaves.emplace(staffId);
-                            } else if (forPartId == SCORE_PARTID) {
-                                MUSX_INTEGRITY_ERROR("Unable to find staff " + std::to_string(staffId) + " from multistaff instrument group in scrollView.");
+                        if (forPartId == SCORE_PARTID) {
+                            for (StaffCmper staffId : staffNums) {
+                                if (!scrollView.getIndexForStaff(staffId)) {
+                                    MUSX_INTEGRITY_ERROR("Unable to find staff " + std::to_string(staffId) + " from multistaff instrument group in scrollView.");
+                                }
                             }
                         }
                     }
@@ -630,7 +645,7 @@ std::vector<MeasCmper> Document::calcJumpFromMeasures(Cmper partId, MeasCmper cu
 
 bool Document::iterateEntries(Cmper partId, std::function<bool(const EntryInfoPtr&)> iterator) const
 {
-    auto scrollView = getScrollViewStaves(partId);
+    const auto scrollView = calcUniqueScrollViewStaves(partId);
     if (scrollView.empty()) {
         return true;
     }

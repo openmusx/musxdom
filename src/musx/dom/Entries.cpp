@@ -2187,7 +2187,7 @@ int EntryInfoPtr::calcCrossStaffDirectionForAll(DeferredReference<MusxInstanceLi
     const auto frame = getFrame();
 
     if (!staffList) {
-        staffList.emplace(frame->getDocument()->getScrollViewStaves(frame->getRequestedPartId()));
+        staffList.emplace(frame->getDocument()->calcUniqueScrollViewStaves(frame->getRequestedPartId()));
     }
 
     int crossStaffDirectionFound = 0;
@@ -3379,7 +3379,7 @@ int NoteInfoPtr::calcCrossStaffDirection(DeferredReference<MusxInstanceList<othe
     const auto frame = getEntryInfo().getFrame();
 
     if (!staffList) {
-        staffList.emplace(frame->getDocument()->getScrollViewStaves(frame->getRequestedPartId()));
+        staffList.emplace(frame->getDocument()->calcUniqueScrollViewStaves(frame->getRequestedPartId()));
     }
 
     const auto homeIndex = staffList->getIndexForStaff(frame->getStaff());

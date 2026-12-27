@@ -877,7 +877,7 @@ StaffCmper MeasureExprAssign::calcAssignedStaffId(bool forPageView) const
                 }
             }
         }
-        return getDocument()->getScrollViewStaves(getRequestedPartId());
+        return getDocument()->calcUniqueScrollViewStaves(getRequestedPartId());
     }();
     switch (static_cast<StaffList::FloatingValues>(staffAssign)) {
         case StaffList::FloatingValues::TopStaff: return systemStaves->getTopStaffId();
@@ -1499,8 +1499,8 @@ MusxInstanceList<PartDefinition> PartDefinition::findByStaves(const DocumentPtr&
         if (linkedPart->isScore()) {
             continue;
         }
-        // A scroll view lists each staff once, so the same count and no staff outside the set mean the same staves.
-        const auto scrollView = document->getScrollViewStaves(linkedPart->getCmper());
+        // Each staff is listed once, so the same count and no staff outside the set mean the same staves.
+        const auto scrollView = document->calcUniqueScrollViewStaves(linkedPart->getCmper());
         if (scrollView.size() == staves.size()
             && std::all_of(scrollView.begin(), scrollView.end(), [&](const auto& staffUsed) { return staves.count(staffUsed->staffId) > 0; })) {
             result.push_back(linkedPart);
