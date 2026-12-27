@@ -148,6 +148,22 @@ TEST(RepeatedStavesTest, UniqueStavesKeepListWithoutRepeats)
     EXPECT_EQ(repeatedStavesIds(doc->calcUniqueScrollViewStaves(SCORE_PARTID)), StaffIds({3, 1, 2}));
 }
 
+TEST(RepeatedStavesTest, UniqueStavesOfASystem)
+{
+    const auto doc = createRepeatedStavesDocument({{1, 2, 3}, {}, {2, 3, 2, 1, 3}, false, {}});
+    ASSERT_TRUE(doc);
+    const auto systemStaves = doc->getOthers()->getArray<others::StaffUsed>(SCORE_PARTID, 1);
+    const auto uniqueStaves = systemStaves.calcUniqueStaves();
+    EXPECT_EQ(repeatedStavesIds(uniqueStaves), StaffIds({2, 3, 1}));
+    EXPECT_EQ(uniqueStaves.getRequestedPartId(), SCORE_PARTID);
+    EXPECT_EQ(uniqueStaves.getDocument(), doc);
+    ASSERT_EQ(uniqueStaves.size(), 3u);
+    EXPECT_EQ(uniqueStaves[0], systemStaves[0]) << "the first appearance is kept";
+    EXPECT_EQ(uniqueStaves[2], systemStaves[3]);
+    EXPECT_EQ(systemStaves.size(), 5u) << "the original list is unchanged";
+    EXPECT_TRUE(doc->getOthers()->getArray<others::StaffUsed>(SCORE_PARTID, 99).calcUniqueStaves().empty());
+}
+
 TEST(RepeatedStavesTest, MultistaffInstrumentKeepsItsStaffOrder)
 {
     for (const auto& scrollView : {StaffIds{4, 5, 1, 2, 4}, StaffIds{4, 5, 1, 2, 5}}) {

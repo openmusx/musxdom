@@ -145,14 +145,7 @@ MusxInstanceList<others::StaffUsed> Document::getScrollViewStaves(Cmper partId) 
 
 MusxInstanceList<others::StaffUsed> Document::calcUniqueScrollViewStaves(Cmper partId) const
 {
-    MusxInstanceList<others::StaffUsed> result(m_self, partId);
-    std::unordered_set<StaffCmper> staffIds;
-    for (const auto& staffItem : getScrollViewStaves(partId)) {
-        if (staffIds.insert(staffItem->staffId).second) {
-            result.push_back(staffItem);
-        }
-    }
-    return result;
+    return getScrollViewStaves(partId).calcUniqueStaves();
 }
 
 MusxInstanceList<others::StaffUsed> Document::getStudioViewStaves(Cmper partId) const
