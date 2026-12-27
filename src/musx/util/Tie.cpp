@@ -465,7 +465,7 @@ CurveContourDirection Tie::calcEffectiveDirection(const dom::NoteInfoPtr& noteIn
         return entryInfo.calcUpStem() ? CurveContourDirection::Up : CurveContourDirection::Down;
     }
 
-    const auto scrollViewStaves = entryFrame->getDocument()->getScrollViewStaves(entryFrame->getRequestedPartId());
+    const auto scrollViewStaves = entryFrame->getDocument()->calcUniqueScrollViewStaves(entryFrame->getRequestedPartId());
     const int crossStaffDir = noteInfo.calcCrossStaffDirection(scrollViewStaves);
     if (crossStaffDir != 0) {
         return (crossStaffDir > 0) ? CurveContourDirection::Up : CurveContourDirection::Down;

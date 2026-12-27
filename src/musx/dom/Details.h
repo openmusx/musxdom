@@ -2022,7 +2022,11 @@ public:
     ///
     /// The group's members are the staves from @ref StaffGroup::startInst through @ref StaffGroup::endInst in Scroll view order.
     /// When @p inpSysStaves omits the first or last member, as a system does when it hides that staff, the group is placed
-    /// on the members that remain. If none remain, #startSlot and #endSlot have no value.
+    /// on the members that remain. If none remain, #startSlot and #endSlot have no value. They also have no value if
+    /// @ref StaffGroup::endInst comes before @ref StaffGroup::startInst in Scroll view, so #endSlot is never less than #startSlot.
+    ///
+    /// When @p inpSysStaves lists a staff more than once, the group runs from the first appearance of its first member
+    /// to the next appearance of its last.
     /// @param staffGroup The staff group
     /// @param inpSysStaves The @ref others::StaffUsed list for a system or Scroll view.
     StaffGroupInfo(const MusxInstance<StaffGroup>& staffGroup,
@@ -2049,6 +2053,10 @@ public:
     bool calcIsSingleInstrumentSection(MeasCmper measureId) const;
 
     /// @brief Creates a vector of #StaffGroupInfo instances for the measure, part, and system staves
+    ///
+    /// The groups are sorted so that a group comes before every group nested inside it: first by top staff, then from the
+    /// widest to the narrowest, then from the leftmost bracket to the rightmost. A group with no bracket sorts as if its
+    /// bracket's horizontal offset were 0. Groups that are the same in all of these stay in order of their cmper values.
     /// @param measureId The measure to find.
     /// @param linkedPartId The ID of the linked part in which to find the groups.
     /// @param systemStaves The @ref others::StaffUsed list for a system or Scroll view.

@@ -191,6 +191,14 @@ public:
     [[nodiscard]]
     MusxInstanceList<others::StaffUsed> getScrollViewStaves(Cmper partId) const;
 
+    /// @brief Returns the Scroll View staves for the given @p partId, with each staff listed once.
+    ///
+    /// Scroll View may list the same staff more than once. The result keeps the first appearance of each staff. Use
+    /// #getScrollViewStaves to process every appearance.
+    /// @param partId The linked part to check.
+    [[nodiscard]]
+    MusxInstanceList<others::StaffUsed> calcUniqueScrollViewStaves(Cmper partId) const;
+
     /// @brief Returns the Studio View staves for the given @p partId. Normally this is
     /// only one staff and is invariant between parts.
     /// @param partId The linked part to check.
@@ -312,6 +320,8 @@ public:
      *
      * This is especially important for supporting legacy .musx files
      * created before multi-staff instruments were defined explicitly.
+     *
+     * A staff that Scroll View lists more than once belongs to one instrument.
      *
      * @param forPartId The linked part for which to create the map.
      */

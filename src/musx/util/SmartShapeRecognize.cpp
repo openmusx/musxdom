@@ -139,7 +139,7 @@ KnownSmartShapeType recognizeSmartShape(const SmartShape& smartShape)
                 if (smartShape.startTermSeg->endPointAdj->calcHorzOffset() != smartShape.endTermSeg->endPointAdj->calcHorzOffset()) {
                     return KnownSmartShapeType::Unrecognized;
                 }
-                const auto scrollView = smartShape.getDocument()->getScrollViewStaves(smartShape.getRequestedPartId());
+                const auto scrollView = smartShape.getDocument()->calcUniqueScrollViewStaves(smartShape.getRequestedPartId());
                 const auto startStaffIndex = scrollView.getIndexForStaff(smartShape.startTermSeg->endPoint->calcStaff());
                 const auto endStaffIndex = scrollView.getIndexForStaff(smartShape.endTermSeg->endPoint->calcStaff());
                 if (!startStaffIndex || !endStaffIndex) {

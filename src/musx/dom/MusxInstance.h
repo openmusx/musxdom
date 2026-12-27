@@ -147,6 +147,15 @@ public:
     /// @throws std::logic_error if the list contains a null instance.
     std::optional<size_t> getIndexForStaff(StaffCmper staffId) const;
 
+    /// @brief Returns the 0-based first and last indices of the range that starts with one staff and ends with another.
+    ///
+    /// A staff may appear in the list more than once. The range runs from the first appearance of @p startStaffId to the
+    /// first appearance of @p endStaffId at or after it, so the first index is never greater than the last.
+    /// @param startStaffId The @ref others::Staff cmper value at the start of the range.
+    /// @param endStaffId The @ref others::Staff cmper value at the end of the range. It may be the same as @p startStaffId.
+    /// @return The first and last indices, or std::nullopt if there is no such range.
+    std::optional<std::pair<size_t, size_t>> findStaffRange(StaffCmper startStaffId, StaffCmper endStaffId) const;
+
     /// @brief Returns the top staff id or zero if none
     StaffCmper getTopStaffId() const;
 

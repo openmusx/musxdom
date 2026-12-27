@@ -437,3 +437,34 @@ TEST(StaffGroupTest, CalcIsSingleInstrumentSection)
     ASSERT_NE(pianoInstrument, groups.end());
     EXPECT_FALSE(pianoInstrument->calcIsSingleInstrumentSection(1));
 }
+
+TEST(StaffGroupTest, GroupsAtMeasureAreSorted)
+{
+    std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><finale><others>";
+    for (int staffId = 1; staffId <= 4; staffId++) {
+        const auto staff = std::to_string(staffId);
+        xml += "<instUsed cmper=\"0\" inci=\"" + std::to_string(staffId - 1) + "\"><inst>" + staff + "</inst></instUsed>"
+            + "<staffSpec cmper=\"" + staff + "\"><staffLines>5</staffLines><instUuid>uuid-" + staff + "</instUuid></staffSpec>";
+    }
+    xml += "<measSpec cmper=\"1\"><width>600</width><beats>4</beats><divbeat>1024</divbeat></measSpec></others><details>";
+    const auto addGroup = [&](int groupId, int startStaffId, int endStaffId, const std::string& bracket) {
+        xml += "<staffGroup cmper1=\"0\" cmper2=\"" + std::to_string(groupId) + "\"><startInst>" + std::to_string(startStaffId)
+            + "</startInst><endInst>" + std::to_string(endStaffId) + "</endInst><startMeas>1</startMeas><endMeas>32767</endMeas>" + bracket + "</staffGroup>";
+    };
+    const auto bracketAt = [](int offset) { return "<bracket><id>8</id><bracPos>" + std::to_string(offset) + "</bracPos></bracket>"; };
+    addGroup(1, 3, 4, bracketAt(-12));
+    addGroup(2, 1, 2, bracketAt(12));
+    addGroup(3, 1, 2, {});
+    addGroup(4, 1, 2, bracketAt(-12));
+    addGroup(5, 1, 2, bracketAt(0));
+    addGroup(6, 1, 4, bracketAt(-24));
+    xml += "</details></finale>";
+    const auto doc = musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(xml);
+    ASSERT_TRUE(doc);
+
+    std::vector<Cmper> groupIds;
+    for (const auto& groupInfo : details::StaffGroupInfo::getGroupsAtMeasure(1, SCORE_PARTID, doc->getScrollViewStaves(SCORE_PARTID))) {
+        groupIds.push_back(groupInfo.group->getCmper2());
+    }
+    EXPECT_EQ(groupIds, std::vector<Cmper>({6, 4, 3, 5, 2, 1}));
+}

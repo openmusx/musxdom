@@ -254,19 +254,18 @@ void resolveStaffGroups(const dom::DocumentPtr& document)
     for (const auto& part : document->getOthers()->getArray<dom::others::PartDefinition>(dom::SCORE_PARTID)) {
         auto groups = document->getDetails()->getArray<dom::details::StaffGroup>(
             part->getCmper(), document->calcScrollViewCmper(part->getCmper()));
-        const auto staves = document->getScrollViewStaves(part->getCmper());
+        const auto staves = document->calcUniqueScrollViewStaves(part->getCmper());
         for (const auto& group : groups) {
-            auto start = staves.getIndexForStaff(group->startInst);
-            auto end = staves.getIndexForStaff(group->endInst);
-            if (!start || !end) {
+            const auto range = staves.findStaffRange(group->startInst, group->endInst);
+            if (!range) {
                 util::Logger::log(util::Logger::LogLevel::Verbose, "Group "
                     + std::to_string(group->getCmper2()) + " in part " + part->getName()
                     + " [" + std::to_string(part->getCmper())
-                    + "] has non-existent start or end staff cmpers");
+                    + "] has non-existent start or end staff cmpers, or its end staff is above its start staff");
                 continue;
             }
             auto* mutableGroup = const_cast<dom::details::StaffGroup*>(group.get());
-            for (size_t i = *start; i <= *end && i < staves.size(); ++i) {
+            for (size_t i = range->first; i <= range->second; ++i) {
                 mutableGroup->staves.insert(staves[i]->staffId);
             }
         }

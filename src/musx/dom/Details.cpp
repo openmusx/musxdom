@@ -1128,30 +1128,27 @@ StaffGroupInfo::StaffGroupInfo(const MusxInstance<StaffGroup>& staffGroup,
     if (inpSysStaves.empty()) {
         throw std::logic_error("Attempt to create StaffGroupInfo with no system staves (StaffGroup " + std::to_string(staffGroup->getCmper2()) + ")");
     }
-    startSlot = inpSysStaves.getIndexForStaff(group->startInst);
-    endSlot = inpSysStaves.getIndexForStaff(group->endInst);
-    if (startSlot && endSlot) {
+    if (const auto range = inpSysStaves.findStaffRange(group->startInst, group->endInst)) {
+        startSlot = range->first;
+        endSlot = range->second;
         return;
     }
     // A system omits the staves it hides, which may include the group's first or last staff. The group's
     // members are the staves from startInst through endInst in Scroll view order, so place the group on
     // the members this list contains.
-    startSlot.reset();
-    endSlot.reset();
-    const auto scrollView = inpSysStaves.getDocument()->getScrollViewStaves(staffGroup->getRequestedPartId());
-    const auto scrollStart = scrollView.getIndexForStaff(group->startInst);
-    const auto scrollEnd = scrollView.getIndexForStaff(group->endInst);
-    if (!scrollStart || !scrollEnd || *scrollEnd < *scrollStart) {
+    const auto scrollView = inpSysStaves.getDocument()->calcUniqueScrollViewStaves(staffGroup->getRequestedPartId());
+    const auto scrollRange = scrollView.findStaffRange(group->startInst, group->endInst);
+    if (!scrollRange) {
         return;
     }
     for (size_t slot = 0; slot < inpSysStaves.size(); slot++) {
         const auto scrollIndex = scrollView.getIndexForStaff(inpSysStaves[slot]->staffId);
-        if (scrollIndex && *scrollIndex >= *scrollStart && *scrollIndex <= *scrollEnd) {
+        if (scrollIndex && *scrollIndex >= scrollRange->first && *scrollIndex <= scrollRange->second) {
             if (!startSlot) {
                 startSlot = slot;
             }
             endSlot = slot;
-            }
+        }
     }
 }
 
@@ -1257,6 +1254,16 @@ std::vector<StaffGroupInfo> StaffGroupInfo::getGroupsAtMeasure(MeasCmper measure
             }
         }
     }
+    const auto calcBracketOffset = [](const StaffGroupInfo& info) { return info.group->bracket ? info.group->bracket->horzAdjLeft : 0; };
+    std::stable_sort(retval.begin(), retval.end(), [&](const StaffGroupInfo& lhs, const StaffGroupInfo& rhs) {
+        if (lhs.startSlot != rhs.startSlot) {
+            return lhs.startSlot < rhs.startSlot;
+        }
+        if (lhs.endSlot != rhs.endSlot) {
+            return lhs.endSlot > rhs.endSlot;
+        }
+        return calcBracketOffset(lhs) < calcBracketOffset(rhs);
+    });
     return retval;
 }
 

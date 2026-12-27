@@ -65,6 +65,18 @@ std::optional<size_t> MusxInstanceList<others::StaffUsed>::getIndexForStaff(Staf
     return std::nullopt;
 }
 
+std::optional<std::pair<size_t, size_t>> MusxInstanceList<others::StaffUsed>::findStaffRange(StaffCmper startStaffId, StaffCmper endStaffId) const
+{
+    if (const auto start = getIndexForStaff(startStaffId)) {
+        for (size_t index = *start; index < this->size(); index++) {
+            if ((*this)[index]->staffId == endStaffId) {
+                return std::make_pair(*start, index);
+            }
+        }
+    }
+    return std::nullopt;
+}
+
 StaffCmper MusxInstanceList<others::StaffUsed>::getTopStaffId() const
 {
     return this->empty() ? 0 : this->front()->staffId;
