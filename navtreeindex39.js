@@ -1,5 +1,9 @@
 var NAVTREEINDEX39 =
 {
+"structmusx_1_1util_1_1FretboardDisplayData.html#a25825a6b12c695e63ad41f988112427e":[2,0,1,3,17,9],
+"structmusx_1_1util_1_1FretboardDisplayData.html#a2ecfc67f3e052baf9c1e498b73b8b2b8":[2,0,1,3,17,7],
+"structmusx_1_1util_1_1FretboardDisplayData.html#a3cacba415b4e3f16a5e47fee8d72e0b5":[2,0,1,3,17,6],
+"structmusx_1_1util_1_1FretboardDisplayData.html#a7d5b6c4e8030e3169345c5b5096a857c":[2,0,1,3,17,3],
 "structmusx_1_1util_1_1FretboardDisplayData.html#aa3c802a3b7d292a1bf6c08ff63a5780c":[2,0,1,3,17,8],
 "structmusx_1_1util_1_1FretboardDisplayData.html#ab9ad870e44b6f6a58b74b9041cf118a6":[2,0,1,3,17,2],
 "structmusx_1_1util_1_1FretboardDisplayData.html#ad76a8a38fbf3e5acb80288b7a21dd45c":[2,0,1,3,17,4],

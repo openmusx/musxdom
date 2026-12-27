@@ -155,6 +155,8 @@ const <a class="el" href="namespacemusx_1_1dom.html#a211bff8f91362b9f64509edd74b
 <tr class="memdesc:a4308a3e9bb194af96a86e1e40316b8bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true if <code class="param">systemCmper</code> identifies the Scroll View staff list for the given <code class="param">partId</code>.  <br /></td></tr>
 <tr class="memitem:aaa777b3635d7f5c40c9dc99ccdedbac2" id="r_aaa777b3635d7f5c40c9dc99ccdedbac2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa777b3635d7f5c40c9dc99ccdedbac2">getScrollViewStaves</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId) const</td></tr>
 <tr class="memdesc:aaa777b3635d7f5c40c9dc99ccdedbac2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the Scroll View staves for the given <code class="param">partId</code>.  <br /></td></tr>
+<tr class="memitem:a0993bccb456a9d55efaac62db361fd2b" id="r_a0993bccb456a9d55efaac62db361fd2b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0993bccb456a9d55efaac62db361fd2b">calcUniqueScrollViewStaves</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId) const</td></tr>
+<tr class="memdesc:a0993bccb456a9d55efaac62db361fd2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the Scroll View staves for the given <code class="param">partId</code>, with each staff listed once.  <br /></td></tr>
 <tr class="memitem:a8007e3abd2fde240fe374c81c82e1065" id="r_a8007e3abd2fde240fe374c81c82e1065"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8007e3abd2fde240fe374c81c82e1065">getStudioViewStaves</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId) const</td></tr>
 <tr class="memdesc:a8007e3abd2fde240fe374c81c82e1065"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the Studio View staves for the given <code class="param">partId</code>. Normally this is only one staff and is invariant between parts.  <br /></td></tr>
 <tr class="memitem:a47127c636306813c211180c392e8ef7d" id="r_a47127c636306813c211180c392e8ef7d"><td class="memItemLeft" align="right" valign="top"><a id="a47127c636306813c211180c392e8ef7d" name="a47127c636306813c211180c392e8ef7d"></a>
@@ -442,6 +444,39 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>musx::factory::Docum
 
 </div>
 </div>
+<a id="a0993bccb456a9d55efaac62db361fd2b" name="a0993bccb456a9d55efaac62db361fd2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0993bccb456a9d55efaac62db361fd2b">&#9670;&#160;</a></span>calcUniqueScrollViewStaves()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">MusxInstanceList</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> &gt; musx::dom::Document::calcUniqueScrollViewStaves </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a></td>          <td class="paramname"><span class="paramname"><em>partId</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns the Scroll View staves for the given <code class="param">partId</code>, with each staff listed once. </p>
+<p>Scroll View may list the same staff more than once. The result keeps the first appearance of each staff. Use <a class="el" href="#aaa777b3635d7f5c40c9dc99ccdedbac2" title="Returns the Scroll View staves for the given partId.">getScrollViewStaves</a> to process every appearance. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">partId</td><td>The linked part to check. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aaa4cd29b0e4a7d56cc1871835eba8dd4" name="aaa4cd29b0e4a7d56cc1871835eba8dd4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa4cd29b0e4a7d56cc1871835eba8dd4">&#9670;&#160;</a></span>clearAccidentalCache()</h2>
 
@@ -500,6 +535,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>musx::factory::Docum
 <li>Remaining single staves as individual instruments.</li>
 </ol>
 <p>This is especially important for supporting legacy .musx files created before multi-staff instruments were defined explicitly.</p>
+<p>A staff that Scroll View lists more than once belongs to one instrument.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">forPartId</td><td>The linked part for which to create the map. </td></tr>

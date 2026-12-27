@@ -121,6 +121,8 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a60237d993ed398b7b1376476cb2a6885"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the current <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffComposite.html">others::StaffComposite</a> instance at a specified index of iuArray or nullptr if not found.  <br /></td></tr>
 <tr class="memitem:a514b3b7e10566f665af41d469f66e007" id="r_a514b3b7e10566f665af41d469f66e007"><td class="memItemLeft" align="right" valign="top">std::optional&lt; size_t &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a514b3b7e10566f665af41d469f66e007">getIndexForStaff</a> (<a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> staffId) const</td></tr>
 <tr class="memdesc:a514b3b7e10566f665af41d469f66e007"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the 0-based index of the <a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd" title="Enigma staff (staffId) Cmper (may be negative when not applicable).">StaffCmper</a> or std::nullopt if not found.  <br /></td></tr>
+<tr class="memitem:a4da6930a6c288909e7f42415805d1fd4" id="r_a4da6930a6c288909e7f42415805d1fd4"><td class="memItemLeft" align="right" valign="top">std::optional&lt; std::pair&lt; size_t, size_t &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4da6930a6c288909e7f42415805d1fd4">findStaffRange</a> (<a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> startStaffId, <a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a> endStaffId) const</td></tr>
+<tr class="memdesc:a4da6930a6c288909e7f42415805d1fd4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the 0-based first and last indices of the range that starts with one staff and ends with another.  <br /></td></tr>
 <tr class="memitem:ae275427dd31d9f01cedf12b581237f0c" id="r_ae275427dd31d9f01cedf12b581237f0c"><td class="memItemLeft" align="right" valign="top"><a id="ae275427dd31d9f01cedf12b581237f0c" name="ae275427dd31d9f01cedf12b581237f0c"></a>
 <a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a>&#160;</td><td class="memItemRight" valign="bottom"><b>getTopStaffId</b> () const</td></tr>
 <tr class="memdesc:ae275427dd31d9f01cedf12b581237f0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the top staff id or zero if none. <br /></td></tr>
@@ -167,6 +169,37 @@ Additional Inherited Members</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Specialization for <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> that adds methods for processing the array as a whole. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a4da6930a6c288909e7f42415805d1fd4" name="a4da6930a6c288909e7f42415805d1fd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4da6930a6c288909e7f42415805d1fd4">&#9670;&#160;</a></span>findStaffRange()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; std::pair&lt; size_t, size_t &gt; &gt; <a class="el" href="classmusx_1_1dom_1_1MusxInstanceList.html">musx::dom::MusxInstanceList</a>&lt; <a class="el" href="classmusx_1_1dom_1_1others_1_1StaffUsed.html">others::StaffUsed</a> &gt;::findStaffRange </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a></td>          <td class="paramname"><span class="paramname"><em>startStaffId</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacemusx_1_1dom.html#a4bd7b78830863b8e952adb9b160e31cd">StaffCmper</a></td>          <td class="paramname"><span class="paramname"><em>endStaffId</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the 0-based first and last indices of the range that starts with one staff and ends with another. </p>
+<p>A staff may appear in the list more than once. The range runs from the first appearance of <code class="param">startStaffId</code> to the first appearance of <code class="param">endStaffId</code> at or after it, so the first index is never greater than the last. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">startStaffId</td><td>The <a class="el" href="classmusx_1_1dom_1_1others_1_1Staff.html">others::Staff</a> cmper value at the start of the range. </td></tr>
+    <tr><td class="paramname">endStaffId</td><td>The <a class="el" href="classmusx_1_1dom_1_1others_1_1Staff.html">others::Staff</a> cmper value at the end of the range. It may be the same as <code class="param">startStaffId</code>. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The first and last indices, or std::nullopt if there is no such range. </dd></dl>
+
+</div>
+</div>
 <a id="a514b3b7e10566f665af41d469f66e007" name="a514b3b7e10566f665af41d469f66e007"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a514b3b7e10566f665af41d469f66e007">&#9670;&#160;</a></span>getIndexForStaff()</h2>
 

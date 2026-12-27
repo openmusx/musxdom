@@ -7,6 +7,7 @@ var classmusx_1_1dom_1_1Document =
     [ "calcPageFromMeasure", "classmusx_1_1dom_1_1Document.html#a3b1cdc185b66bf8fa55be29d36280e66", null ],
     [ "calcScrollViewCmper", "classmusx_1_1dom_1_1Document.html#ac8d1b2a9048dec847e81ef88b28997d8", null ],
     [ "calcSystemFromMeasure", "classmusx_1_1dom_1_1Document.html#a58c106af9d550b67ae51bafca0987a6c", null ],
+    [ "calcUniqueScrollViewStaves", "classmusx_1_1dom_1_1Document.html#a0993bccb456a9d55efaac62db361fd2b", null ],
     [ "clearAccidentalCache", "classmusx_1_1dom_1_1Document.html#aaa4cd29b0e4a7d56cc1871835eba8dd4", null ],
     [ "createInstrumentMap", "classmusx_1_1dom_1_1Document.html#ad7512a1daf902e8580a8b4418a31ded8", null ],
     [ "getAccidentalCache", "classmusx_1_1dom_1_1Document.html#a7da8fb365ca3beb3e5501028525de384", null ],
