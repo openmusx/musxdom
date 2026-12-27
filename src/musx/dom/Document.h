@@ -194,7 +194,8 @@ public:
     /// @brief Returns the Scroll View staves for the given @p partId, with each staff listed once.
     ///
     /// Scroll View may list the same staff more than once. The result keeps the first appearance of each staff. Use
-    /// #getScrollViewStaves to process every appearance.
+    /// #getScrollViewStaves to process every appearance. For any other staff list, use
+    /// @ref MusxInstanceList<others::StaffUsed>::calcUniqueStaves.
     /// @param partId The linked part to check.
     [[nodiscard]]
     MusxInstanceList<others::StaffUsed> calcUniqueScrollViewStaves(Cmper partId) const;

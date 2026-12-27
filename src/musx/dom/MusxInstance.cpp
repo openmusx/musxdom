@@ -24,6 +24,7 @@
 #include <cstdlib>
 #include <exception>
 #include <stdexcept>
+#include <unordered_set>
 
 #include "musx/musx.h"
 
@@ -75,6 +76,22 @@ std::optional<std::pair<size_t, size_t>> MusxInstanceList<others::StaffUsed>::fi
         }
     }
     return std::nullopt;
+}
+
+MusxInstanceList<others::StaffUsed> MusxInstanceList<others::StaffUsed>::calcUniqueStaves() const
+{
+    MusxInstanceList result(getDocument(), getRequestedPartId());
+    result.reserve(this->size());
+    std::unordered_set<StaffCmper> staffIds;
+    for (const auto& staffItem : *this) {
+        MUSX_ASSERT_IF(!staffItem) {
+            throw std::logic_error("MusxInstanceList<StaffUsed>::calcUniqueStaves encountered a null StaffUsed instance.");
+        }
+        if (staffIds.insert(staffItem->staffId).second) {
+            result.push_back(staffItem);
+        }
+    }
+    return result;
 }
 
 StaffCmper MusxInstanceList<others::StaffUsed>::getTopStaffId() const

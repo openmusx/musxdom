@@ -156,6 +156,14 @@ public:
     /// @return The first and last indices, or std::nullopt if there is no such range.
     std::optional<std::pair<size_t, size_t>> findStaffRange(StaffCmper startStaffId, StaffCmper endStaffId) const;
 
+    /// @brief Returns a copy of this list with each staff listed once.
+    ///
+    /// A staff may appear in the list more than once. The result keeps the first appearance of each staff, in list order.
+    /// Indices into the result do not necessarily match indices into this list.
+    /// @throws std::logic_error if the list contains a null instance.
+    [[nodiscard]]
+    MusxInstanceList calcUniqueStaves() const;
+
     /// @brief Returns the top staff id or zero if none
     StaffCmper getTopStaffId() const;
 
