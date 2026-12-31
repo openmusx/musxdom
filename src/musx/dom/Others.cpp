@@ -122,13 +122,38 @@ bool Frame::iterateRawEntries(std::function<bool(const MusxInstance<Entry>& entr
     bool result = true;
     auto firstEntry = startEntry ? getDocument()->getEntries()->get(startEntry) : nullptr;
     if (firstEntry) {
+        // A repeated entry is reached from two different predecessors, and its previous link can match at most
+        // one of them. The first entry has no predecessor in the frame, so it is checked by number. Until one of
+        // those checks fails, no entry can have repeated and there is no need to record the visited entries.
+        std::unordered_set<EntryNumber> visited;
+        EntryNumber previousEntryNumber = 0;
+        EntryNumber repeatedEntryNumber = 0;
         for (auto entry = firstEntry; entry; entry = entry->getNext()) {
+            const EntryNumber entryNumber = entry->getEntryNumber();
+            if (previousEntryNumber) {
+                if (visited.empty() && (entryNumber == startEntry || entry->getPreviousEntryNumber() != previousEntryNumber)) {
+                    auto prior = firstEntry;
+                    for (; prior->getEntryNumber() != previousEntryNumber; prior = prior->getNext()) {
+                        visited.insert(prior->getEntryNumber());
+                    }
+                    visited.insert(previousEntryNumber);
+                }
+                if (!visited.empty() && !visited.insert(entryNumber).second) {
+                    repeatedEntryNumber = entryNumber;
+                    break;
+                }
+            }
             if (!iterator(entry)) {
                 return false;
             }
-            if (entry->getEntryNumber() == endEntry) {
+            if (entryNumber == endEntry) {
                 return true;
             }
+            previousEntryNumber = entryNumber;
+        }
+        if (repeatedEntryNumber) {
+            MUSX_INTEGRITY_ERROR("Frame " + std::to_string(getCmper()) + " inci " + std::to_string(getInci().value_or(-1))
+                + " has a circular entry list that repeats entry " + std::to_string(repeatedEntryNumber) + ".");
         }
     } else {
         result = false;
