@@ -647,7 +647,8 @@ public:
 
     /// @brief Iterates all the raw entries in a frame, passing them to the iterator function. If the iterator function returns false, iteration stops.
     /// @param iterator function.
-    /// @return true if all entries iterated, false if the iterator function exited early by returning false.
+    /// @return false if the iterator function exited early by returning false or the frame has no valid start entry; otherwise true, even if
+    /// malformed entry links cut the iteration short.
     bool iterateRawEntries(std::function<bool(const MusxInstance<Entry>& entry)> iterator) const;
 
     /** @brief Returns a vector of entries contained in the frame.

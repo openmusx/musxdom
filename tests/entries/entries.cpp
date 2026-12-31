@@ -304,6 +304,106 @@ TEST(EntryTest, IntegrityCheck)
     ) << "previous entry does not exist";
 }
 
+namespace {
+
+struct EntryLinks
+{
+    EntryNumber entryNumber{};
+    EntryNumber previous{};
+    EntryNumber next{};
+};
+
+// Creates a document with a single frame that starts at entry 1.
+DocumentPtr makeLinkedFrameDocument(const std::vector<EntryLinks>& links, EntryNumber endEntry)
+{
+    std::string entries;
+    for (const auto& link : links) {
+        entries += "<entry entnum=\"" + std::to_string(link.entryNumber) + "\" prev=\"" + std::to_string(link.previous)
+            + "\" next=\"" + std::to_string(link.next) + "\"><dura>1024</dura><numNotes>0</numNotes><isValid/></entry>";
+    }
+    const std::string xml = "<finale><others><frameSpec cmper=\"1\" inci=\"0\"><startEntry>1</startEntry><endEntry>"
+        + std::to_string(endEntry) + "</endEntry></frameSpec></others><details>"
+        + "<gfhold cmper1=\"1\" cmper2=\"1\"><clefID>0</clefID><frame1>1</frame1></gfhold></details><entries>"
+        + entries + "</entries></finale>";
+    return musx::factory::DocumentFactory::create<musx::xml::pugi::Document>(xml);
+}
+
+void expectFrameEntries(const DocumentPtr& document, const std::vector<EntryNumber>& expected)
+{
+    ASSERT_TRUE(document);
+    const auto frame = document->getOthers()->get<others::Frame>(SCORE_PARTID, 1, 0);
+    ASSERT_TRUE(frame);
+    std::vector<EntryNumber> actual;
+    EXPECT_TRUE(frame->iterateRawEntries([&](const MusxInstance<Entry>& entry) {
+        actual.push_back(entry->getEntryNumber());
+        return true;
+    }));
+    EXPECT_EQ(actual, expected);
+}
+
+} // namespace
+
+TEST(EntryTest, CircularEntryListIsIntegrityError)
+{
+    struct TestCase
+    {
+        std::string description;
+        std::vector<EntryLinks> links;
+        std::vector<EntryNumber> visitedEntries; // entries passed to the iterator before the repetition
+        EntryNumber repeatedEntry{};
+    };
+    const std::vector<TestCase> testCases = {
+        {"back to first entry", {{1, 0, 2}, {2, 1, 1}, {3, 2, 4}, {4, 3, 0}}, {1, 2}, 1},
+        {"back to first entry with matching previous link", {{1, 2, 2}, {2, 1, 1}, {3, 2, 4}, {4, 3, 0}}, {1, 2}, 1},
+        {"back to middle entry", {{1, 0, 2}, {2, 1, 3}, {3, 2, 2}, {4, 3, 0}}, {1, 2, 3}, 2},
+        {"back to middle entry with matching previous link", {{1, 0, 2}, {2, 3, 3}, {3, 2, 2}, {4, 3, 0}}, {1, 2, 3}, 2},
+        {"first entry to itself", {{1, 0, 1}, {4, 0, 0}}, {1}, 1},
+        {"middle entry to itself", {{1, 0, 2}, {2, 1, 2}, {4, 0, 0}}, {1, 2}, 2},
+        {"no usable previous links", {{1, 0, 2}, {2, 0, 3}, {3, 0, 2}, {4, 0, 0}}, {1, 2, 3}, 2},
+    };
+    constexpr EntryNumber kFirstEntry = 1;
+    constexpr EntryNumber kUnreachedEndEntry = 4;
+    for (const auto& testCase : testCases) {
+        SCOPED_TRACE(testCase.description);
+        EXPECT_THROW(static_cast<void>(makeLinkedFrameDocument(testCase.links, kUnreachedEndEntry)), integrity_error);
+
+        // Load a frame that ends before the repetition, then extend it to iterate the circular list directly.
+        const auto document = makeLinkedFrameDocument(testCase.links, kFirstEntry);
+        ASSERT_TRUE(document);
+        const auto frame = std::const_pointer_cast<others::Frame>(document->getOthers()->get<others::Frame>(SCORE_PARTID, 1, 0));
+        ASSERT_TRUE(frame);
+        frame->endEntry = kUnreachedEndEntry;
+        std::vector<EntryNumber> visited;
+        try {
+            frame->iterateRawEntries([&](const MusxInstance<Entry>& entry) {
+                visited.push_back(entry->getEntryNumber());
+                return true;
+            });
+            ADD_FAILURE() << "circular entry list was accepted";
+        } catch (const integrity_error& error) {
+            EXPECT_NE(std::string(error.what()).find("repeats entry " + std::to_string(testCase.repeatedEntry) + "."), std::string::npos)
+                << error.what();
+        }
+        EXPECT_EQ(visited, testCase.visitedEntries);
+    }
+}
+
+TEST(EntryTest, NoncircularEntryListsAreIteratedInFull)
+{
+    {
+        SCOPED_TRACE("end entry links into another frame");
+        expectFrameEntries(makeLinkedFrameDocument({{1, 0, 2}, {2, 1, 3}, {3, 2, 4}, {4, 3, 0}}, 3), {1, 2, 3});
+    }
+    {
+        SCOPED_TRACE("end entry links back to the first entry");
+        expectFrameEntries(makeLinkedFrameDocument({{1, 3, 2}, {2, 1, 3}, {3, 2, 1}}, 3), {1, 2, 3});
+    }
+    {
+        SCOPED_TRACE("incorrect previous links");
+        expectFrameEntries(makeLinkedFrameDocument({{1, 3, 2}, {2, 3, 3}, {3, 1, 4}, {4, 3, 0}}, 4), {1, 2, 3, 4});
+    }
+}
+
 TEST(EntryTest, UnlinkedEnharmonicSpelling)
 {
     std::vector<char> xml;
