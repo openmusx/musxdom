@@ -1,8 +1,10 @@
 #pragma once
 
+#include <optional>
 #include <set>
 
 #include "musx/dom/DocumentElement.h"
+#include "musx/dom/Options.h"
 
 namespace musx {
 namespace factory {
@@ -26,6 +28,18 @@ public:
         }
     }
 
+    /// @brief Records the SMPTE start time found outside of @ref dom::options::PlaybackOptions.
+    void registerSmpteStartTime(int smpteStartTime) { m_smpteStartTime = smpteStartTime; }
+
+    /// @brief Records the SMPTE frame rate found outside of @ref dom::options::PlaybackOptions.
+    void registerSmpteTimeType(dom::options::PlaybackOptions::SmpteTimeType smpteTimeType) { m_smpteTimeType = smpteTimeType; }
+
+    /// @brief Returns the recorded SMPTE start time, if any.
+    [[nodiscard]] const std::optional<int>& smpteStartTime() const { return m_smpteStartTime; }
+
+    /// @brief Returns the recorded SMPTE frame rate, if any.
+    [[nodiscard]] const std::optional<dom::options::PlaybackOptions::SmpteTimeType>& smpteTimeType() const { return m_smpteTimeType; }
+
 private:
     friend void resolveFontDefinitions(const dom::DocumentPtr&, const ConstructionContext&);
 
@@ -33,6 +47,8 @@ private:
     [[nodiscard]] const std::set<dom::Cmper>& referencedFontIds() const { return m_referencedFontIds; }
 
     std::set<dom::Cmper> m_referencedFontIds;
+    std::optional<int> m_smpteStartTime;
+    std::optional<dom::options::PlaybackOptions::SmpteTimeType> m_smpteTimeType;
 };
 
 } // namespace factory

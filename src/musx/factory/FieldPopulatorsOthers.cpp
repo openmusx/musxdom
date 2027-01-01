@@ -36,6 +36,7 @@ extern template const XmlEnumMappingElement<ShapeDirection> XmlEnumMapping<Shape
 extern template const XmlEnumMappingElement<LyricTextType> XmlEnumMapping<LyricTextType>::mapping;
 extern template const XmlEnumMappingElement<ShowClefMode> XmlEnumMapping<ShowClefMode>::mapping;
 extern template const XmlEnumMappingElement<StemDirection> XmlEnumMapping<StemDirection>::mapping;
+extern template const XmlEnumMappingElement<options::PlaybackOptions::SmpteTimeType> XmlEnumMapping<options::PlaybackOptions::SmpteTimeType>::mapping;
 extern template const XmlEnumMappingElement<options::TextOptions::HorizontalAlignment> XmlEnumMapping<options::TextOptions::HorizontalAlignment>::mapping;
 extern template const XmlEnumMappingElement<options::TextOptions::VerticalAlignment> XmlEnumMapping<options::TextOptions::VerticalAlignment>::mapping;
 extern template const XmlEnumMappingElement<options::TextOptions::TextJustify> XmlEnumMapping<options::TextOptions::TextJustify>::mapping;
@@ -385,6 +386,47 @@ MUSX_XML_ENUM_MAPPING(musx::dom::others::RepeatTriggerType, {
     // {"always", RepeatTriggerType::Always}, // This is the default and is not known to occur in the XML.
     {"onPass", RepeatTriggerType::OnPass},
     {"untilPass", RepeatTriggerType::UntilPass},
+});
+
+MUSX_XML_ENUM_MAPPING(HumanPlaybackOptions::Preset, {
+    {"none", HumanPlaybackOptions::Preset::None},
+    {"classical", HumanPlaybackOptions::Preset::Classical},
+    {"romantic", HumanPlaybackOptions::Preset::Romantic},
+    {"baroque", HumanPlaybackOptions::Preset::Baroque},
+    {"jazz", HumanPlaybackOptions::Preset::Jazz},
+    {"rock", HumanPlaybackOptions::Preset::Rock},
+    {"blues", HumanPlaybackOptions::Preset::Blues},
+    {"21stCentury", HumanPlaybackOptions::Preset::TwentyFirstCentury},
+    {"custom", HumanPlaybackOptions::Preset::Custom},
+    {"lightWaltz", HumanPlaybackOptions::Preset::LightWaltz},
+    {"vienneseWaltz", HumanPlaybackOptions::Preset::VienneseWaltz},
+    {"latin", HumanPlaybackOptions::Preset::Latin},
+    {"samba", HumanPlaybackOptions::Preset::Samba},
+    {"funk", HumanPlaybackOptions::Preset::Funk},
+    {"ballad", HumanPlaybackOptions::Preset::Ballad},
+    {"reggae", HumanPlaybackOptions::Preset::Reggae},
+    {"pop", HumanPlaybackOptions::Preset::Pop},
+    {"standard", HumanPlaybackOptions::Preset::Standard},
+    {"marchingBand", HumanPlaybackOptions::Preset::MarchingBand}
+});
+
+MUSX_XML_ENUM_MAPPING(PlaybackDataOptions::ExpressionState, {
+    {"chase", PlaybackDataOptions::ExpressionState::Chase},
+    {"new", PlaybackDataOptions::ExpressionState::New},
+    {"useBuf", PlaybackDataOptions::ExpressionState::UseBuffer}
+});
+
+MUSX_XML_ENUM_MAPPING(PlaybackDataOptions::TimeFormat, {
+    {"real", PlaybackDataOptions::TimeFormat::Real},
+    {"smpte", PlaybackDataOptions::TimeFormat::Smpte}
+});
+
+MUSX_XML_ENUM_MAPPING(PlaybackDataOptions::SyncMode, {
+    {"internal", PlaybackDataOptions::SyncMode::Internal},
+    {"none", PlaybackDataOptions::SyncMode::None},
+    {"externalMidiClock", PlaybackDataOptions::SyncMode::ExternalMidiClock},
+    {"externalMtc", PlaybackDataOptions::SyncMode::ExternalMtc},
+    {"externalTap", PlaybackDataOptions::SyncMode::ExternalTap}
 });
 
 MUSX_XML_ENUM_MAPPING(musx::dom::others::PlaybackType, {
@@ -1048,6 +1090,60 @@ MUSX_XML_ELEMENT_ARRAY(PercussionNoteInfo, {
     {"halfNotehead",    [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PercussionNoteInfo>& i) { i->halfNotehead = e->getTextAs<char32_t>(); }},
     {"wholeNotehead",   [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PercussionNoteInfo>& i) { i->wholeNotehead = e->getTextAs<char32_t>(); }},
     {"dwholeNotehead",  [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PercussionNoteInfo>& i) { i->dwholeNotehead = e->getTextAs<char32_t>(); }},
+});
+
+MUSX_XML_ELEMENT_ARRAY(HumanPlaybackOptions, {
+    {"selectedPreset", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->selectedPreset = toEnum<HumanPlaybackOptions::Preset>(e); }},
+    {"pedalMarkings", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->pedalMarkings = populateBoolean(c, e, i); }},
+    {"interpretSlurs", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretSlurs = populateBoolean(c, e, i); }},
+    {"interpretHairpins", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretHairpins = populateBoolean(c, e, i); }},
+    {"interpretGlissandiAndBends", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretGlissandiAndBends = populateBoolean(c, e, i); }},
+    {"interpretAccRallTexts", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretAccRallTexts = populateBoolean(c, e, i); }},
+    {"interpretFermatas", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretFermatas = populateBoolean(c, e, i); }},
+    {"interpretFinalBars", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretFinalBars = populateBoolean(c, e, i); }},
+    {"interpretOrnaments", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretOrnaments = populateBoolean(c, e, i); }},
+    {"emphasizeShortSyncops", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->emphasizeShortSyncops = populateBoolean(c, e, i); }},
+    {"automaticPedaling", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->automaticPedaling = populateBoolean(c, e, i); }},
+    {"automaticPanning", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->automaticPanning = populateBoolean(c, e, i); }},
+    {"stringHarmonics", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->stringHarmonics = populateBoolean(c, e, i); }},
+    {"adjustDottedEighth", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->adjustDottedEighth = populateBoolean(c, e, i); }},
+    {"adjustLonger", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->adjustLonger = populateBoolean(c, e, i); }},
+    {"baroqueStyle", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->baroqueStyle = populateBoolean(c, e, i); }},
+    {"automaticEspressivo", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->automaticEspressivo = populateBoolean(c, e, i); }},
+    {"detectAccompaniment", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->detectAccompaniment = populateBoolean(c, e, i); }},
+    {"adjustChordBalance", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->adjustChordBalance = populateBoolean(c, e, i); }},
+    {"softenBasses", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->softenBasses = populateBoolean(c, e, i); }},
+    {"autoDetectSolo", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->autoDetectSolo = populateBoolean(c, e, i); }},
+    {"vienneseWaltzFeel", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->vienneseWaltzFeel = populateBoolean(c, e, i); }},
+    {"interpretCadences", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->interpretCadences = populateBoolean(c, e, i); }},
+    {"strumChords", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->strumChords = populateBoolean(c, e, i); }},
+    {"exactDrumRolls", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->exactDrumRolls = populateBoolean(c, e, i); }},
+    {"rhythmicFeel", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->rhythmicFeel = e->getTextAs<int>(); }},
+    {"rhythmicAccents", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->rhythmicAccents = e->getTextAs<int>(); }},
+    {"rubato", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->rubato = e->getTextAs<int>(); }},
+    {"reverb", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->reverb = e->getTextAs<int>(); }},
+    {"swing", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->swing = e->getTextAs<int>(); }},
+    {"mood", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<HumanPlaybackOptions>& i) { i->mood = e->getTextAs<int>(); }},
+});
+
+MUSX_XML_ELEMENT_ARRAY(PlaybackDataOptions, {
+    // The SMPTE values belong to PlaybackOptions, which receives them when the document is finalized.
+    {"smpteStartTime", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>&) { c.registerSmpteStartTime(e->getTextAs<int>()); }},
+    {"exprState", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->expressionState = toEnum<PlaybackDataOptions::ExpressionState>(e); }},
+    {"pbcTimeFormat", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->timeFormat = toEnum<PlaybackDataOptions::TimeFormat>(e); }},
+    {"smpteTimeType", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>&) { c.registerSmpteTimeType(toEnum<options::PlaybackOptions::SmpteTimeType>(e)); }},
+    {"playSyncMode", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->syncMode = toEnum<PlaybackDataOptions::SyncMode>(e); }},
+    {"sendMidiSyncPatchChanges", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->sendMidiSyncPatchChanges = populateBoolean(c, e, i); }},
+    {"sendMidiSyncContinuousData", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->sendMidiSyncContinuousData = populateBoolean(c, e, i); }},
+    {"resetRepeats", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->resetRepeats = populateBoolean(c, e, i); }},
+    {"scrollingPlayback", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->scrollingPlayback = populateBoolean(c, e, i); }},
+    {"midiExpressions", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->midiExpressions = populateBoolean(c, e, i); }},
+    {"tempoChanges", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->tempoChanges = populateBoolean(c, e, i); }},
+    {"sendPatchesBeforePlay", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->sendPatchesBeforePlay = populateBoolean(c, e, i); }},
+    {"noteDurations", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->noteDurations = populateBoolean(c, e, i); }},
+    {"keyVelocities", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->keyVelocities = populateBoolean(c, e, i); }},
+    {"movieStartTimeInMovie", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->movieStartTimeInMovie = e->getTextAs<int>(); }},
+    {"movieStartTimeInDoc", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackDataOptions>& i) { i->movieStartTimeInDoc = e->getTextAs<int>(); }},
 });
 
 MUSX_XML_ELEMENT_ARRAY(PlaybackRoute, {

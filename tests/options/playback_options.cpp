@@ -237,3 +237,48 @@ TEST(PlaybackOptionsTest, EnumValues)
         EXPECT_EQ(playback->smpteTimeType, expected) << text;
     }
 }
+
+TEST(PlaybackOptionsTest, SmpteValuesFromPlayDefs)
+{
+    using SmpteTimeType = PlaybackOptions::SmpteTimeType;
+    const auto getOptions = [](const std::string& optionsXml, const std::string& playDefsXml) {
+        const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><finale><options>" + optionsXml
+            + "</options><others><playDefs cmper=\"0\">" + playDefsXml + "</playDefs></others></finale>";
+        return musx::factory::DocumentFactory::create<musx::xml::tinyxml2::Document>(xml)->getOptions()->get<PlaybackOptions>();
+    };
+    const std::string playDefs = "<smpteStartTime>5000</smpteStartTime><smpteTimeType>30Drop</smpteTimeType>";
+    {
+        SCOPED_TRACE("omitted from playbackOptions");
+        const auto playback = getOptions("<playbackOptions><beatsPerMinute>96</beatsPerMinute></playbackOptions>", playDefs);
+        ASSERT_TRUE(playback);
+        EXPECT_EQ(playback->smpteStartTime, 5000);
+        EXPECT_EQ(playback->smpteTimeType, SmpteTimeType::Fps30Drop);
+        EXPECT_EQ(playback->beatsPerMinute, 96);
+    }
+    {
+        SCOPED_TRACE("present in playbackOptions");
+        const auto playback = getOptions("<playbackOptions><smpteTimeType>25</smpteTimeType>"
+            "<smpteStartTime>7000</smpteStartTime></playbackOptions>", playDefs);
+        ASSERT_TRUE(playback);
+        EXPECT_EQ(playback->smpteStartTime, 7000);
+        EXPECT_EQ(playback->smpteTimeType, SmpteTimeType::Fps25);
+    }
+    {
+        SCOPED_TRACE("omitted from both");
+        const auto playback = getOptions("<playbackOptions/>", "");
+        ASSERT_TRUE(playback);
+        EXPECT_EQ(playback->smpteStartTime, 0);
+        EXPECT_EQ(playback->smpteTimeType, SmpteTimeType::Fps24);
+    }
+    EXPECT_FALSE(getOptions("", playDefs));
+    {
+        SCOPED_TRACE("others precede options");
+        const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><finale><others><playDefs cmper=\"0\">" + playDefs
+            + "</playDefs></others><options><playbackOptions/></options></finale>";
+        const auto doc = musx::factory::DocumentFactory::create<musx::xml::tinyxml2::Document>(xml);
+        const auto playback = doc->getOptions()->get<PlaybackOptions>();
+        ASSERT_TRUE(playback);
+        EXPECT_EQ(playback->smpteStartTime, 5000);
+        EXPECT_EQ(playback->smpteTimeType, SmpteTimeType::Fps30Drop);
+    }
+}

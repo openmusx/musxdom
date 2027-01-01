@@ -292,6 +292,21 @@ void resolveStaffStyleAssigns(const dom::DocumentPtr& document)
     }
 }
 
+void resolvePlaybackOptions(const dom::DocumentPtr& document, ConstructionContext& context)
+{
+    using dom::options::PlaybackOptions;
+    const auto options = document->getOptions()->get<PlaybackOptions>();
+    if (!options) return;
+    // An omitted value is indistinguishable from an explicit default, and either one yields to a value recorded elsewhere.
+    auto* const mutableOptions = const_cast<PlaybackOptions*>(options.get());
+    if (options->smpteStartTime == 0) {
+        mutableOptions->smpteStartTime = context.smpteStartTime().value_or(options->smpteStartTime);
+    }
+    if (options->smpteTimeType == PlaybackOptions::SmpteTimeType{}) {
+        mutableOptions->smpteTimeType = context.smpteTimeType().value_or(options->smpteTimeType);
+    }
+}
+
 template <typename Function>
 Resolver makeResolver(Function function)
 {
@@ -314,6 +329,7 @@ const std::vector<std::pair<std::string_view, Resolver>>& resolvers()
         {dom::texts::LyricsVerse::XmlNodeName, makeResolver(resolveLyrics<dom::texts::LyricsVerse>)},
         {dom::others::MarkingCategory::XmlNodeName, makeResolver(resolveMarkingCategories)},
         {dom::others::Measure::XmlNodeName, makeResolver(dom::others::Measure::checkMeasureCmperSequence)},
+        {dom::options::PlaybackOptions::XmlNodeName, resolvePlaybackOptions},
         {dom::others::MultiStaffGroupId::XmlNodeName, makeResolver(resolveMultiStaffGroupIds)},
         {dom::others::MultiStaffInstrumentGroup::XmlNodeName,
             makeResolver(resolveMultiStaffInstrumentGroups)},

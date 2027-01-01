@@ -341,8 +341,10 @@ public:
 
     /// @brief Calculates the tempo at which the document starts, before any expression is considered.
     /// @details This is the tempo of an absolute @ref others::TempoChange at the start of the first measure, or else
-    /// the tempo in @ref options::PlaybackOptions. Callers must check for themselves whether an expression at the
-    /// start of the first measure sets a different tempo.
+    /// the tempo in @ref options::PlaybackOptions. Tempo changes are disregarded if
+    /// @ref others::PlaybackDataOptions::tempoChanges is false or if @ref others::HumanPlaybackOptions::selectedPreset is
+    /// anything other than @ref others::HumanPlaybackOptions::Preset::None. Callers must
+    /// check for themselves whether an expression at the start of the first measure sets a different tempo.
     /// @return The starting tempo, or std::nullopt if the document has no positive tempo in either place. Both values of
     /// a returned tempo are positive.
     [[nodiscard]]

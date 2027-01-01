@@ -33,6 +33,159 @@ namespace dom {
 namespace others {
 
 /**
+ * @class HumanPlaybackOptions
+ * @brief The Human Playback style selected for the document, and the settings of a custom style.
+ *
+ * The document's instance has cmper 1. The members other than #selectedPreset are the settings of
+ * #Preset::Custom. Quoted names are labels from the "Custom Style" dialog.
+ *
+ * This class is identified by the XML node name "hpOptions".
+ */
+class HumanPlaybackOptions : public OthersBase
+{
+public:
+    /** @brief Constructor function. */
+    explicit HumanPlaybackOptions(const DocumentWeakPtr& document, Cmper partId, ShareMode shareMode, Cmper cmper)
+        : OthersBase(document, partId, shareMode, cmper) {}
+
+    /**
+     * @enum Preset
+     * @brief The Human Playback styles.
+     */
+    enum class Preset
+    {
+        None,               ///< Human Playback is off.
+        Classical,          ///< (xml value is "classical")
+        Romantic,           ///< (xml value is "romantic")
+        Baroque,            ///< (xml value is "baroque")
+        Jazz,               ///< (xml value is "jazz")
+        Rock,               ///< (xml value is "rock")
+        Blues,              ///< (xml value is "blues")
+        TwentyFirstCentury, ///< (xml value is "21stCentury")
+        Custom,             ///< The style is defined by the other members of this class. (xml value is "custom")
+        LightWaltz,         ///< (xml value is "lightWaltz")
+        VienneseWaltz,      ///< (xml value is "vienneseWaltz")
+        Latin,              ///< (xml value is "latin")
+        Samba,              ///< (xml value is "samba")
+        Funk,               ///< (xml value is "funk")
+        Ballad,             ///< (xml value is "ballad")
+        Reggae,             ///< (xml value is "reggae")
+        Pop,                ///< (xml value is "pop")
+        Standard,           ///< (xml value is "standard")
+        MarchingBand        ///< (xml value is "marchingBand")
+    };
+
+    Preset selectedPreset{};             ///< The selected Human Playback style.
+    bool pedalMarkings{};                ///< "Pedal Markings"
+    bool interpretSlurs{};               ///< "Slurs"
+    bool interpretHairpins{};            ///< "Hairpins & Dynamics"
+    bool interpretGlissandiAndBends{};   ///< "Glissandi & Bends"
+    bool interpretAccRallTexts{};        ///< "Tempo Changes"
+    bool interpretFermatas{};            ///< "Fermatas"
+    bool interpretFinalBars{};           ///< "Final Bars"
+    bool interpretOrnaments{};           ///< "Ornaments & Tremolos"
+    bool emphasizeShortSyncops{};        ///< "Short Syncopation & Off Beats"
+    bool automaticPedaling{};            ///< "Automatic Piano Pedaling"
+    bool automaticPanning{};             ///< Whether panning is automatic.
+    bool stringHarmonics{};              ///< "Play String Harmonics"
+    bool adjustDottedEighth{};           ///< "Adjust Dotted 8th-16th / Triplet"
+    bool adjustLonger{};                 ///< Whether #adjustDottedEighth lengthens the dotted note rather than shortening it.
+    bool baroqueStyle{};                 ///< "Baroque Ornaments & Grace Notes"
+    bool automaticEspressivo{};          ///< "Automatic Expression"
+    bool detectAccompaniment{};          ///< "Soften Accompaniment"
+    bool adjustChordBalance{};           ///< "Chord Balance"
+    bool softenBasses{};                 ///< "Soften Piano Basses"
+    bool autoDetectSolo{};               ///< "Detect Solo Instruments"
+    bool vienneseWaltzFeel{};            ///< "Viennese Waltz Feel"
+    bool interpretCadences{};            ///< "Interpret Harmonic Cadences"
+    bool strumChords{};                  ///< "Strum Plucked String Chords"
+    bool exactDrumRolls{};               ///< "Play 32nd Note Rolls Exactly"
+    int rhythmicFeel{};                  ///< "Rhythmic Feel"
+    int rhythmicAccents{};               ///< "Rhythmic Accents"
+    int rubato{};                        ///< "Rubato"
+    int reverb{};                        ///< The reverb setting.
+    int swing{};                         ///< "Swing"
+    int mood{};                          ///< "Mood"
+
+    constexpr static Cmper DocumentCmper = 1; ///< The cmper of the instance that applies to the document.
+
+    constexpr static std::string_view XmlNodeName = "hpOptions"; ///< The XML node name for this type.
+    static const xml::XmlElementArray<HumanPlaybackOptions>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
+};
+
+/**
+ * @class PlaybackDataOptions
+ * @brief Options controlling which kinds of data are played back, and how playback is synchronized.
+ *
+ * The document's instance has cmper 0. The xml nodes `<smpteTimeType>` and `<smpteStartTime>` are not represented here.
+ * They supply @ref options::PlaybackOptions::smpteTimeType and @ref options::PlaybackOptions::smpteStartTime when the
+ * "playbackOptions" node omits them.
+ *
+ * This class is identified by the XML node name "playDefs".
+ */
+class PlaybackDataOptions : public OthersBase
+{
+public:
+    /** @brief Constructor function. */
+    explicit PlaybackDataOptions(const DocumentWeakPtr& document, Cmper partId, ShareMode shareMode, Cmper cmper)
+        : OthersBase(document, partId, shareMode, cmper) {}
+
+    /**
+     * @enum ExpressionState
+     * @brief How the expression state is established when playback starts.
+     */
+    enum class ExpressionState
+    {
+        Chase,      ///< (Default value may not appear in xml.)
+        New,        ///< (xml value is "new")
+        UseBuffer   ///< (xml value is "useBuf")
+    };
+
+    /**
+     * @enum TimeFormat
+     * @brief The time format displayed in the Playback Controls.
+     */
+    enum class TimeFormat
+    {
+        Real,   ///< Real time. (Default value may not appear in xml.)
+        Smpte   ///< SMPTE time.
+    };
+
+    /**
+     * @enum SyncMode
+     * @brief The source to which playback is synchronized.
+     */
+    enum class SyncMode
+    {
+        Internal,           ///< Internal synchronization. (Default value may not appear in xml.)
+        None,               ///< No synchronization.
+        ExternalMidiClock,  ///< External MIDI clock.
+        ExternalMtc,        ///< External MIDI time code.
+        ExternalTap         ///< External tap.
+    };
+
+    ExpressionState expressionState{};  ///< How the expression state is established. (xml node is `<exprState>`)
+    TimeFormat timeFormat{};            ///< Time format of the Playback Controls. (xml node is `<pbcTimeFormat>`)
+    SyncMode syncMode{};                ///< Synchronization source. (xml node is `<playSyncMode>`)
+    bool sendMidiSyncPatchChanges{};    ///< Whether to send patch changes with MIDI sync.
+    bool sendMidiSyncContinuousData{};  ///< Whether to send continuous data with MIDI sync.
+    bool resetRepeats{};                ///< Whether to reset repeats when playback starts.
+    bool scrollingPlayback{};           ///< Whether the view scrolls during playback.
+    bool midiExpressions{};             ///< Whether to play continuous data captured in the MIDI tool.
+    bool tempoChanges{};                ///< Whether to play @ref TempoChange values.
+    bool sendPatchesBeforePlay{};       ///< Whether to send patches before playback starts.
+    bool noteDurations{};               ///< Whether to play captured note durations.
+    bool keyVelocities{};               ///< Whether to play captured key velocities.
+    int movieStartTimeInMovie{};        ///< Start time within the movie.
+    int movieStartTimeInDoc{};          ///< Start time of the movie within the document.
+
+    constexpr static Cmper DocumentCmper = 0; ///< The cmper of the instance that applies to the document.
+
+    constexpr static std::string_view XmlNodeName = "playDefs"; ///< The XML node name for this type.
+    static const xml::XmlElementArray<PlaybackDataOptions>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
+};
+
+/**
  * @class PlaybackRoute
  * @brief Defines the playback destination assigned to one or more staff playback streams.
  *

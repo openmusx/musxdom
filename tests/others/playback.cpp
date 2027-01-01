@@ -161,3 +161,115 @@ TEST(PlaybackTest, StaffPlaybackRouteName)
     ASSERT_TRUE(noRouteStaff);
     EXPECT_TRUE(noRouteStaff->getPlaybackRouteName().empty());
 }
+
+TEST(PlaybackTest, PopulateHumanPlaybackOptions)
+{
+    constexpr static musxtest::string_view xml = R"xml(
+<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <hpOptions cmper="1">
+      <selectedPreset>21stCentury</selectedPreset>
+      <pedalMarkings/>
+      <interpretSlurs/>
+      <interpretHairpins/>
+      <interpretGlissandiAndBends/>
+      <interpretAccRallTexts/>
+      <interpretFermatas/>
+      <interpretFinalBars/>
+      <interpretOrnaments/>
+      <emphasizeShortSyncops/>
+      <automaticPedaling/>
+      <automaticPanning/>
+      <stringHarmonics/>
+      <adjustDottedEighth/>
+      <adjustLonger/>
+      <baroqueStyle/>
+      <automaticEspressivo/>
+      <detectAccompaniment/>
+      <adjustChordBalance/>
+      <softenBasses/>
+      <autoDetectSolo/>
+      <vienneseWaltzFeel/>
+      <interpretCadences/>
+      <strumChords/>
+      <exactDrumRolls/>
+      <rhythmicFeel>1</rhythmicFeel>
+      <rhythmicAccents>2</rhythmicAccents>
+      <rubato>3</rubato>
+      <reverb>4</reverb>
+      <swing>5</swing>
+      <mood>6</mood>
+    </hpOptions>
+  </others>
+</finale>
+)xml";
+    const auto doc = musx::factory::DocumentFactory::create<musx::xml::tinyxml2::Document>(xml);
+    const auto options = doc->getOthers()->get<others::HumanPlaybackOptions>(SCORE_PARTID, others::HumanPlaybackOptions::DocumentCmper);
+    ASSERT_TRUE(options);
+    EXPECT_EQ(options->selectedPreset, others::HumanPlaybackOptions::Preset::TwentyFirstCentury);
+    EXPECT_TRUE(options->pedalMarkings);
+    EXPECT_TRUE(options->interpretSlurs);
+    EXPECT_TRUE(options->interpretHairpins);
+    EXPECT_TRUE(options->interpretGlissandiAndBends);
+    EXPECT_TRUE(options->interpretAccRallTexts);
+    EXPECT_TRUE(options->interpretFermatas);
+    EXPECT_TRUE(options->interpretFinalBars);
+    EXPECT_TRUE(options->interpretOrnaments);
+    EXPECT_TRUE(options->emphasizeShortSyncops);
+    EXPECT_TRUE(options->automaticPedaling);
+    EXPECT_TRUE(options->automaticPanning);
+    EXPECT_TRUE(options->stringHarmonics);
+    EXPECT_TRUE(options->adjustDottedEighth);
+    EXPECT_TRUE(options->adjustLonger);
+    EXPECT_TRUE(options->baroqueStyle);
+    EXPECT_TRUE(options->automaticEspressivo);
+    EXPECT_TRUE(options->detectAccompaniment);
+    EXPECT_TRUE(options->adjustChordBalance);
+    EXPECT_TRUE(options->softenBasses);
+    EXPECT_TRUE(options->autoDetectSolo);
+    EXPECT_TRUE(options->vienneseWaltzFeel);
+    EXPECT_TRUE(options->interpretCadences);
+    EXPECT_TRUE(options->strumChords);
+    EXPECT_TRUE(options->exactDrumRolls);
+    EXPECT_EQ(options->rhythmicFeel, 1);
+    EXPECT_EQ(options->rhythmicAccents, 2);
+    EXPECT_EQ(options->rubato, 3);
+    EXPECT_EQ(options->reverb, 4);
+    EXPECT_EQ(options->swing, 5);
+    EXPECT_EQ(options->mood, 6);
+}
+
+TEST(PlaybackTest, PopulatePlaybackDataOptions)
+{
+    constexpr static musxtest::string_view xml = R"xml(
+<?xml version="1.0" encoding="UTF-8"?>
+<finale>
+  <others>
+    <playDefs cmper="0">
+      <smpteStartTime>0</smpteStartTime>
+      <exprState>useBuf</exprState>
+      <pbcTimeFormat>smpte</pbcTimeFormat>
+      <smpteTimeType>30</smpteTimeType>
+      <playSyncMode>externalMtc</playSyncMode>
+      <scrollingPlayback/>
+      <tempoChanges/>
+      <movieStartTimeInMovie>11</movieStartTimeInMovie>
+      <movieStartTimeInDoc>12</movieStartTimeInDoc>
+    </playDefs>
+  </others>
+</finale>
+)xml";
+    const auto doc = musx::factory::DocumentFactory::create<musx::xml::tinyxml2::Document>(xml);
+    const auto options = doc->getOthers()->get<others::PlaybackDataOptions>(SCORE_PARTID, others::PlaybackDataOptions::DocumentCmper);
+    ASSERT_TRUE(options);
+    EXPECT_EQ(options->expressionState, others::PlaybackDataOptions::ExpressionState::UseBuffer);
+    EXPECT_EQ(options->timeFormat, others::PlaybackDataOptions::TimeFormat::Smpte);
+    EXPECT_EQ(options->syncMode, others::PlaybackDataOptions::SyncMode::ExternalMtc);
+    EXPECT_TRUE(options->scrollingPlayback);
+    EXPECT_TRUE(options->tempoChanges);
+    EXPECT_FALSE(options->keyVelocities);
+    EXPECT_FALSE(options->noteDurations);
+    EXPECT_EQ(options->movieStartTimeInMovie, 11);
+    EXPECT_EQ(options->movieStartTimeInDoc, 12);
+}
