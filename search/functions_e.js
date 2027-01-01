@@ -38,11 +38,12 @@ var searchData=
   ['pianobracebracketoptions_35',['PianoBraceBracketOptions',['../classmusx_1_1dom_1_1options_1_1PianoBraceBracketOptions.html#a51d77142d65ca9b0ce116347b08df22d',1,'musx::dom::options::PianoBraceBracketOptions']]],
   ['pitch_36',['Pitch',['../structmusic__theory_1_1Pitch.html#a4f6043243691e1a652b488ebc855a742',1,'music_theory::Pitch::Pitch()=default'],['../structmusic__theory_1_1Pitch.html#a75dd7e1355d0f4dfb8bea60195ce4727',1,'music_theory::Pitch::Pitch(NoteName pitchName, int pitchOctave, int pitchAlteration=0)']]],
   ['plaintextfromchunks_37',['plainTextFromChunks',['../classmusx_1_1util_1_1EnigmaString.html#ac48816ba74d7c6df14c74e361e77a455',1,'musx::util::EnigmaString']]],
-  ['playbackoptions_38',['PlaybackOptions',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a6167b20d046327731a968d9081352e5d',1,'musx::dom::options::PlaybackOptions']]],
-  ['playbackresourcefile_39',['PlaybackResourceFile',['../structmusx_1_1factory_1_1PlaybackResourceFile.html#ac56ed097207b5bcec376e0358a4e8ea2',1,'musx::factory::PlaybackResourceFile::PlaybackResourceFile(std::string name, const void *bytes, size_t byteCount)'],['../structmusx_1_1factory_1_1PlaybackResourceFile.html#a981612ab65b6190f515f7ff52e7d092b',1,'musx::factory::PlaybackResourceFile::PlaybackResourceFile(std::string name, const Container &amp;bytes)']]],
-  ['playbackresources_40',['PlaybackResources',['../classmusx_1_1dom_1_1PlaybackResources.html#adcbeb950507aa3fe4aec107059cf8036',1,'musx::dom::PlaybackResources']]],
-  ['playbackroute_41',['PlaybackRoute',['../classmusx_1_1dom_1_1others_1_1PlaybackRoute.html#abd40523ba556b629682ea5509ed58074',1,'musx::dom::others::PlaybackRoute']]],
-  ['playbackroutename_42',['PlaybackRouteName',['../classmusx_1_1dom_1_1others_1_1PlaybackRouteName.html#a422521b3cff8c98bbbfe110d48ae6dcf',1,'musx::dom::others::PlaybackRouteName']]],
-  ['positivemodulus_43',['positiveModulus',['../namespacemusic__theory.html#ad044685489c9b3d008be12762a490463',1,'music_theory']]],
-  ['presetarrowheadassvg_44',['presetArrowheadAsSvg',['../classmusx_1_1util_1_1SvgConvert.html#a2618282059e8a4a05b4b54f52048adf0',1,'musx::util::SvgConvert']]]
+  ['playbackdataoptions_38',['PlaybackDataOptions',['../classmusx_1_1dom_1_1others_1_1PlaybackDataOptions.html#abb7e368740c6450e4f44ea3d6a93c2ae',1,'musx::dom::others::PlaybackDataOptions']]],
+  ['playbackoptions_39',['PlaybackOptions',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a6167b20d046327731a968d9081352e5d',1,'musx::dom::options::PlaybackOptions']]],
+  ['playbackresourcefile_40',['PlaybackResourceFile',['../structmusx_1_1factory_1_1PlaybackResourceFile.html#ac56ed097207b5bcec376e0358a4e8ea2',1,'musx::factory::PlaybackResourceFile::PlaybackResourceFile(std::string name, const void *bytes, size_t byteCount)'],['../structmusx_1_1factory_1_1PlaybackResourceFile.html#a981612ab65b6190f515f7ff52e7d092b',1,'musx::factory::PlaybackResourceFile::PlaybackResourceFile(std::string name, const Container &amp;bytes)']]],
+  ['playbackresources_41',['PlaybackResources',['../classmusx_1_1dom_1_1PlaybackResources.html#adcbeb950507aa3fe4aec107059cf8036',1,'musx::dom::PlaybackResources']]],
+  ['playbackroute_42',['PlaybackRoute',['../classmusx_1_1dom_1_1others_1_1PlaybackRoute.html#abd40523ba556b629682ea5509ed58074',1,'musx::dom::others::PlaybackRoute']]],
+  ['playbackroutename_43',['PlaybackRouteName',['../classmusx_1_1dom_1_1others_1_1PlaybackRouteName.html#a422521b3cff8c98bbbfe110d48ae6dcf',1,'musx::dom::others::PlaybackRouteName']]],
+  ['positivemodulus_44',['positiveModulus',['../namespacemusic__theory.html#ad044685489c9b3d008be12762a490463',1,'music_theory']]],
+  ['presetarrowheadassvg_45',['presetArrowheadAsSvg',['../classmusx_1_1util_1_1SvgConvert.html#a2618282059e8a4a05b4b54f52048adf0',1,'musx::util::SvgConvert']]]
 ];

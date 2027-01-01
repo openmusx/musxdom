@@ -425,7 +425,7 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>musx::factory::Docum
 </div><div class="memdoc">
 
 <p>Calculates the tempo at which the document starts, before any expression is considered. </p>
-<p>This is the tempo of an absolute <a class="el" href="classmusx_1_1dom_1_1others_1_1TempoChange.html">others::TempoChange</a> at the start of the first measure, or else the tempo in <a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html">options::PlaybackOptions</a>. Callers must check for themselves whether an expression at the start of the first measure sets a different tempo. </p><dl class="section return"><dt>Returns</dt><dd>The starting tempo, or std::nullopt if the document has no positive tempo in either place. Both values of a returned tempo are positive. </dd></dl>
+<p>This is the tempo of an absolute <a class="el" href="classmusx_1_1dom_1_1others_1_1TempoChange.html">others::TempoChange</a> at the start of the first measure, or else the tempo in <a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html">options::PlaybackOptions</a>. <a class="el" href="structmusx_1_1dom_1_1Tempo.html" title="A tempo, as a number of beats per minute and the duration of the beat.">Tempo</a> changes are disregarded if <a class="el" href="classmusx_1_1dom_1_1others_1_1PlaybackDataOptions.html#a8c48d8b5d1c43bcef0bdf521ead9c733">others::PlaybackDataOptions::tempoChanges</a> is false. Callers must check for themselves whether an expression at the start of the first measure sets a different tempo. </p><dl class="section return"><dt>Returns</dt><dd>The starting tempo, or std::nullopt if neither source supplies a positive tempo. Both values of a returned tempo are positive. </dd></dl>
 
 </div>
 </div>

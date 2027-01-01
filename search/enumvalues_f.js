@@ -23,5 +23,6 @@ var searchData=
   ['playtempotoolchanges_20',['PlayTempoToolChanges',['../namespacemusx_1_1dom_1_1others.html#a8ca1afe21691e4db1cdfd8b62344ecfeaa0cbb728784176e49dae513294122965',1,'musx::dom::others']]],
   ['plus_21',['Plus',['../classmusx_1_1dom_1_1others_1_1ChordSuffixElement.html#ad089ab13497a1e9197571632e31c2757a32ba78fe43257d3e7f88e3935a8ea0d4',1,'musx::dom::others::ChordSuffixElement']]],
   ['points_22',['Points',['../classmusx_1_1util_1_1SvgConvert.html#aec8aa781edbb07156c2299287a118e7ba75dd5f1160a3f02b6fae89c54361a1b3',1,'musx::util::SvgConvert']]],
-  ['positioninmeasure_23',['PositionInMeasure',['../classmusx_1_1dom_1_1others_1_1MeasureExprAssign.html#ac9f93b9b37f2319e87e8c33ec0bed159ae7fc6b9e306b7c9b939b8caca872a9e0',1,'musx::dom::others::MeasureExprAssign']]]
+  ['pop_23',['Pop',['../classmusx_1_1dom_1_1others_1_1HumanPlaybackOptions.html#a24509c984b8d1c3e75dcf5bb363d24c8a0ae61bd0474e04c9f1195d4baa0213a0',1,'musx::dom::others::HumanPlaybackOptions']]],
+  ['positioninmeasure_24',['PositionInMeasure',['../classmusx_1_1dom_1_1others_1_1MeasureExprAssign.html#ac9f93b9b37f2319e87e8c33ec0bed159ae7fc6b9e306b7c9b939b8caca872a9e0',1,'musx::dom::others::MeasureExprAssign']]]
 ];

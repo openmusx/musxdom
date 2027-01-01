@@ -166,6 +166,8 @@ var annotated_dup =
           [ "TimeCompositeUpper", "classmusx_1_1dom_1_1others_1_1TimeCompositeUpper.html", "classmusx_1_1dom_1_1others_1_1TimeCompositeUpper" ],
           [ "TonalCenterFlats", "classmusx_1_1dom_1_1others_1_1TonalCenterFlats.html", "classmusx_1_1dom_1_1others_1_1TonalCenterFlats" ],
           [ "TonalCenterSharps", "classmusx_1_1dom_1_1others_1_1TonalCenterSharps.html", "classmusx_1_1dom_1_1others_1_1TonalCenterSharps" ],
+          [ "HumanPlaybackOptions", "classmusx_1_1dom_1_1others_1_1HumanPlaybackOptions.html", "classmusx_1_1dom_1_1others_1_1HumanPlaybackOptions" ],
+          [ "PlaybackDataOptions", "classmusx_1_1dom_1_1others_1_1PlaybackDataOptions.html", "classmusx_1_1dom_1_1others_1_1PlaybackDataOptions" ],
           [ "PlaybackRoute", "classmusx_1_1dom_1_1others_1_1PlaybackRoute.html", "classmusx_1_1dom_1_1others_1_1PlaybackRoute" ],
           [ "PlaybackRouteName", "classmusx_1_1dom_1_1others_1_1PlaybackRouteName.html", "classmusx_1_1dom_1_1others_1_1PlaybackRouteName" ],
           [ "StaffPlayData", "classmusx_1_1dom_1_1others_1_1StaffPlayData.html", "classmusx_1_1dom_1_1others_1_1StaffPlayData" ],

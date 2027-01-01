@@ -12,5 +12,6 @@ var searchData=
   ['positioningstyle_9',['PositioningStyle',['../classmusx_1_1dom_1_1options_1_1TupletOptions.html#a07f9dcf4a252cd8a45df30e4f9d95ec6',1,'musx::dom::options::TupletOptions']]],
   ['positioningtype_10',['PositioningType',['../classmusx_1_1dom_1_1others_1_1Measure.html#a1a2145e4dfc1cbddbb720b384c2fd88f',1,'musx::dom::others::Measure']]],
   ['poundreplaceoption_11',['PoundReplaceOption',['../classmusx_1_1dom_1_1others_1_1TextRepeatDef.html#a24e2fea767899e030dd840a541248473',1,'musx::dom::others::TextRepeatDef']]],
-  ['prefix_12',['Prefix',['../classmusx_1_1dom_1_1others_1_1ChordSuffixElement.html#ad089ab13497a1e9197571632e31c2757',1,'musx::dom::others::ChordSuffixElement']]]
+  ['prefix_12',['Prefix',['../classmusx_1_1dom_1_1others_1_1ChordSuffixElement.html#ad089ab13497a1e9197571632e31c2757',1,'musx::dom::others::ChordSuffixElement']]],
+  ['preset_13',['Preset',['../classmusx_1_1dom_1_1others_1_1HumanPlaybackOptions.html#a24509c984b8d1c3e75dcf5bb363d24c8',1,'musx::dom::others::HumanPlaybackOptions']]]
 ];

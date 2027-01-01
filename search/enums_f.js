@@ -26,5 +26,6 @@ var searchData=
   ['stemselection_23',['StemSelection',['../classmusx_1_1dom_1_1EntryDetailsBase.html#a91249025ef9184270efb1e8a749727ca',1,'musx::dom::EntryDetailsBase']]],
   ['svgunit_24',['SvgUnit',['../classmusx_1_1util_1_1SvgConvert.html#aec8aa781edbb07156c2299287a118e7b',1,'musx::util::SvgConvert']]],
   ['syllableposstyletype_25',['SyllablePosStyleType',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#af8f5c0bceb30383a2c1fa569c63192be',1,'musx::dom::options::LyricOptions']]],
-  ['systembreaktype_26',['SystemBreakType',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::dom::others::SmartShape::SystemBreakType'],['../classmusx_1_1util_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::util::SmartShape::SystemBreakType']]]
+  ['syncmode_26',['SyncMode',['../classmusx_1_1dom_1_1others_1_1PlaybackDataOptions.html#a114c685cbf0a99fd43198f00930b84fa',1,'musx::dom::others::PlaybackDataOptions']]],
+  ['systembreaktype_27',['SystemBreakType',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::dom::others::SmartShape::SystemBreakType'],['../classmusx_1_1util_1_1SmartShape.html#a32fe76ae46a68c0b50e282c7918bed54',1,'musx::util::SmartShape::SystemBreakType']]]
 ];

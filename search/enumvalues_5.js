@@ -21,5 +21,6 @@ var searchData=
   ['frame_18',['Frame',['../classmusx_1_1dom_1_1others_1_1ShapeDef.html#a4e05317e58b0ffb056cf6db866448621a3bb3e8c8a24891ba0f7608bcc96f8b0a',1,'musx::dom::others::ShapeDef']]],
   ['frenchviolin_19',['FrenchViolin',['../namespacemusx_1_1dom.html#a86d8f1c0b9cc21018e4d1257c193f67fa6ba2f2262fc4e8d7bcd5a9bda069a278',1,'musx::dom']]],
   ['fretboard_20',['Fretboard',['../classmusx_1_1dom_1_1options_1_1FontOptions.html#a794a0a1c04e4b92a27daee007bd5694aafdd6e419610999cabe2ad5d7c4822e17',1,'musx::dom::options::FontOptions::Fretboard'],['../classmusx_1_1dom_1_1others_1_1ShapeDef.html#a4e05317e58b0ffb056cf6db866448621afdd6e419610999cabe2ad5d7c4822e17',1,'musx::dom::others::ShapeDef::Fretboard']]],
-  ['full_21',['Full',['../classmusx_1_1dom_1_1options_1_1TextOptions.html#af6f614ae053143877dcf70e44023feb3abbd47109890259c0127154db1af26c75',1,'musx::dom::options::TextOptions']]]
+  ['full_21',['Full',['../classmusx_1_1dom_1_1options_1_1TextOptions.html#af6f614ae053143877dcf70e44023feb3abbd47109890259c0127154db1af26c75',1,'musx::dom::options::TextOptions']]],
+  ['funk_22',['Funk',['../classmusx_1_1dom_1_1others_1_1HumanPlaybackOptions.html#a24509c984b8d1c3e75dcf5bb363d24c8a028b289d57e29420aed7d6e1763e1a83',1,'musx::dom::others::HumanPlaybackOptions']]]
 ];

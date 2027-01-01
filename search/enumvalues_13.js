@@ -14,8 +14,9 @@ var searchData=
   ['untilpass_11',['UntilPass',['../namespacemusx_1_1dom_1_1others.html#aeecd954125aace2233c1d1320a910f3cae70900d6d341d1555b4f9430522537e2',1,'musx::dom::others']]],
   ['up_12',['Up',['../classmusx_1_1util_1_1Stem.html#a0d616808b068a2094bc3235c1a94d0cca258f49887ef8d14ac268c92b02503aaa',1,'musx::util::Stem::Up'],['../classmusx_1_1util_1_1Stem.html#a597071dff374667c6fd9998609a7c2c9a258f49887ef8d14ac268c92b02503aaa',1,'musx::util::Stem::Up'],['../namespacemusx_1_1dom.html#a0dc36a86e1ae0cadd7b7e4c624b07b55a258f49887ef8d14ac268c92b02503aaa',1,'musx::dom::Up']]],
   ['upstem_13',['UpStem',['../classmusx_1_1dom_1_1EntryDetailsBase.html#a91249025ef9184270efb1e8a749727caa5deef8e71f8782a0ad03157838cf6b56',1,'musx::dom::EntryDetailsBase']]],
-  ['usecounter_14',['UseCounter',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76aa3b1c7609d17eae5b352129edc8489156',1,'musx::dom::options::PlaybackOptions']]],
-  ['usemultiplelayers_15',['UseMultipleLayers',['../classmusx_1_1dom_1_1others_1_1PartVoicing.html#a648ab1f3aab46486b429653ec46cb996a6816d1b8f2ced4932bf87776b46e8233',1,'musx::dom::others::PartVoicing']]],
-  ['useratio_16',['UseRatio',['../classmusx_1_1dom_1_1options_1_1TupletOptions.html#aceb460d1216337d6419b5662a2d0afcda666510feb75ef4c847b2d40839699ba1',1,'musx::dom::options::TupletOptions']]],
-  ['usesinglelayer_17',['UseSingleLayer',['../classmusx_1_1dom_1_1others_1_1PartVoicing.html#a648ab1f3aab46486b429653ec46cb996a205181b9b154d27146ce86dd8c3d0c43',1,'musx::dom::others::PartVoicing']]]
+  ['usebuffer_14',['UseBuffer',['../classmusx_1_1dom_1_1others_1_1PlaybackDataOptions.html#abae1bb2e2fad1d222a5567d657c5987aa4370629af3fd0757ef17e308724e70b8',1,'musx::dom::others::PlaybackDataOptions']]],
+  ['usecounter_15',['UseCounter',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76aa3b1c7609d17eae5b352129edc8489156',1,'musx::dom::options::PlaybackOptions']]],
+  ['usemultiplelayers_16',['UseMultipleLayers',['../classmusx_1_1dom_1_1others_1_1PartVoicing.html#a648ab1f3aab46486b429653ec46cb996a6816d1b8f2ced4932bf87776b46e8233',1,'musx::dom::others::PartVoicing']]],
+  ['useratio_17',['UseRatio',['../classmusx_1_1dom_1_1options_1_1TupletOptions.html#aceb460d1216337d6419b5662a2d0afcda666510feb75ef4c847b2d40839699ba1',1,'musx::dom::options::TupletOptions']]],
+  ['usesinglelayer_18',['UseSingleLayer',['../classmusx_1_1dom_1_1others_1_1PartVoicing.html#a648ab1f3aab46486b429653ec46cb996a205181b9b154d27146ce86dd8c3d0c43',1,'musx::dom::others::PartVoicing']]]
 ];

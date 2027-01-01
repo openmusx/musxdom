@@ -108,6 +108,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a645b42e626015bef0274149626836075" id="r_a645b42e626015bef0274149626836075"><td class="memItemLeft" align="right" valign="top"><a id="a645b42e626015bef0274149626836075" name="a645b42e626015bef0274149626836075"></a>
 void&#160;</td><td class="memItemRight" valign="bottom"><b>registerFontId</b> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">dom::Cmper</a> fontId)</td></tr>
 <tr class="memdesc:a645b42e626015bef0274149626836075"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records a non-default font definition ID referenced during construction. <br /></td></tr>
+<tr class="memitem:a66205d619d398f7a4f28684f8452c473" id="r_a66205d619d398f7a4f28684f8452c473"><td class="memItemLeft" align="right" valign="top"><a id="a66205d619d398f7a4f28684f8452c473" name="a66205d619d398f7a4f28684f8452c473"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>registerSmpteStartTime</b> (int <a class="el" href="#ae586401a9fcefbadbe107f21a8727151">smpteStartTime</a>)</td></tr>
+<tr class="memdesc:a66205d619d398f7a4f28684f8452c473"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the SMPTE start time from the "playDefs" node for use by <a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html">dom::options::PlaybackOptions</a>. <br /></td></tr>
+<tr class="memitem:a5023c43033748f3f135816b272504370" id="r_a5023c43033748f3f135816b272504370"><td class="memItemLeft" align="right" valign="top"><a id="a5023c43033748f3f135816b272504370" name="a5023c43033748f3f135816b272504370"></a>
+void&#160;</td><td class="memItemRight" valign="bottom"><b>registerSmpteTimeType</b> (<a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a3ce049a85ef7f6e8f4f7aa1230618b86">dom::options::PlaybackOptions::SmpteTimeType</a> <a class="el" href="#abe51765f5f489748667967d9ed7ee7e7">smpteTimeType</a>)</td></tr>
+<tr class="memdesc:a5023c43033748f3f135816b272504370"><td class="mdescLeft">&#160;</td><td class="mdescRight">Records the SMPTE frame rate from the "playDefs" node for use by <a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html">dom::options::PlaybackOptions</a>. <br /></td></tr>
+<tr class="memitem:ae586401a9fcefbadbe107f21a8727151" id="r_ae586401a9fcefbadbe107f21a8727151"><td class="memItemLeft" align="right" valign="top"><a id="ae586401a9fcefbadbe107f21a8727151" name="ae586401a9fcefbadbe107f21a8727151"></a>
+const std::optional&lt; int &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>smpteStartTime</b> () const</td></tr>
+<tr class="memdesc:ae586401a9fcefbadbe107f21a8727151"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the recorded SMPTE start time, if any. <br /></td></tr>
+<tr class="memitem:abe51765f5f489748667967d9ed7ee7e7" id="r_abe51765f5f489748667967d9ed7ee7e7"><td class="memItemLeft" align="right" valign="top"><a id="abe51765f5f489748667967d9ed7ee7e7" name="abe51765f5f489748667967d9ed7ee7e7"></a>
+const std::optional&lt; <a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a3ce049a85ef7f6e8f4f7aa1230618b86">dom::options::PlaybackOptions::SmpteTimeType</a> &gt; &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>smpteTimeType</b> () const</td></tr>
+<tr class="memdesc:abe51765f5f489748667967d9ed7ee7e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the recorded SMPTE frame rate, if any. <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>

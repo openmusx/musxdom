@@ -198,5 +198,6 @@ var searchData=
   ['fullnametextid_195',['fullNameTextId',['../classmusx_1_1dom_1_1others_1_1Staff.html#a7a173d78c6d1576fd312ea346567d4af',1,'musx::dom::others::Staff']]],
   ['fullnamexadj_196',['fullNameXadj',['../classmusx_1_1dom_1_1details_1_1StaffGroup.html#a3c9be7efc002d3d687b5a144c6eca141',1,'musx::dom::details::StaffGroup']]],
   ['fullnameyadj_197',['fullNameYadj',['../classmusx_1_1dom_1_1details_1_1StaffGroup.html#a818a56f77bc86e1d52daf7bb36c34ea4',1,'musx::dom::details::StaffGroup']]],
-  ['function_198',['function',['../classmusx_1_1dom_1_1others_1_1StaffPlayData_1_1VelocityControl.html#a469e4a37e6117d89c658d4a4a4895031',1,'musx::dom::others::StaffPlayData::VelocityControl']]]
+  ['function_198',['function',['../classmusx_1_1dom_1_1others_1_1StaffPlayData_1_1VelocityControl.html#a469e4a37e6117d89c658d4a4a4895031',1,'musx::dom::others::StaffPlayData::VelocityControl']]],
+  ['funk_199',['Funk',['../classmusx_1_1dom_1_1others_1_1HumanPlaybackOptions.html#a24509c984b8d1c3e75dcf5bb363d24c8a028b289d57e29420aed7d6e1763e1a83',1,'musx::dom::others::HumanPlaybackOptions']]]
 ];
