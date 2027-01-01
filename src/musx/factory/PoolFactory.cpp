@@ -180,6 +180,7 @@ using RegisteredOptions = RegisteredTypes<
     dom::options::NoteRestOptions,
     dom::options::PageFormatOptions,
     dom::options::PianoBraceBracketOptions,
+    dom::options::PlaybackOptions,
     dom::options::RepeatOptions,
     dom::options::SmartShapeOptions,
     dom::options::StaffOptions,

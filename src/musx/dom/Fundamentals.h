@@ -22,6 +22,7 @@
 #pragma once
 
 #include <cstdint>
+#include <limits>
 
 #if defined(_WIN32)
 #define MUSX_RUNNING_ON_WINDOWS
@@ -76,6 +77,7 @@ using PercussionNoteTypeId = uint16_t; ///< Percussion note code type. The top 4
 ///< multiple times in one layout. The rest are the "pure" note type. See @ref percussion::PercussionNoteType.
 
 constexpr Cmper MUSX_GLOBALS_CMPER = 65534; ///< The prefs cmper for global variables (used sparingly since Finale 26.2)
+constexpr MeasCmper MUSX_MAX_MEASCMPER = (std::numeric_limits<MeasCmper>::max)(); ///< The maximum @ref MeasCmper value. As the end of a measure range, it means the end of the piece.
 constexpr int MAX_LAYERS = 4;       ///< The maximum number of music layers in a Finale document.
 constexpr int MAX_ALTERATIONS = 7;  ///< Maximum absolute value for chromatic alterations supported in Finale.
 constexpr Cmper SCORE_PARTID = 0;   ///< The part id of the score.
