@@ -275,6 +275,58 @@ TEST(DocumentTest, CalcJumpFromMeasures)
     EXPECT_EQ(result, expected);
 }
 
+TEST(DocumentTest, CalcStartingTempo)
+{
+    const auto calcTempo = [](const std::string& playbackXml, const std::string& tempoXml, int divBeat = 1024) {
+        const std::string xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><finale><options>" + playbackXml
+            + "</options><others><measSpec cmper=\"1\"><beats>4</beats><divbeat>" + std::to_string(divBeat)
+            + "</divbeat></measSpec><measSpec cmper=\"2\"><beats>4</beats><divbeat>1024</divbeat></measSpec>"
+            + tempoXml + "</others></finale>";
+        return musx::factory::DocumentFactory::create<musx::xml::tinyxml2::Document>(xml)->calcStartingTempo();
+    };
+    const auto tempoDef = [](int measure, int inci, const std::string& ratioXml, int edu) {
+        return "<tempoDef cmper=\"" + std::to_string(measure) + "\" inci=\"" + std::to_string(inci) + "\">" + ratioXml
+            + "<eldur>" + std::to_string(edu) + "</eldur><unit>1000</unit></tempoDef>";
+    };
+    const auto expectTempo = [](const std::optional<Tempo>& tempo, double beatsPerMinute, Edu beatUnit) {
+        ASSERT_TRUE(tempo);
+        EXPECT_DOUBLE_EQ(tempo->beatsPerMinute, beatsPerMinute);
+        EXPECT_EQ(tempo->beatUnit, beatUnit);
+    };
+    const std::string options = "<playbackOptions><edusPerBeat>1536</edusPerBeat><beatsPerMinute>96</beatsPerMinute></playbackOptions>";
+    const std::string quarter50 = "<absoluteRatio>55924</absoluteRatio>";
+
+    {
+        SCOPED_TRACE("options only");
+        expectTempo(calcTempo(options, ""), 96, 1536);
+    }
+    {
+        SCOPED_TRACE("tempo change at the start");
+        expectTempo(calcTempo(options, tempoDef(1, 0, quarter50, 0)), 50, 1024);
+        expectTempo(calcTempo("", tempoDef(1, 0, quarter50, 0)), 50, 1024);
+    }
+    {
+        SCOPED_TRACE("the beat unit is never longer than a quarter");
+        expectTempo(calcTempo(options, tempoDef(1, 0, quarter50, 0), 512), 100, 512);
+        expectTempo(calcTempo(options, tempoDef(1, 0, quarter50, 0), 2048), 50, 1024);
+    }
+    {
+        SCOPED_TRACE("tempo changes that do not set the starting tempo");
+        expectTempo(calcTempo(options, tempoDef(1, 0, quarter50, 512)), 96, 1536);
+        expectTempo(calcTempo(options, tempoDef(2, 0, quarter50, 0)), 96, 1536);
+        expectTempo(calcTempo(options, tempoDef(1, 0, "<relativeRatio>750</relativeRatio>", 0)), 96, 1536);
+        expectTempo(calcTempo(options, tempoDef(1, 0, "<absoluteRatio>0</absoluteRatio>", 0)), 96, 1536);
+    }
+    {
+        SCOPED_TRACE("a relative change does not hide an absolute one");
+        expectTempo(calcTempo(options, tempoDef(1, 0, "<relativeRatio>750</relativeRatio>", 0) + tempoDef(1, 1, quarter50, 0)), 50, 1024);
+    }
+
+    EXPECT_FALSE(calcTempo("", ""));
+    EXPECT_FALSE(calcTempo("<playbackOptions><edusPerBeat>1024</edusPerBeat></playbackOptions>", ""));
+    EXPECT_FALSE(calcTempo("<playbackOptions><beatsPerMinute>96</beatsPerMinute></playbackOptions>", ""));
+}
+
 TEST(DocumentTest, EmbeddedGraphicsRoundTrip)
 {
     constexpr static musxtest::string_view emptyData = R"xml(
