@@ -49,7 +49,7 @@ var searchData=
   ['violoncellosection_46',['VioloncelloSection',['../namespacemusx_1_1dom_1_1uuid.html#aa49950e238feb4f94fb9cef92891ed4e',1,'musx::dom::uuid']]],
   ['violotta_47',['Violotta',['../namespacemusx_1_1dom_1_1uuid.html#a223dc9626307dea1513c07657d537c7f',1,'musx::dom::uuid']]],
   ['virginal_48',['Virginal',['../namespacemusx_1_1dom_1_1uuid.html#a13ee3e8e8f2ed1d735b4c477e00dd809',1,'musx::dom::uuid']]],
-  ['virtualchannel_49',['virtualChannel',['../classmusx_1_1dom_1_1others_1_1PlaybackRoute.html#a01f718e1f4d53ae953e8e516ffa76400',1,'musx::dom::others::PlaybackRoute']]],
+  ['virtualchannel_49',['virtualChannel',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions_1_1Hyperclick.html#a8e8cb665f3de4297d782341680675fc7',1,'musx::dom::options::PlaybackOptions::Hyperclick::virtualChannel'],['../classmusx_1_1dom_1_1others_1_1PlaybackRoute.html#a01f718e1f4d53ae953e8e516ffa76400',1,'musx::dom::others::PlaybackRoute::virtualChannel']]],
   ['visiblecuelayers_50',['visibleCueLayers',['../structmusx_1_1util_1_1Cue_1_1StaffMeasureAnalysis.html#a90430e84ecd7e3d723e0bdfe998a5196',1,'musx::util::Cue::StaffMeasureAnalysis']]],
   ['visibleinanylinkedpart_51',['visibleInAnyLinkedPart',['../structmusx_1_1util_1_1Cue_1_1EntryAnalysis.html#a167c6deb90bb778f87f75e52b3269055',1,'musx::util::Cue::EntryAnalysis']]],
   ['visibleinrequestedcontext_52',['visibleInRequestedContext',['../structmusx_1_1util_1_1Cue_1_1EntryAnalysis.html#afed28a539a9920868ec114afc50d71b4',1,'musx::util::Cue::EntryAnalysis']]],

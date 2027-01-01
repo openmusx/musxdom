@@ -1098,6 +1098,7 @@ var namespacemusx_1_1dom =
     [ "MAX_LAYERS", "namespacemusx_1_1dom.html#a83d296c53df0e81b30707dfd6210b77b", null ],
     [ "MAX_MIDI_KEY", "namespacemusx_1_1dom.html#acee3abf19df988af18f57df72d3af2fd", null ],
     [ "MUSX_GLOBALS_CMPER", "namespacemusx_1_1dom.html#a484882ede2c8bb64570f45fce4c0edef", null ],
+    [ "MUSX_MAX_MEASCMPER", "namespacemusx_1_1dom.html#a55c34d2f59d54f83ec16ad820c155357", null ],
     [ "SCORE_PARTID", "namespacemusx_1_1dom.html#a5dd453394b3375a5be17055a82ddd9f0", null ],
     [ "SPECIAL_PART_EXTRACTION_SYSTEM_ID", "namespacemusx_1_1dom.html#af126d786c0d562de2e24d358782dea9e", null ],
     [ "STAFF_POSITIONS_PER_HALF_SPACE", "namespacemusx_1_1dom.html#ae2a20f4d56faebb52535a834b90eb540", null ],

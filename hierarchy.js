@@ -73,6 +73,8 @@ var hierarchy =
         ] ],
         [ "musx::dom::ContainedClassBase", "classmusx_1_1dom_1_1ContainedClassBase.html", [
           [ "musx::dom::options::ClefOptions::ClefDef", "classmusx_1_1dom_1_1options_1_1ClefOptions_1_1ClefDef.html", null ],
+          [ "musx::dom::options::PlaybackOptions::Hyperclick", "classmusx_1_1dom_1_1options_1_1PlaybackOptions_1_1Hyperclick.html", null ],
+          [ "musx::dom::options::PlaybackOptions::MidiMessage", "classmusx_1_1dom_1_1options_1_1PlaybackOptions_1_1MidiMessage.html", null ],
           [ "musx::dom::options::TextOptions::InsertSymbolInfo", "structmusx_1_1dom_1_1options_1_1TextOptions_1_1InsertSymbolInfo.html", null ],
           [ "musx::dom::others::MeasureNumberRegion::ScorePartData", "classmusx_1_1dom_1_1others_1_1MeasureNumberRegion_1_1ScorePartData.html", null ],
           [ "musx::dom::others::SmartShape::TerminationSeg", "classmusx_1_1dom_1_1others_1_1SmartShape_1_1TerminationSeg.html", null ],
@@ -196,6 +198,7 @@ var hierarchy =
           [ "musx::dom::options::NoteRestOptions", "classmusx_1_1dom_1_1options_1_1NoteRestOptions.html", null ],
           [ "musx::dom::options::PageFormatOptions", "classmusx_1_1dom_1_1options_1_1PageFormatOptions.html", null ],
           [ "musx::dom::options::PianoBraceBracketOptions", "classmusx_1_1dom_1_1options_1_1PianoBraceBracketOptions.html", null ],
+          [ "musx::dom::options::PlaybackOptions", "classmusx_1_1dom_1_1options_1_1PlaybackOptions.html", null ],
           [ "musx::dom::options::RepeatOptions", "classmusx_1_1dom_1_1options_1_1RepeatOptions.html", null ],
           [ "musx::dom::options::SmartShapeOptions", "classmusx_1_1dom_1_1options_1_1SmartShapeOptions.html", null ],
           [ "musx::dom::options::StaffOptions", "classmusx_1_1dom_1_1options_1_1StaffOptions.html", null ],

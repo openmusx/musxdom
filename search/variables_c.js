@@ -137,5 +137,6 @@ var searchData=
   ['musicxmltabor_134',['MusicXmlTabor',['../namespacemusx_1_1dom_1_1uuid.html#a49562f9b460b632dcd311a9efb6109a5',1,'musx::dom::uuid']]],
   ['musicxmlvocals_135',['MusicXmlVocals',['../namespacemusx_1_1dom_1_1uuid.html#a6f72ebf1437da2de7cdbc1d9eda4ca80',1,'musx::dom::uuid']]],
   ['musx_5fglobals_5fcmper_136',['MUSX_GLOBALS_CMPER',['../namespacemusx_1_1dom.html#a484882ede2c8bb64570f45fce4c0edef',1,'musx::dom']]],
-  ['mutestrshapeid_137',['muteStrShapeId',['../classmusx_1_1dom_1_1others_1_1FretboardStyle.html#ae0fb83ab2ab988e970c27d2dbc65e68d',1,'musx::dom::others::FretboardStyle']]]
+  ['musx_5fmax_5fmeascmper_137',['MUSX_MAX_MEASCMPER',['../namespacemusx_1_1dom.html#a55c34d2f59d54f83ec16ad820c155357',1,'musx::dom']]],
+  ['mutestrshapeid_138',['muteStrShapeId',['../classmusx_1_1dom_1_1others_1_1FretboardStyle.html#ae0fb83ab2ab988e970c27d2dbc65e68d',1,'musx::dom::others::FretboardStyle']]]
 ];

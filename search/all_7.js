@@ -152,6 +152,13 @@ var searchData=
   ['hurdygurdy_149',['HurdyGurdy',['../namespacemusx_1_1dom_1_1uuid.html#ad439fc436905ee92adb1f473819df15b',1,'musx::dom::uuid']]],
   ['hyoushigi_150',['Hyoushigi',['../namespacemusx_1_1dom_1_1uuid.html#a28fe759031546c0d49ed101289ddc4ec',1,'musx::dom::uuid']]],
   ['hyperbassflute_151',['HyperbassFlute',['../namespacemusx_1_1dom_1_1uuid.html#a174fdb3ca68d82caa00e5018a7d15b8a',1,'musx::dom::uuid']]],
-  ['hyphen_152',['Hyphen',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a7b869b52ed9d931b235b79d2c4ed1e6fa726add2b4d11304a74bc0360f8338984',1,'musx::dom::others::SmartShape']]],
-  ['hyphenchar_153',['hyphenChar',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#a38f462d4e0ea47acb1e187fc1144d92b',1,'musx::dom::options::LyricOptions']]]
+  ['hyperclick_152',['Hyperclick',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions_1_1Hyperclick.html',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbardata_153',['hyperclickBarData',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#ad8a2ff8b57e3758edba75af59c401410',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbarnote_154',['hyperclickBarNote',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#adc3bd8dbdefb14301b7f59a2a8a9def5',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbeatdata_155',['hyperclickBeatData',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a18795fd0be2a82fb9b53060b925799e7',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbeatnote_156',['hyperclickBeatNote',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#adabce9adb80d2bee2419b4983618986e',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickdatatype_157',['HyperclickDataType',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a91197def4285be03b6937025f35d83c7',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickdatatype_158',['hyperclickDataType',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a3633a8391615afdfceec15f8fbb199b9',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyphen_159',['Hyphen',['../classmusx_1_1dom_1_1others_1_1SmartShape.html#a7b869b52ed9d931b235b79d2c4ed1e6fa726add2b4d11304a74bc0360f8338984',1,'musx::dom::others::SmartShape']]],
+  ['hyphenchar_160',['hyphenChar',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#a38f462d4e0ea47acb1e187fc1144d92b',1,'musx::dom::options::LyricOptions']]]
 ];

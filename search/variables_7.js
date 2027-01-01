@@ -134,5 +134,10 @@ var searchData=
   ['hurdygurdy_131',['HurdyGurdy',['../namespacemusx_1_1dom_1_1uuid.html#ad439fc436905ee92adb1f473819df15b',1,'musx::dom::uuid']]],
   ['hyoushigi_132',['Hyoushigi',['../namespacemusx_1_1dom_1_1uuid.html#a28fe759031546c0d49ed101289ddc4ec',1,'musx::dom::uuid']]],
   ['hyperbassflute_133',['HyperbassFlute',['../namespacemusx_1_1dom_1_1uuid.html#a174fdb3ca68d82caa00e5018a7d15b8a',1,'musx::dom::uuid']]],
-  ['hyphenchar_134',['hyphenChar',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#a38f462d4e0ea47acb1e187fc1144d92b',1,'musx::dom::options::LyricOptions']]]
+  ['hyperclickbardata_134',['hyperclickBarData',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#ad8a2ff8b57e3758edba75af59c401410',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbarnote_135',['hyperclickBarNote',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#adc3bd8dbdefb14301b7f59a2a8a9def5',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbeatdata_136',['hyperclickBeatData',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a18795fd0be2a82fb9b53060b925799e7',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickbeatnote_137',['hyperclickBeatNote',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#adabce9adb80d2bee2419b4983618986e',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyperclickdatatype_138',['hyperclickDataType',['../classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#a3633a8391615afdfceec15f8fbb199b9',1,'musx::dom::options::PlaybackOptions']]],
+  ['hyphenchar_139',['hyphenChar',['../classmusx_1_1dom_1_1options_1_1LyricOptions.html#a38f462d4e0ea47acb1e187fc1144d92b',1,'musx::dom::options::LyricOptions']]]
 ];

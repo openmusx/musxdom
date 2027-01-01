@@ -217,6 +217,7 @@ var annotated_dup =
           [ "NoteRestOptions", "classmusx_1_1dom_1_1options_1_1NoteRestOptions.html", "classmusx_1_1dom_1_1options_1_1NoteRestOptions" ],
           [ "PageFormatOptions", "classmusx_1_1dom_1_1options_1_1PageFormatOptions.html", "classmusx_1_1dom_1_1options_1_1PageFormatOptions" ],
           [ "PianoBraceBracketOptions", "classmusx_1_1dom_1_1options_1_1PianoBraceBracketOptions.html", "classmusx_1_1dom_1_1options_1_1PianoBraceBracketOptions" ],
+          [ "PlaybackOptions", "classmusx_1_1dom_1_1options_1_1PlaybackOptions.html", "classmusx_1_1dom_1_1options_1_1PlaybackOptions" ],
           [ "RepeatOptions", "classmusx_1_1dom_1_1options_1_1RepeatOptions.html", "classmusx_1_1dom_1_1options_1_1RepeatOptions" ],
           [ "SmartShapeOptions", "classmusx_1_1dom_1_1options_1_1SmartShapeOptions.html", "classmusx_1_1dom_1_1options_1_1SmartShapeOptions" ],
           [ "StaffOptions", "classmusx_1_1dom_1_1options_1_1StaffOptions.html", "classmusx_1_1dom_1_1options_1_1StaffOptions" ],
