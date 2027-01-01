@@ -566,6 +566,28 @@ bool Document::calcHasVaryingSystemStaves(Cmper forPartId) const
     return false;
 }
 
+std::optional<Tempo> Document::calcStartingTempo() const
+{
+    constexpr MeasCmper firstMeasureId = 1;
+    if (const auto measure = getOthers()->get<others::Measure>(SCORE_PARTID, firstMeasureId)) {
+        for (const auto& tempoChange : getOthers()->getArray<others::TempoChange>(SCORE_PARTID, firstMeasureId)) {
+            if (tempoChange->isRelative || tempoChange->eduPosition != 0) {
+                continue;
+            }
+            const auto beatUnit = (std::min)(measure->createTimeSignature()->calcSimplified().second, NoteType::Quarter);
+            const double beatsPerMinute = tempoChange->getAbsoluteTempo(beatUnit);
+            if (beatsPerMinute > 0) {
+                return Tempo{ beatsPerMinute, Edu(beatUnit) };
+            }
+        }
+    }
+    const auto playbackOptions = getOptions()->get<options::PlaybackOptions>();
+    if (playbackOptions && playbackOptions->beatsPerMinute > 0 && playbackOptions->edusPerBeat > 0) {
+        return Tempo{ double(playbackOptions->beatsPerMinute), playbackOptions->edusPerBeat };
+    }
+    return std::nullopt;
+}
+
 std::vector<MeasCmper> Document::calcJumpFromMeasures(Cmper partId, MeasCmper currentMeasure) const
 {
     std::vector<MeasCmper> forwardJumpOrigins;

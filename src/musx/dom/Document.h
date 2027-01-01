@@ -33,6 +33,7 @@
 
 #include "musx/util/Accidental.h"
 
+#include "CommonClasses.h"
 #include "Header.h"
 #include "PlaybackResources.h"
 #include "Instrument.h"
@@ -337,6 +338,15 @@ public:
     /// @brief Calcuate a @ref MusicRange instance for the entire document.
     [[nodiscard]]
     MusicRange calcEntireDocument() const;
+
+    /// @brief Calculates the tempo at which the document starts, before any expression is considered.
+    /// @details This is the tempo of an absolute @ref others::TempoChange at the start of the first measure, or else
+    /// the tempo in @ref options::PlaybackOptions. Callers must check for themselves whether an expression at the
+    /// start of the first measure sets a different tempo.
+    /// @return The starting tempo, or std::nullopt if the document has no positive tempo in either place. Both values of
+    /// a returned tempo are positive.
+    [[nodiscard]]
+    std::optional<Tempo> calcStartingTempo() const;
 
     /// @brief Calculates the measures from which playback jumped into @p currentMeasure.
     /// @details This function inspects repeat endings and text repeats to detect jumps that

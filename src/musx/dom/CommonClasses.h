@@ -705,6 +705,16 @@ public:
 };
 
 /**
+ * @struct Tempo
+ * @brief A tempo, as a number of beats per minute and the duration of the beat.
+ */
+struct Tempo
+{
+    double beatsPerMinute{};    ///< The number of beats per minute.
+    Edu beatUnit{};             ///< The duration of one beat. It is not necessarily a duration that a single note can have.
+};
+
+/**
  * @class TimeSignature
  * @brief Shared time signature class that is derived from other classes. (See @ref others::Measure)
  */
