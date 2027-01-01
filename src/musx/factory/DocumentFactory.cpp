@@ -297,7 +297,7 @@ void resolvePlaybackOptions(const dom::DocumentPtr& document, ConstructionContex
     using dom::options::PlaybackOptions;
     const auto options = document->getOptions()->get<PlaybackOptions>();
     if (!options) return;
-    // An omitted value is indistinguishable from an explicit default, and either one yields to a value recorded elsewhere.
+    // An omitted value is indistinguishable from an explicit default, and either one yields to a value from "playDefs".
     auto* const mutableOptions = const_cast<PlaybackOptions*>(options.get());
     if (options->smpteStartTime == 0) {
         mutableOptions->smpteStartTime = context.smpteStartTime().value_or(options->smpteStartTime);

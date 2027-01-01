@@ -28,10 +28,10 @@ public:
         }
     }
 
-    /// @brief Records the SMPTE start time found outside of @ref dom::options::PlaybackOptions.
+    /// @brief Records the SMPTE start time from the "playDefs" node for use by @ref dom::options::PlaybackOptions.
     void registerSmpteStartTime(int smpteStartTime) { m_smpteStartTime = smpteStartTime; }
 
-    /// @brief Records the SMPTE frame rate found outside of @ref dom::options::PlaybackOptions.
+    /// @brief Records the SMPTE frame rate from the "playDefs" node for use by @ref dom::options::PlaybackOptions.
     void registerSmpteTimeType(dom::options::PlaybackOptions::SmpteTimeType smpteTimeType) { m_smpteTimeType = smpteTimeType; }
 
     /// @brief Returns the recorded SMPTE start time, if any.

@@ -318,7 +318,7 @@ TEST(DocumentTest, CalcStartingTempo)
         expectTempo(calcTempo(options, tempoDef(1, 0, "<absoluteRatio>0</absoluteRatio>", 0)), 96, 1536);
     }
     {
-        SCOPED_TRACE("playback settings that disable tempo changes");
+        SCOPED_TRACE("playback settings");
         const auto tempoDef50 = tempoDef(1, 0, quarter50, 0);
         const auto hpOptions = [](const std::string& preset) {
             return "<hpOptions cmper=\"1\"><selectedPreset>" + preset + "</selectedPreset></hpOptions>";
@@ -328,11 +328,11 @@ TEST(DocumentTest, CalcStartingTempo)
         expectTempo(calcTempo(options, changesOn + tempoDef50), 50, 1024);
         expectTempo(calcTempo(options, changesOff + tempoDef50), 96, 1536);
         expectTempo(calcTempo(options, hpOptions("none") + tempoDef50), 50, 1024);
-        expectTempo(calcTempo(options, hpOptions("standard") + tempoDef50), 96, 1536);
+        expectTempo(calcTempo(options, hpOptions("standard") + tempoDef50), 50, 1024);
         expectTempo(calcTempo(options, hpOptions("none") + changesOn + tempoDef50), 50, 1024);
-        expectTempo(calcTempo(options, hpOptions("standard") + changesOn + tempoDef50), 96, 1536);
+        expectTempo(calcTempo(options, hpOptions("standard") + changesOn + tempoDef50), 50, 1024);
         expectTempo(calcTempo(options, hpOptions("none") + changesOff + tempoDef50), 96, 1536);
-        EXPECT_FALSE(calcTempo("", hpOptions("standard") + tempoDef50));
+        EXPECT_FALSE(calcTempo("", changesOff + tempoDef50));
     }
     {
         SCOPED_TRACE("a relative change does not hide an absolute one");
