@@ -168,6 +168,32 @@ MUSX_XML_ENUM_MAPPING(PageFormatOptions::AdjustPageScope, {
     {"range", PageFormatOptions::AdjustPageScope::PageRange}
 });
 
+MUSX_XML_ENUM_MAPPING(PlaybackOptions::StartMode, {
+    {"alwaysAt", PlaybackOptions::StartMode::AlwaysAt}, // this value may never appear in the xml
+    {"leftMost", PlaybackOptions::StartMode::LeftMost},
+    {"useCounter", PlaybackOptions::StartMode::UseCounter}
+});
+
+MUSX_XML_ENUM_MAPPING(PlaybackOptions::HyperclickDataType, {
+    {"midiNote", PlaybackOptions::HyperclickDataType::MidiNote}, // this value may never appear in the xml
+    {"midiData", PlaybackOptions::HyperclickDataType::MidiData}
+});
+
+MUSX_XML_ENUM_MAPPING(PlaybackOptions::ClickSourceType, {
+    {"midi", PlaybackOptions::ClickSourceType::Midi}, // this value may never appear in the xml
+    {"internal", PlaybackOptions::ClickSourceType::Internal}
+});
+
+MUSX_XML_ENUM_MAPPING(PlaybackOptions::SmpteTimeType, {
+    {"24", PlaybackOptions::SmpteTimeType::Fps24}, // this value may never appear in the xml
+    {"25", PlaybackOptions::SmpteTimeType::Fps25},
+    {"30Drop", PlaybackOptions::SmpteTimeType::Fps30Drop},
+    {"30", PlaybackOptions::SmpteTimeType::Fps30},
+    {"2997", PlaybackOptions::SmpteTimeType::Fps2997},
+    {"2997Drop", PlaybackOptions::SmpteTimeType::Fps2997Drop},
+    {"unknown", PlaybackOptions::SmpteTimeType::Unknown}
+});
+
 MUSX_XML_ENUM_MAPPING(RepeatOptions::BackToBackStyle, {
     {"thin", RepeatOptions::BackToBackStyle::Thin},
     {"mixed", RepeatOptions::BackToBackStyle::Mixed},
@@ -815,6 +841,49 @@ MUSX_XML_ELEMENT_ARRAY(PianoBraceBracketOptions, {
     {"width", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PianoBraceBracketOptions>& i) { i->width = e->getTextAs<EvpuFloat>(); }},
     {"innerTipX", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PianoBraceBracketOptions>& i) { i->innerTipH = e->getTextAs<EvpuFloat>(); }},
     {"innerWingX", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PianoBraceBracketOptions>& i) { i->innerBodyH = e->getTextAs<EvpuFloat>(); }},
+});
+
+MUSX_XML_ELEMENT_ARRAY(PlaybackOptions::MidiMessage, {
+    {"status", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::MidiMessage>& i) { i->status = e->getTextAs<int>(); }},
+    {"data0", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::MidiMessage>& i) { i->data0 = e->getTextAs<int>(); }},
+    {"data1", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::MidiMessage>& i) { i->data1 = e->getTextAs<int>(); }},
+});
+
+MUSX_XML_ELEMENT_ARRAY(PlaybackOptions::Hyperclick, {
+    {"clickOn", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::Hyperclick>& i) { i->clickOn = FieldPopulator<PlaybackOptions::MidiMessage>::createAndPopulate(c, e, i); }},
+    {"clickOff", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::Hyperclick>& i) { i->clickOff = FieldPopulator<PlaybackOptions::MidiMessage>::createAndPopulate(c, e, i); }},
+    {"virtChannel", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::Hyperclick>& i) { i->virtualChannel = e->getTextAs<int>(); }},
+    {"clickDuration", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions::Hyperclick>& i) { i->clickDuration = e->getTextAs<int>(); }},
+});
+
+MUSX_XML_ELEMENT_ARRAY(PlaybackOptions, {
+    {"enMeas", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->endMeas = e->getTextAs<MeasCmper>(); }},
+    {"edusPerBeat", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->edusPerBeat = e->getTextAs<Edu>(); }},
+    {"swingValue", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->swingValue = e->getTextAs<int>(); }},
+    {"baseVelocity", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->baseVelocity = e->getTextAs<int>(); }},
+    {"stMeas", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->startMeas = e->getTextAs<MeasCmper>(); }},
+    {"startMode", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->startMode = toEnum<PlaybackOptions::StartMode>(e); }},
+    {"startEdu", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->startEdu = e->getTextAs<Edu>(); }},
+    {"endEdu", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->endEdu = e->getTextAs<Edu>(); }},
+    {"startPass", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->startPass = e->getTextAs<int>(); }},
+    {"endPass", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->endPass = e->getTextAs<int>(); }},
+    {"beatsPerMinute", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->beatsPerMinute = e->getTextAs<int>(); }},
+    {"hyperclickBeatData", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->hyperclickBeatData = FieldPopulator<PlaybackOptions::Hyperclick>::createAndPopulate(c, e, i); }},
+    {"sendClickOff", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->sendClickOff = populateBoolean(c, e, i); }},
+    {"hyperclickBarData", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->hyperclickBarData = FieldPopulator<PlaybackOptions::Hyperclick>::createAndPopulate(c, e, i); }},
+    {"hyperclickDataType", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->hyperclickDataType = toEnum<PlaybackOptions::HyperclickDataType>(e); }},
+    {"hyperclickBeatNote", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->hyperclickBeatNote = FieldPopulator<PlaybackOptions::Hyperclick>::createAndPopulate(c, e, i); }},
+    {"hyperclickBarNote", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->hyperclickBarNote = FieldPopulator<PlaybackOptions::Hyperclick>::createAndPopulate(c, e, i); }},
+    {"countOffBars", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->countOffBars = e->getTextAs<int>(); }},
+    {"countOffWhenRecording", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->countOffWhenRecording = populateBoolean(c, e, i); }},
+    {"countOffWhenPlaying", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->countOffWhenPlaying = populateBoolean(c, e, i); }},
+    {"clickWhenRecording", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->clickWhenRecording = populateBoolean(c, e, i); }},
+    {"clickWhenPlaying", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->clickWhenPlaying = populateBoolean(c, e, i); }},
+    {"clickSourceType", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->clickSourceType = toEnum<PlaybackOptions::ClickSourceType>(e); }},
+    {"playVelocity", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->playVelocity = e->getTextAs<int>(); }},
+    {"doPlaybackRepeats", [](ConstructionContext& c, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->doPlaybackRepeats = populateBoolean(c, e, i); }},
+    {"smpteTimeType", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->smpteTimeType = toEnum<PlaybackOptions::SmpteTimeType>(e); }},
+    {"smpteStartTime", [](ConstructionContext&, const XmlElementPtr& e, const std::shared_ptr<PlaybackOptions>& i) { i->smpteStartTime = e->getTextAs<int>(); }},
 });
 
 MUSX_XML_ELEMENT_ARRAY(RepeatOptions, {

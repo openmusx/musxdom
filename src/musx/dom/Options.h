@@ -1142,6 +1142,122 @@ public:
 };
 
 /**
+ * @class PlaybackOptions
+ * @brief Options controlling the playback region, tempo, click and countoff, and SMPTE settings.
+ *
+ * This class is identified by the XML node name "playbackOptions".
+ */
+class PlaybackOptions : public OptionsBase {
+public:
+    /** @brief Constructor function */
+    explicit PlaybackOptions(const DocumentWeakPtr& document, Cmper partId = 0, ShareMode shareMode = ShareMode::All)
+        : OptionsBase(document, partId, shareMode) {}
+
+    /// @enum StartMode
+    /// @brief Where the playback region starts.
+    enum class StartMode
+    {
+        AlwaysAt,       ///< Start at #startMeas. (Default value may not appear in xml.)
+        LeftMost,       ///< "Leftmost Measure"
+        UseCounter      ///< (xml value is "useCounter")
+    };
+
+    /// @enum HyperclickDataType
+    /// @brief The kind of click definition used when #clickSourceType is #ClickSourceType::Midi.
+    enum class HyperclickDataType
+    {
+        MidiNote,       ///< "MIDI Note": use #hyperclickBeatNote and #hyperclickBarNote. (Default value may not appear in xml.)
+        MidiData        ///< "MIDI Data": use #hyperclickBeatData and #hyperclickBarData.
+    };
+
+    /// @enum ClickSourceType
+    /// @brief The source of the click sound.
+    enum class ClickSourceType
+    {
+        Midi,           ///< A MIDI click, as specified by #hyperclickDataType. (Default value may not appear in xml.)
+        Internal        ///< "Finale Click"
+    };
+
+    /// @enum SmpteTimeType
+    /// @brief SMPTE frame rates.
+    enum class SmpteTimeType
+    {
+        Fps24,          ///< 24 frames per second. (Default value may not appear in xml.)
+        Fps25,          ///< 25 frames per second.
+        Fps30Drop,      ///< 30 frames per second, drop frame.
+        Fps30,          ///< 30 frames per second.
+        Fps2997,        ///< 29.97 frames per second.
+        Fps2997Drop,    ///< 29.97 frames per second, drop frame.
+        Unknown         ///< Unknown frame rate.
+    };
+
+    /**
+     * @class MidiMessage
+     * @brief A MIDI message in a click definition. Zero values are omitted from the xml.
+     */
+    class MidiMessage : public ContainedClassBase
+    {
+    public:
+        using ContainedClassBase::ContainedClassBase;
+
+        int status{};                       ///< "Status" byte. (Not present in "MIDI Note" definitions.)
+        int data0{};                        ///< "Data 1" byte. In "MIDI Note" definitions, this is the "Note".
+        int data1{};                        ///< "Data 2" byte. In "MIDI Note" definitions, this is the "Velocity".
+
+        static const xml::XmlElementArray<MidiMessage>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
+    };
+
+    /**
+     * @class Hyperclick
+     * @brief Defines one click.
+     */
+    class Hyperclick : public ContainedClassBase
+    {
+    public:
+        using ContainedClassBase::ContainedClassBase;
+
+        std::shared_ptr<MidiMessage> clickOn;   ///< The message that starts the click, if present.
+        std::shared_ptr<MidiMessage> clickOff;  ///< The message that ends the click, if present. (Not present in "MIDI Note" definitions.)
+        int virtualChannel{};                   ///< The zero-based virtual MIDI channel. (xml node is `<virtChannel>`)
+        int clickDuration{};                    ///< The length of the click in milliseconds. This is 10 times the UI value, which is
+                                                ///< labeled "Duration (% of the Beat)". The two agree only when a beat lasts 1 second.
+
+        static const xml::XmlElementArray<Hyperclick>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
+    };
+
+    MeasCmper endMeas{};                    ///< Last measure of the "Playback Region", or #MUSX_MAX_MEASCMPER for "End of Piece". (xml node is `<enMeas>`)
+    Edu edusPerBeat{};                      ///< The duration of one beat of #beatsPerMinute.
+    int swingValue{};                       ///< "Swing"
+    int baseVelocity{};                     ///< "Base Key Velocity"
+    MeasCmper startMeas{};                  ///< First measure of the "Playback Region". (xml node is `<stMeas>`)
+    StartMode startMode{};                  ///< Where the playback region starts.
+    Edu startEdu{};                         ///< Position within #startMeas where the playback region starts.
+    Edu endEdu{};                           ///< Position within #endMeas where the playback region ends.
+    int startPass{};                        ///< The repeat pass on which the playback region starts.
+    int endPass{};                          ///< The repeat pass on which the playback region ends.
+    int beatsPerMinute{};                   ///< "Tempo", where #edusPerBeat is the duration of the beat.
+    std::shared_ptr<Hyperclick> hyperclickBeatData; ///< "MIDI Data" definition for "Other Beats", if present.
+    bool sendClickOff{};                    ///< Whether to send Hyperclick::clickOff for "MIDI Data" clicks.
+    std::shared_ptr<Hyperclick> hyperclickBarData; ///< "MIDI Data" definition for "Down Beats", if present.
+    HyperclickDataType hyperclickDataType{}; ///< Which click definitions are used for a MIDI click.
+    std::shared_ptr<Hyperclick> hyperclickBeatNote; ///< "MIDI Note" definition for "Other Beats", if present.
+    std::shared_ptr<Hyperclick> hyperclickBarNote; ///< "MIDI Note" definition for "Down Beats", if present.
+    int countOffBars{};                     ///< Number of countoff "Measures".
+    bool countOffWhenRecording{};           ///< "Countoff: While Recording". ("Always" sets this and #countOffWhenPlaying.)
+    bool countOffWhenPlaying{};             ///< "Countoff: While Playing". ("Always" sets this and #countOffWhenRecording.)
+    bool clickWhenRecording{};              ///< "Click: While Recording". ("Always" sets this and #clickWhenPlaying.)
+    bool clickWhenPlaying{};                ///< "Click: While Playing". ("Always" sets this and #clickWhenRecording.)
+    ClickSourceType clickSourceType{};      ///< Click "Source"
+    int playVelocity{};                     ///< The same value as #baseVelocity.
+    bool doPlaybackRepeats{};               ///< Inverse of "Ignore Repeats"
+    SmpteTimeType smpteTimeType{};          ///< "SMPTE Frame Rate"
+    int smpteStartTime{};                   ///< "SMPTE Start Frame" in milliseconds.
+
+    constexpr static std::string_view XmlNodeName = "playbackOptions"; ///< The XML node name for this type.
+    static const xml::XmlElementArray<PlaybackOptions>& xmlMappingArray(); ///< Required for musx::factory::FieldPopulator.
+};
+
+/**
  * @class RepeatOptions
  * @brief Options controlling the appearance of repeats.
  *

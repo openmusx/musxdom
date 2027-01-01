@@ -79,6 +79,7 @@ add_executable(musxdomtests
     options/note_rest_options.cpp
     options/page_options.cpp
     options/piano_brace_bracket_options.cpp
+    options/playback_options.cpp
     options/repeat_options.cpp
     options/smart_shape_options.cpp
     options/staff_options.cpp
