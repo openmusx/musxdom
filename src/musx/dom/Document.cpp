@@ -569,7 +569,11 @@ bool Document::calcHasVaryingSystemStaves(Cmper forPartId) const
 std::optional<Tempo> Document::calcStartingTempo() const
 {
     constexpr MeasCmper firstMeasureId = 1;
-    if (const auto measure = getOthers()->get<others::Measure>(SCORE_PARTID, firstMeasureId)) {
+    // Tempo changes are enabled unless the document says otherwise.
+    const auto dataOptions = getOthers()->get<others::PlaybackDataOptions>(SCORE_PARTID, others::PlaybackDataOptions::DocumentCmper);
+    const bool playsTempoChanges = !dataOptions || dataOptions->tempoChanges;
+    const auto measure = getOthers()->get<others::Measure>(SCORE_PARTID, firstMeasureId);
+    if (measure && playsTempoChanges) {
         for (const auto& tempoChange : getOthers()->getArray<others::TempoChange>(SCORE_PARTID, firstMeasureId)) {
             if (tempoChange->isRelative || tempoChange->eduPosition != 0) {
                 continue;
