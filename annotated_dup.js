@@ -254,6 +254,7 @@ var annotated_dup =
         [ "LyricsSyllableInfo", "classmusx_1_1dom_1_1LyricsSyllableInfo.html", "classmusx_1_1dom_1_1LyricsSyllableInfo" ],
         [ "MusicPoint", "classmusx_1_1dom_1_1MusicPoint.html", "classmusx_1_1dom_1_1MusicPoint" ],
         [ "MusicRange", "classmusx_1_1dom_1_1MusicRange.html", "classmusx_1_1dom_1_1MusicRange" ],
+        [ "Tempo", "structmusx_1_1dom_1_1Tempo.html", "structmusx_1_1dom_1_1Tempo" ],
         [ "TimeSignature", "classmusx_1_1dom_1_1TimeSignature.html", "classmusx_1_1dom_1_1TimeSignature" ],
         [ "EmbeddedGraphicData", "structmusx_1_1dom_1_1EmbeddedGraphicData.html", "structmusx_1_1dom_1_1EmbeddedGraphicData" ],
         [ "RehearsalMarkInfo", "structmusx_1_1dom_1_1RehearsalMarkInfo.html", "structmusx_1_1dom_1_1RehearsalMarkInfo" ],

@@ -207,6 +207,8 @@ const std::optional&lt; std::filesystem::path &gt; &amp;&#160;</td><td class="me
 <tr class="memitem:addda2caaa580246270bcbd1622bde086" id="r_addda2caaa580246270bcbd1622bde086"><td class="memItemLeft" align="right" valign="top"><a id="addda2caaa580246270bcbd1622bde086" name="addda2caaa580246270bcbd1622bde086"></a>
 <a class="el" href="classmusx_1_1dom_1_1MusicRange.html">MusicRange</a>&#160;</td><td class="memItemRight" valign="bottom"><b>calcEntireDocument</b> () const</td></tr>
 <tr class="memdesc:addda2caaa580246270bcbd1622bde086"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcuate a <a class="el" href="classmusx_1_1dom_1_1MusicRange.html">MusicRange</a> instance for the entire document. <br /></td></tr>
+<tr class="memitem:abcb0d13aeafcb84949c6706b2cc19d72" id="r_abcb0d13aeafcb84949c6706b2cc19d72"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="structmusx_1_1dom_1_1Tempo.html">Tempo</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcb0d13aeafcb84949c6706b2cc19d72">calcStartingTempo</a> () const</td></tr>
+<tr class="memdesc:abcb0d13aeafcb84949c6706b2cc19d72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the tempo at which the document starts, before any expression is considered.  <br /></td></tr>
 <tr class="memitem:a8380a5d30f4df6b6464e8898a7172e1f" id="r_a8380a5d30f4df6b6464e8898a7172e1f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="namespacemusx_1_1dom.html#afb1a720df5550a18a2f0fe9081afe927">MeasCmper</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8380a5d30f4df6b6464e8898a7172e1f">calcJumpFromMeasures</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId, <a class="el" href="namespacemusx_1_1dom.html#afb1a720df5550a18a2f0fe9081afe927">MeasCmper</a> currentMeasure) const</td></tr>
 <tr class="memdesc:a8380a5d30f4df6b6464e8898a7172e1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calculates the measures from which playback jumped into <code class="param">currentMeasure</code>.  <br /></td></tr>
 <tr class="memitem:a284ebc5093ab40aaa65ba82696003160" id="r_a284ebc5093ab40aaa65ba82696003160"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a284ebc5093ab40aaa65ba82696003160">iterateEntries</a> (<a class="el" href="namespacemusx_1_1dom.html#a17ec176ab6c607928341c9b1852700a5">Cmper</a> partId, std::function&lt; bool(const <a class="el" href="classmusx_1_1dom_1_1EntryInfoPtr.html">EntryInfoPtr</a> &amp;)&gt; iterator) const</td></tr>
@@ -396,6 +398,34 @@ class&#160;</td><td class="memItemRight" valign="bottom"><b>musx::factory::Docum
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="abcb0d13aeafcb84949c6706b2cc19d72" name="abcb0d13aeafcb84949c6706b2cc19d72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcb0d13aeafcb84949c6706b2cc19d72">&#9670;&#160;</a></span>calcStartingTempo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::optional&lt; <a class="el" href="structmusx_1_1dom_1_1Tempo.html">Tempo</a> &gt; musx::dom::Document::calcStartingTempo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Calculates the tempo at which the document starts, before any expression is considered. </p>
+<p>This is the tempo of an absolute <a class="el" href="classmusx_1_1dom_1_1others_1_1TempoChange.html">others::TempoChange</a> at the start of the first measure, or else the tempo in <a class="el" href="classmusx_1_1dom_1_1options_1_1PlaybackOptions.html">options::PlaybackOptions</a>. Callers must check for themselves whether an expression at the start of the first measure sets a different tempo. </p><dl class="section return"><dt>Returns</dt><dd>The starting tempo, or std::nullopt if the document has no positive tempo in either place. Both values of a returned tempo are positive. </dd></dl>
 
 </div>
 </div>

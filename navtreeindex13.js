@@ -1,5 +1,7 @@
 var NAVTREEINDEX13 =
 {
+"classmusx_1_1dom_1_1options_1_1MusicSymbolOptions.html#ad9f5671b6cf7de0b9d7381973001569e":[2,0,1,0,4,16,21],
+"classmusx_1_1dom_1_1options_1_1MusicSymbolOptions.html#adc50b95c1e47e74a2ed1e2b47a7190cf":[1,0,1,0,5,16,59],
 "classmusx_1_1dom_1_1options_1_1MusicSymbolOptions.html#adc50b95c1e47e74a2ed1e2b47a7190cf":[2,0,1,0,4,16,59],
 "classmusx_1_1dom_1_1options_1_1MusicSymbolOptions.html#ae21532879e77693ecf3d165740233afd":[1,0,1,0,5,16,16],
 "classmusx_1_1dom_1_1options_1_1MusicSymbolOptions.html#ae21532879e77693ecf3d165740233afd":[2,0,1,0,4,16,16],
@@ -247,7 +249,5 @@ var NAVTREEINDEX13 =
 "classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#adc3bd8dbdefb14301b7f59a2a8a9def5":[2,0,1,0,4,20,21],
 "classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76a":[1,0,1,0,5,20,5],
 "classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76a":[2,0,1,0,4,20,5],
-"classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76aa3b1c7609d17eae5b352129edc8489156":[1,0,1,0,5,20,5,2],
-"classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76aa3b1c7609d17eae5b352129edc8489156":[2,0,1,0,4,20,5,2],
-"classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76aa416ed6808790c3d5751be70d0f7e576d":[1,0,1,0,5,20,5,0]
+"classmusx_1_1dom_1_1options_1_1PlaybackOptions.html#aefbe829bab3ea194ee11d3bfbda7b76aa3b1c7609d17eae5b352129edc8489156":[1,0,1,0,5,20,5,2]
 };

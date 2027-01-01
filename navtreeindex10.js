@@ -1,5 +1,7 @@
 var NAVTREEINDEX10 =
 {
+"classmusx_1_1dom_1_1options_1_1AccidentalOptions.html#aed9eaf89fa639f053c198e549bcc7b32":[2,0,1,0,4,0,5],
+"classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html":[1,0,1,0,5,1],
 "classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html":[2,0,1,0,4,1],
 "classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a0781c92ae951f72fe5ab20ae1111d4e7":[1,0,1,0,5,1,1],
 "classmusx_1_1dom_1_1options_1_1AlternateNotationOptions.html#a0781c92ae951f72fe5ab20ae1111d4e7":[2,0,1,0,4,1,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX10 =
 "classmusx_1_1dom_1_1options_1_1FlagOptions.html#aca7ddf776bf828764b93bd6a790b9aed":[2,0,1,0,4,7,6],
 "classmusx_1_1dom_1_1options_1_1FlagOptions.html#adb271dab278be1d0e964e3c736a2fd25":[1,0,1,0,5,7,12],
 "classmusx_1_1dom_1_1options_1_1FlagOptions.html#adb271dab278be1d0e964e3c736a2fd25":[2,0,1,0,4,7,12],
-"classmusx_1_1dom_1_1options_1_1FlagOptions.html#aff200e7995d537d4be5bd9da62b89026":[1,0,1,0,5,7,20],
-"classmusx_1_1dom_1_1options_1_1FlagOptions.html#aff200e7995d537d4be5bd9da62b89026":[2,0,1,0,4,7,20],
-"classmusx_1_1dom_1_1options_1_1FontOptions.html":[1,0,1,0,5,8]
+"classmusx_1_1dom_1_1options_1_1FlagOptions.html#aff200e7995d537d4be5bd9da62b89026":[1,0,1,0,5,7,20]
 };

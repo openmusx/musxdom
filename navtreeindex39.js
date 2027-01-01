@@ -1,5 +1,13 @@
 var NAVTREEINDEX39 =
 {
+"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions.html":[2,0,1,1,1,1],
+"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions.html#a4c98e12b244218cfe03160a668c4257f":[1,0,1,1,1,1,1],
+"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions.html#a4c98e12b244218cfe03160a668c4257f":[2,0,1,1,1,1,1],
+"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions_1_1EmbeddedGraphicFile.html":[1,0,1,1,1,1,0],
+"structmusx_1_1factory_1_1DocumentFactory_1_1CreateOptions_1_1EmbeddedGraphicFile.html":[2,0,1,1,1,1,0],
+"structmusx_1_1factory_1_1PlaybackResourceFile.html":[1,0,1,1,5],
+"structmusx_1_1factory_1_1PlaybackResourceFile.html":[2,0,1,1,5],
+"structmusx_1_1factory_1_1PlaybackResourceFile.html#a501655b5b3800013712dfa70a74d0d90":[1,0,1,1,5,3],
 "structmusx_1_1factory_1_1PlaybackResourceFile.html#a501655b5b3800013712dfa70a74d0d90":[2,0,1,1,5,3],
 "structmusx_1_1factory_1_1PlaybackResourceFile.html#a5f83b692b4e4879fdbc3aab053488d53":[1,0,1,1,5,2],
 "structmusx_1_1factory_1_1PlaybackResourceFile.html#a5f83b692b4e4879fdbc3aab053488d53":[2,0,1,1,5,2],
@@ -241,13 +249,5 @@ var NAVTREEINDEX39 =
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#a12fa0754105f4023f38fddbbe951ba1f":[2,0,1,3,28,17,9],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#a21d753ad8bcf805c1d2150eb76760a8c":[2,0,1,3,28,17,7],
 "structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#a4a618b366963a74a1ecf3962424f17d8":[2,0,1,3,28,17,5],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#a71fdb0e3fcdc797eb5db530c787fe5d4":[2,0,1,3,28,17,8],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#a94018f5c45cefe3366db4f5ff397908c":[2,0,1,3,28,17,4],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#ac5dfae802652f2e6b1a98fe846f7562d":[2,0,1,3,28,17,10],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#accc26340dcf77e70f0a243936c5b29a8":[2,0,1,3,28,17,6],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#ad4b5789e669c516a041c7644d0f0da4a":[2,0,1,3,28,17,1],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#ae1f971f4f492a7e25870a16a880552af":[2,0,1,3,28,17,2],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartObject.html":[2,0,1,3,28,16],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartObject.html#a04c140860c7feafb8d0cc8b8b050a3f6":[2,0,1,3,28,16,1],
-"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartObject.html#a2ee1f8421d77970b760b2e3d1f96fe28":[2,0,1,3,28,16,3]
+"structmusx_1_1util_1_1ShapeDefInstruction_1_1StartGroup.html#a71fdb0e3fcdc797eb5db530c787fe5d4":[2,0,1,3,28,17,8]
 };

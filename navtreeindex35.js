@@ -1,5 +1,7 @@
 var NAVTREEINDEX35 =
 {
+"namespacemusx_1_1dom_1_1uuid.html#ab3d06a0be681b3b73defd5cda67eadbd":[1,0,1,0,4,268],
+"namespacemusx_1_1dom_1_1uuid.html#ab48f2b5fdf9273a8bb0f3679cd0a212f":[1,0,1,0,4,510],
 "namespacemusx_1_1dom_1_1uuid.html#ab4bfa946c4dcf86c4690b3f5c6cb52ec":[1,0,1,0,4,379],
 "namespacemusx_1_1dom_1_1uuid.html#ab4c92cbd6c63310a2e0742e5baef556c":[1,0,1,0,4,223],
 "namespacemusx_1_1dom_1_1uuid.html#ab51f4e3a0ab5446e52ed484965713085":[1,0,1,0,4,165],
@@ -247,7 +249,5 @@ var NAVTREEINDEX35 =
 "namespacemusx_1_1xml_1_1pugi.html":[1,0,1,2,0],
 "namespacemusx_1_1xml_1_1rapidxml.html":[1,0,1,2,1],
 "namespacemusx_1_1xml_1_1tinyxml2.html":[1,0,1,2,2],
-"namespaces.html":[1,0],
-"namespacesmufl__glyph.html":[1,0,2],
-"namespacesymbol__glyph.html":[1,0,3]
+"namespaces.html":[1,0]
 };

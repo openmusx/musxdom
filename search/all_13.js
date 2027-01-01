@@ -72,7 +72,7 @@ var searchData=
   ['temp_5fsystem_5fid_69',['TEMP_SYSTEM_ID',['../namespacemusx_1_1dom.html#aee7cd6e29b5e38d3437a608c29672a57',1,'musx::dom']]],
   ['templebells_70',['TempleBells',['../namespacemusx_1_1dom_1_1uuid.html#a6b8890ddeaa4a267369bb61341371d1c',1,'musx::dom::uuid']]],
   ['templeblocks_71',['TempleBlocks',['../namespacemusx_1_1dom_1_1uuid.html#a866f7bdb6cacee7dca4b27e77c996b6a',1,'musx::dom::uuid']]],
-  ['tempo_72',['Tempo',['../namespacemusx_1_1dom_1_1others.html#a8ca1afe21691e4db1cdfd8b62344ecfead65dabf567cb1c43358066ab02217611',1,'musx::dom::others']]],
+  ['tempo_72',['Tempo',['../structmusx_1_1dom_1_1Tempo.html',1,'musx::dom::Tempo'],['../namespacemusx_1_1dom_1_1others.html#a8ca1afe21691e4db1cdfd8b62344ecfead65dabf567cb1c43358066ab02217611',1,'musx::dom::others::Tempo']]],
   ['tempoalterations_73',['TempoAlterations',['../classmusx_1_1dom_1_1others_1_1MarkingCategory.html#a7c1e56af5492f30cfe846f592e06039aaccf76ee4037068159869619c57b3d63f',1,'musx::dom::others::MarkingCategory']]],
   ['tempochange_74',['TempoChange',['../classmusx_1_1dom_1_1others_1_1TempoChange.html',1,'musx::dom::others::TempoChange'],['../classmusx_1_1dom_1_1others_1_1TempoChange.html#a73f3bc7980e2fd36437e53091bc14af2',1,'musx::dom::others::TempoChange::TempoChange()']]],
   ['tempomarks_75',['TempoMarks',['../classmusx_1_1dom_1_1others_1_1MarkingCategory.html#a7c1e56af5492f30cfe846f592e06039aa7ce20fd7047cba7f41aa314967db8052',1,'musx::dom::others::MarkingCategory']]],

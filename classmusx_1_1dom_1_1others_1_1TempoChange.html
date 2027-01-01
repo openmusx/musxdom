@@ -95,7 +95,7 @@ $(function(){initNavTree('classmusx_1_1dom_1_1others_1_1TempoChange.html','','cl
 </div><!--header-->
 <div class="contents">
 
-<p>A single tempo change value entered with Finale's Tempo tool.  
+<p>A single tempo change value entered with Finale's <a class="el" href="structmusx_1_1dom_1_1Tempo.html" title="A tempo, as a number of beats per minute and the duration of the beat.">Tempo</a> tool.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="Others_8h_source.html">Others.h</a>&gt;</code></p>
@@ -226,9 +226,9 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memdesc:aed5a5ee9a69dae8cc19088f538a11adf inherit pro_methods_classmusx_1_1dom_1_1DocumentElement"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move assignment preserves the destination DOM instance's document and part ID. <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A single tempo change value entered with Finale's Tempo tool. </p>
-<p>Although the Finale UI dropped the Tempo tool around 2010, the notation engine still supported them. It was always possible (even as late as Finale 27.4) to add tempo changes using third-pary plugins.</p>
-<p>The most common tool for creating <a class="el" href="classmusx_1_1dom_1_1others_1_1TempoChange.html" title="A single tempo change value entered with Finale&#39;s Tempo tool.">TempoChange</a> instances was the plugin JW Tempo. It only ever used absolute ratios, so the focus of this class is on them.</p>
+<div class="textblock"><p>A single tempo change value entered with Finale's <a class="el" href="structmusx_1_1dom_1_1Tempo.html" title="A tempo, as a number of beats per minute and the duration of the beat.">Tempo</a> tool. </p>
+<p>Although the Finale UI dropped the <a class="el" href="structmusx_1_1dom_1_1Tempo.html" title="A tempo, as a number of beats per minute and the duration of the beat.">Tempo</a> tool around 2010, the notation engine still supported them. It was always possible (even as late as Finale 27.4) to add tempo changes using third-pary plugins.</p>
+<p>The most common tool for creating <a class="el" href="classmusx_1_1dom_1_1others_1_1TempoChange.html" title="A single tempo change value entered with Finale&#39;s Tempo tool.">TempoChange</a> instances was the plugin JW <a class="el" href="structmusx_1_1dom_1_1Tempo.html" title="A tempo, as a number of beats per minute and the duration of the beat.">Tempo</a>. It only ever used absolute ratios, so the focus of this class is on them.</p>
 <p>The cmper is the measure number, and incis should be stored in order by <a class="el" href="#af0470e922cb67aa2f95f1aef9501a706" title="The position within the measure. (xml node is &lt;eldur&gt;).">eduPosition</a>.</p>
 <p>This class is identified by the XML node name "tempoDef". </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>

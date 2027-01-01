@@ -1,5 +1,7 @@
 var NAVTREEINDEX8 =
 {
+"classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#a3788e80e8b2e2b36f70f39086384c8ff":[2,0,1,0,0,45,7],
+"classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#a3d127625811baaee79664b76912d7c52":[1,0,1,0,0,45,8],
 "classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#a3d127625811baaee79664b76912d7c52":[2,0,1,0,0,45,8],
 "classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#a4906ce08a82cb90a4d05950f9fee9e29":[1,0,1,0,0,45,1],
 "classmusx_1_1dom_1_1details_1_1MeasureNumberIndividualPositioning.html#a4906ce08a82cb90a4d05950f9fee9e29":[2,0,1,0,0,45,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX8 =
 "classmusx_1_1dom_1_1details_1_1StaffGroupInfo.html#ad8317f23eb5f46a651eaf45a8566b80c":[2,0,1,0,0,56,1],
 "classmusx_1_1dom_1_1details_1_1StaffGroupInfo.html#adf05ab035de85c9dc4bd194eeeebef41":[1,0,1,0,0,56,2],
 "classmusx_1_1dom_1_1details_1_1StaffGroupInfo.html#adf05ab035de85c9dc4bd194eeeebef41":[2,0,1,0,0,56,2],
-"classmusx_1_1dom_1_1details_1_1StaffSize.html":[1,0,1,0,0,57],
-"classmusx_1_1dom_1_1details_1_1StaffSize.html":[2,0,1,0,0,57],
-"classmusx_1_1dom_1_1details_1_1StaffSize.html#a792c778c389b8ca03cc7769dc0d7b951":[1,0,1,0,0,57,1]
+"classmusx_1_1dom_1_1details_1_1StaffSize.html":[1,0,1,0,0,57]
 };

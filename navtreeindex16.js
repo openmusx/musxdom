@@ -1,5 +1,7 @@
 var NAVTREEINDEX16 =
 {
+"classmusx_1_1dom_1_1options_1_1TupletOptions.html#a951cbce61826d6a1dbf43f9ded038c23":[2,0,1,0,4,28,18],
+"classmusx_1_1dom_1_1options_1_1TupletOptions.html#a9984eadfd356b7375e5aa87781003873":[1,0,1,0,5,28,31],
 "classmusx_1_1dom_1_1options_1_1TupletOptions.html#a9984eadfd356b7375e5aa87781003873":[2,0,1,0,4,28,31],
 "classmusx_1_1dom_1_1options_1_1TupletOptions.html#aa083234e2a8bd3aa46b27a4e1a65906f":[1,0,1,0,5,28,6],
 "classmusx_1_1dom_1_1options_1_1TupletOptions.html#aa083234e2a8bd3aa46b27a4e1a65906f":[2,0,1,0,4,28,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX16 =
 "classmusx_1_1dom_1_1others_1_1DrumStaff.html":[2,0,1,0,1,23],
 "classmusx_1_1dom_1_1others_1_1DrumStaff.html#a074ed4e9932c5b6f9612188780344e0f":[1,0,1,0,1,23,0],
 "classmusx_1_1dom_1_1others_1_1DrumStaff.html#a074ed4e9932c5b6f9612188780344e0f":[2,0,1,0,1,23,0],
-"classmusx_1_1dom_1_1others_1_1DrumStaff.html#ad97e300ae7fa34ddd2dbc4d19bbe7aff":[1,0,1,0,1,23,1],
-"classmusx_1_1dom_1_1others_1_1DrumStaff.html#ad97e300ae7fa34ddd2dbc4d19bbe7aff":[2,0,1,0,1,23,1],
-"classmusx_1_1dom_1_1others_1_1DrumStaffStyle.html":[1,0,1,0,1,24]
+"classmusx_1_1dom_1_1others_1_1DrumStaff.html#ad97e300ae7fa34ddd2dbc4d19bbe7aff":[1,0,1,0,1,23,1]
 };

@@ -528,6 +528,7 @@ var hierarchy =
     [ "musx::dom::options::LyricOptions::SyllablePosStyle", "structmusx_1_1dom_1_1options_1_1LyricOptions_1_1SyllablePosStyle.html", null ],
     [ "musx::util::Tablature", "classmusx_1_1util_1_1Tablature.html", null ],
     [ "musx::util::TablaturePosition", "structmusx_1_1util_1_1TablaturePosition.html", null ],
+    [ "musx::dom::Tempo", "structmusx_1_1dom_1_1Tempo.html", null ],
     [ "musx::util::TestConfiguration", "classmusx_1_1util_1_1TestConfiguration.html", null ],
     [ "TextExpressionEnclosure", "classTextExpressionEnclosure.html", null ],
     [ "musx::factory::TextsFactory", "classmusx_1_1factory_1_1TextsFactory.html", null ],

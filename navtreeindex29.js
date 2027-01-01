@@ -1,5 +1,7 @@
 var NAVTREEINDEX29 =
 {
+"classmusx_1_1util_1_1Fraction.html#abba0e24603b829777d812314d1a9f112":[2,0,1,3,16,20],
+"classmusx_1_1util_1_1Fraction.html#acb703afdb9178045f99fa6b5496d20cb":[2,0,1,3,16,10],
 "classmusx_1_1util_1_1Fraction.html#acfade47536866a5100ec69486c7fcd17":[2,0,1,3,16,13],
 "classmusx_1_1util_1_1Fraction.html#ada796810cfe48b0fe6be5891bb1ed9bd":[2,0,1,3,16,12],
 "classmusx_1_1util_1_1Fraction.html#adae152da7f042ba42251b99979f74310":[2,0,1,3,16,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX29 =
 "classmusx_1_1xml_1_1IXmlElement.html#a073944bd7fbf7b932d82e05f7b3632cf":[2,0,1,4,6,7],
 "classmusx_1_1xml_1_1IXmlElement.html#a0c1d3416ed8b0a6200b15bdd4a1a2da1":[1,0,1,2,6,1],
 "classmusx_1_1xml_1_1IXmlElement.html#a0c1d3416ed8b0a6200b15bdd4a1a2da1":[2,0,1,4,6,1],
-"classmusx_1_1xml_1_1IXmlElement.html#a14493677bab26f89d8e7ad160662e147":[1,0,1,2,6,6],
-"classmusx_1_1xml_1_1IXmlElement.html#a14493677bab26f89d8e7ad160662e147":[2,0,1,4,6,6],
-"classmusx_1_1xml_1_1IXmlElement.html#a15f578b8a0246b0ae781afbb80edfe34":[1,0,1,2,6,9]
+"classmusx_1_1xml_1_1IXmlElement.html#a14493677bab26f89d8e7ad160662e147":[1,0,1,2,6,6]
 };
