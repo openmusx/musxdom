@@ -45,7 +45,7 @@ var searchData=
   ['rehearsalmarkstyle_42',['rehearsalMarkStyle',['../classmusx_1_1dom_1_1others_1_1ShapeExpressionDef.html#a8bc04f437e50caf6290359bc3ff3c549',1,'musx::dom::others::ShapeExpressionDef::rehearsalMarkStyle'],['../classmusx_1_1dom_1_1others_1_1TextExpressionDef.html#a13bbf631cd6f1733b1ab5b728128c16d',1,'musx::dom::others::TextExpressionDef::rehearsalMarkStyle']]],
   ['rehearsalsequence_43',['rehearsalSequence',['../structmusx_1_1dom_1_1RehearsalMarkInfo.html#a4ed103873fb624c302156bf5e6496355',1,'musx::dom::RehearsalMarkInfo']]],
   ['relative_44',['Relative',['../classmusx_1_1dom_1_1others_1_1StaffPlayData.html#ac91dcdc83724864a02e767c3252e684fa2ca9469819fb0fb61ff98e914a7ccca0',1,'musx::dom::others::StaffPlayData']]],
-  ['remainder_45',['remainder',['../classmusx_1_1util_1_1Fraction.html#a8cca0fc2701d71de7db93a4b67edc20f',1,'musx::util::Fraction']]],
+  ['remainder_45',['remainder',['../classmusx_1_1util_1_1Fraction.html#af65fbe02bdd68e7e4f61968c92806c34',1,'musx::util::Fraction']]],
   ['repeat_46',['Repeat',['../classmusx_1_1dom_1_1options_1_1FontOptions.html#a794a0a1c04e4b92a27daee007bd5694aa7020426cfb0a204051be4b3053d2acc8',1,'musx::dom::options::FontOptions']]],
   ['repeatactiontype_47',['RepeatActionType',['../namespacemusx_1_1dom_1_1others.html#a810539e43acbae04ec77d3f0eff852da',1,'musx::dom::others']]],
   ['repeatback_48',['RepeatBack',['../classmusx_1_1dom_1_1others_1_1RepeatBack.html',1,'musx::dom::others::RepeatBack'],['../classmusx_1_1dom_1_1others_1_1RepeatBack.html#aeabe38945b7ff7f56111051f19d90aae',1,'musx::dom::others::RepeatBack::RepeatBack()']]],
