@@ -73,3 +73,54 @@ TEST(Fraction, FromMaxEdu)
     EXPECT_EQ(Fraction::fromMaxEdu(), Fraction::fromEdu(maxEdu));
     EXPECT_EQ(Fraction::fromMaxEdu().calcEduDuration(), maxEdu);
 }
+
+TEST(Fraction, ArithmeticReducesBeforeCheckingRange)
+{
+    constexpr int maxInt = (std::numeric_limits<int>::max)();
+    constexpr int minInt = (std::numeric_limits<int>::min)();
+    // The least common multiple of 16, 9, 5, 11, 13, 23 and 31.
+    constexpr int divisions = 73410480;
+
+    static_assert(Fraction(31, 9) * divisions == Fraction(252858320));
+    EXPECT_EQ(Fraction(31, 9) * divisions, Fraction(252858320));
+    EXPECT_EQ(Fraction(31, 9) / Fraction(1, divisions), Fraction(252858320));
+    EXPECT_EQ(Fraction(1, divisions) + Fraction(1, divisions), Fraction(1, divisions / 2));
+    EXPECT_EQ(Fraction(3, divisions) - Fraction(1, divisions), Fraction(1, divisions / 2));
+
+    EXPECT_EQ(Fraction(maxInt) * Fraction(1, maxInt), Fraction(1));
+    EXPECT_EQ(Fraction(maxInt) / Fraction(maxInt), Fraction(1));
+    EXPECT_EQ(Fraction(1, maxInt) - Fraction(1, maxInt), Fraction(0));
+    EXPECT_EQ(Fraction(maxInt) + Fraction(minInt), Fraction(-1));
+    EXPECT_EQ(Fraction(minInt, minInt), Fraction(1));
+
+    auto compound = Fraction(31, 9);
+    compound *= divisions;
+    EXPECT_EQ(compound, Fraction(252858320));
+}
+
+TEST(Fraction, ThrowsWhenResultExceedsRange)
+{
+    constexpr int maxInt = (std::numeric_limits<int>::max)();
+    constexpr int minInt = (std::numeric_limits<int>::min)();
+
+    EXPECT_THROW((void)(Fraction(maxInt) + Fraction(1)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(minInt) - Fraction(1)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(maxInt) * Fraction(2)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(maxInt) / Fraction(1, 2)), std::overflow_error);
+    EXPECT_THROW((void)(Fraction(1, maxInt) * Fraction(1, 2)), std::overflow_error);
+    EXPECT_THROW((void)Fraction(minInt, -1), std::overflow_error);
+    EXPECT_THROW((void)Fraction(minInt).abs(), std::overflow_error);
+
+    EXPECT_THROW((void)Fraction(1, 0), std::invalid_argument);
+    EXPECT_THROW((void)(Fraction(1) / Fraction(0)), std::invalid_argument);
+}
+
+TEST(Fraction, IsWithinOneEduAtRangeLimits)
+{
+    constexpr int maxInt = (std::numeric_limits<int>::max)();
+    constexpr int minInt = (std::numeric_limits<int>::min)();
+
+    EXPECT_FALSE(Fraction::fromMaxEdu().isWithinOneEdu(Fraction(1, 3)));
+    EXPECT_FALSE(Fraction(maxInt).isWithinOneEdu(Fraction(minInt)));
+    EXPECT_TRUE(Fraction(1, maxInt).isWithinOneEdu(Fraction(1, maxInt - 1)));
+}

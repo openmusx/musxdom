@@ -21,10 +21,11 @@
  */
 #pragma once
 
+#include <cstdint>
 #include <iostream>
+#include <limits>
 #include <numeric>
 #include <stdexcept>
-#include <limits>
 
 #include "musx/dom/Fundamentals.h"
 
@@ -40,12 +41,23 @@ private:
     int m_numerator = 0;    ///< The m_numerator of the fraction.
     int m_denominator = 1;  ///< The m_denominator of the fraction.
 
+    /// @brief Integer type for intermediate results. It holds any sum or difference of two products of `int` values.
+    using Wide = std::int64_t;
+
     /**
-     * @brief Reduces the input to its simplest form.
-     * Ensures the denominator is always positive.
+     * @brief Reduces the input to its simplest form and constructs a Fraction from it.
+     * @param num The numerator, which may exceed the range of `int` before it is reduced.
+     * @param den The denominator, which may exceed the range of `int` before it is reduced.
+     * @throws std::invalid_argument if the denominator is zero.
+     * @throws std::overflow_error if the reduced numerator or denominator exceeds the range of `int`.
      */
-    static constexpr std::pair<int, int> reduce(int num, int den) {
-        int gcd = std::gcd(num, den);
+    static constexpr Fraction fromWide(Wide num, Wide den)
+    {
+        if (den == 0) {
+            throw std::invalid_argument("Denominator cannot be zero.");
+        }
+
+        const Wide gcd = std::gcd(num, den);
         num /= gcd;
         den /= gcd;
 
@@ -55,7 +67,16 @@ private:
             den = -den;
         }
 
-        return {num, den};
+        constexpr Wide minInt = (std::numeric_limits<int>::min)();
+        constexpr Wide maxInt = (std::numeric_limits<int>::max)();
+        if (num < minInt || num > maxInt || den > maxInt) {
+            throw std::overflow_error("Fraction exceeds the range of its numerator or denominator.");
+        }
+
+        Fraction result;
+        result.m_numerator = static_cast<int>(num);
+        result.m_denominator = static_cast<int>(den);
+        return result;
     }
 
     friend class std::numeric_limits<Fraction>;
@@ -68,17 +89,9 @@ public:
      * @param num The m_numerator of the fraction.
      * @param den The m_denominator of the fraction. Defaults to 1.
      * @throws std::invalid_argument if the m_denominator is zero.
+     * @throws std::overflow_error if the reduced fraction exceeds the range of `int`.
      */
-    constexpr Fraction(int num, int den)
-    {
-        if (den == 0) {
-            throw std::invalid_argument("Denominator cannot be zero.");
-        }
-
-        auto [n, d] = reduce(num, den);
-        m_numerator = n;
-        m_denominator = d;
-    }
+    constexpr Fraction(int num, int den) : Fraction(fromWide(num, den)) {}
 
     /**
      * @brief Constructs a Fraction object from an integer.
@@ -128,7 +141,7 @@ public:
      * @brief Returns the fractional part of the fraction.
      * @return The remainder as a fraction, satisfying -1 < remainder < 1.
      */
-    Fraction constexpr remainder() const {
+    constexpr Fraction remainder() const {
         return Fraction(m_numerator % m_denominator, m_denominator);
     }
 
@@ -147,7 +160,6 @@ public:
     constexpr dom::Edu calcEduDuration() const
     {
         using Edu = dom::Edu;
-        using Wide = std::int64_t;
 
         // Do the scaling in wide integer to avoid overflow.
         const auto num = Wide(m_numerator) * Wide(dom::EDU_PER_WHOLE_NOTE);
@@ -176,11 +188,12 @@ public:
 
     /**
      * @brief Calculates the absolute value of a Fraction.
+     * @throws std::overflow_error if the result exceeds the range of `int`.
      */
     constexpr Fraction abs() const
     {
         if (numerator() < 0)
-            return Fraction(-numerator(), denominator());
+            return fromWide(-Wide(m_numerator), m_denominator);
         return *this;
     }
 
@@ -193,7 +206,12 @@ public:
      */
     [[nodiscard]]
     constexpr bool isWithinOneEdu(const Fraction& other) const
-    { return (*this - other).abs() <= fromEdu(1); }
+    {
+        // Compare in wide integers, because the difference itself may exceed the range of a Fraction.
+        const Wide difference = Wide(m_numerator) * other.m_denominator - Wide(other.m_numerator) * m_denominator;
+        const Wide oneEdu = Wide(m_denominator) * other.m_denominator / dom::EDU_PER_WHOLE_NOTE;
+        return difference <= oneEdu && difference >= -oneEdu;
+    }
 
     /**
      * @brief Converts the fraction to floating point double.
@@ -206,11 +224,12 @@ public:
      * @brief Adds two fractions.
      * @param other The other fraction to add.
      * @return The resulting fraction after addition.
+     * @throws std::overflow_error if the reduced result exceeds the range of `int`.
      */
-    Fraction constexpr operator+(const Fraction& other) const {
-        return Fraction(
-            m_numerator * other.m_denominator + other.m_numerator * m_denominator,
-            m_denominator * other.m_denominator
+    constexpr Fraction operator+(const Fraction& other) const {
+        return fromWide(
+            Wide(m_numerator) * other.m_denominator + Wide(other.m_numerator) * m_denominator,
+            Wide(m_denominator) * other.m_denominator
         );
     }
 
@@ -218,11 +237,12 @@ public:
      * @brief Subtracts one fraction from another.
      * @param other The other fraction to subtract.
      * @return The resulting fraction after subtraction.
+     * @throws std::overflow_error if the reduced result exceeds the range of `int`.
      */
-    Fraction constexpr operator-(const Fraction& other) const {
-        return Fraction(
-            m_numerator * other.m_denominator - other.m_numerator * m_denominator,
-            m_denominator * other.m_denominator
+    constexpr Fraction operator-(const Fraction& other) const {
+        return fromWide(
+            Wide(m_numerator) * other.m_denominator - Wide(other.m_numerator) * m_denominator,
+            Wide(m_denominator) * other.m_denominator
         );
     }
 
@@ -230,11 +250,12 @@ public:
      * @brief Multiplies two fractions.
      * @param other The other fraction to multiply.
      * @return The resulting fraction after multiplication.
+     * @throws std::overflow_error if the reduced result exceeds the range of `int`.
      */
-    Fraction constexpr operator*(const Fraction& other) const {
-        return Fraction(
-            m_numerator * other.m_numerator,
-            m_denominator * other.m_denominator
+    constexpr Fraction operator*(const Fraction& other) const {
+        return fromWide(
+            Wide(m_numerator) * other.m_numerator,
+            Wide(m_denominator) * other.m_denominator
         );
     }
 
@@ -243,11 +264,12 @@ public:
      * @param other The other fraction to divide by.
      * @return The resulting fraction after division.
      * @throws std::invalid_argument if attempting to divide by a fraction with a zero m_numerator.
+     * @throws std::overflow_error if the reduced result exceeds the range of `int`.
      */
     constexpr Fraction operator/(const Fraction& other) const {
-        return Fraction(
-            m_numerator * other.m_denominator,
-            m_denominator * other.m_numerator
+        return fromWide(
+            Wide(m_numerator) * other.m_denominator,
+            Wide(m_denominator) * other.m_numerator
         );
     }
 
@@ -395,7 +417,7 @@ public:
 };
 
 /// @brief Free-standing abs function for Fraction
-constexpr Fraction abs(const Fraction& v) noexcept
+constexpr Fraction abs(const Fraction& v)
 {
     return v.abs();
 }
